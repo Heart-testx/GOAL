@@ -96,7 +96,8 @@
           <div>ทำงาน <strong class="text-zinc-900 font-semibold" id="workDaysCount">0 วัน</strong></div>
           <div>กะปิด <strong class="text-violet-600 font-semibold" id="closeShiftCount">0 กะ</strong></div>
           <div>OT <strong class="text-emerald-600 font-semibold" id="otHoursCount">0 ชม.</strong></div>
-          <div>หักประกันสังคม <strong class="text-zinc-700 font-medium" id="ssoDisplay">-฿845</strong></div>
+          <div>ประกันสังคม <strong class="text-zinc-700 font-medium" id="ssoDisplay">-฿845</strong></div>
+          <div>กองทุน <strong class="text-zinc-700 font-medium" id="pvdDisplay">-฿0</strong></div>
         </div>
       </div>
 
@@ -264,9 +265,37 @@
             <input type="number" id="setCloseRate" class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs">
           </div>
         </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-zinc-600 mb-1">หักประกันสังคม</label>
+            <input type="number" id="setSSO" class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-zinc-600 mb-1">กองทุนสำรองฯ (3–15%)</label>
+            <select id="setPVDRate" class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs bg-zinc-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900">
+              <option value="0">ไม่หัก (0%)</option>
+              <option value="3">3%</option>
+              <option value="4">4%</option>
+              <option value="5">5%</option>
+              <option value="6">6%</option>
+              <option value="7">7%</option>
+              <option value="8">8%</option>
+              <option value="9">9%</option>
+              <option value="10">10%</option>
+              <option value="11">11%</option>
+              <option value="12">12%</option>
+              <option value="13">13%</option>
+              <option value="14">14%</option>
+              <option value="15">15%</option>
+            </select>
+          </div>
+        </div>
         <div>
-          <label class="block text-xs font-medium text-zinc-600 mb-1">หักประกันสังคม</label>
-          <input type="number" id="setSSO" class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs">
+          <label class="block text-xs font-medium text-zinc-600 mb-1">ฐานคำนวณกองทุนสำรองฯ</label>
+          <select id="setPVDBase" class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs bg-zinc-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900">
+            <option value="base">จากฐานเงินเดือนอย่างเดียว</option>
+            <option value="gross">จากรวมรายได้ (ฐาน + ค่าอาหาร + กะปิด + OT)</option>
+          </select>
         </div>
       </div>
       <div class="px-5 py-3 bg-zinc-50 border-t border-zinc-100 flex justify-end gap-2">
@@ -277,14 +306,16 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.0.0';
+    const APP_VERSION = '1.0.1';
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
 
     const DEFAULT_CONFIG = {
       baseSalary: 15000,
       mealRate: 50,
       closeRate: 50,
-      sso: 845
+      sso: 845,
+      pvdRate: 0,
+      pvdBase: 'base'
     };
 
     const TIME_PRESETS = {
@@ -304,7 +335,8 @@
     const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
     const THAI_DAYS = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
 
-    let config = JSON.parse(localStorage.getItem('shiftflow_config')) || { ...DEFAULT_CONFIG };
+    const savedConfig = JSON.parse(localStorage.getItem('shiftflow_config'));
+    let config = { ...DEFAULT_CONFIG, ...(savedConfig || {}) };
     let shifts = JSON.parse(localStorage.getItem('shiftflow_data')) || {};
     let currentCycleEnd = getCurrentCycleEndDate();
     let selectedDateKey = null;
@@ -462,7 +494,10 @@
       const mealTotal = mealDays * config.mealRate;
       const closeTotal = closeShifts * config.closeRate;
       const grossPay = config.baseSalary + mealTotal + closeTotal + otPayTotal;
-      const netPay = grossPay - config.sso;
+      const pvdRate = Number(config.pvdRate) || 0;
+      const pvdBaseAmount = config.pvdBase === 'gross' ? grossPay : config.baseSalary;
+      const pvdDeduction = (pvdBaseAmount * pvdRate) / 100;
+      const netPay = grossPay - config.sso - pvdDeduction;
 
       document.getElementById('baseSalaryDisplay').textContent = formatMoney(config.baseSalary);
       document.getElementById('hourlyRateHint').textContent = `${hourlyRate.toFixed(2)} ฿/ชม.`;
@@ -473,6 +508,7 @@
       document.getElementById('otTotalDisplay').textContent = formatMoney(otPayTotal);
       document.getElementById('otHint').textContent = `1.5x = ${(hourlyRate * 1.5).toFixed(2)} ฿/ชม.`;
       document.getElementById('ssoDisplay').textContent = `-${formatMoney(config.sso)}`;
+      document.getElementById('pvdDisplay').textContent = pvdRate > 0 ? `-${formatMoney(pvdDeduction)} (${pvdRate}%)` : '-฿0';
       document.getElementById('netPayDisplay').textContent = '฿' + netPay.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
       document.getElementById('workDaysCount').textContent = `${workDays} วัน`;
@@ -590,17 +626,23 @@
       document.getElementById('setMealRate').value = config.mealRate;
       document.getElementById('setCloseRate').value = config.closeRate;
       document.getElementById('setSSO').value = config.sso;
+      document.getElementById('setPVDRate').value = String(config.pvdRate ?? 0);
+      document.getElementById('setPVDBase').value = config.pvdBase || 'base';
       const m = document.getElementById('settingsModal');
       m.classList.remove('hidden');
       m.classList.add('flex');
     }
 
     function saveSettings() {
+      const rawPVD = Number(document.getElementById('setPVDRate').value);
+      const validPVD = rawPVD === 0 ? 0 : Math.min(15, Math.max(3, rawPVD));
       config = {
         baseSalary: Number(document.getElementById('setBaseSalary').value) || 15000,
         mealRate: Number(document.getElementById('setMealRate').value) || 0,
         closeRate: Number(document.getElementById('setCloseRate').value) || 0,
         sso: Number(document.getElementById('setSSO').value) || 0,
+        pvdRate: validPVD,
+        pvdBase: document.getElementById('setPVDBase').value === 'gross' ? 'gross' : 'base'
       };
       localStorage.setItem('shiftflow_config', JSON.stringify(config));
       closeSettings();
