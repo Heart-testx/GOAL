@@ -56,7 +56,7 @@
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
         <span>มีอัปเดตใหม่ <strong id="newVersionLabel" class="font-semibold"></strong> — ข้อมูลที่บันทึกไว้จะไม่หาย</span>
       </div>
-      <button onclick="applyAppUpdate()" class="shrink-0 px-2.5 py-1 rounded-md bg-white text-zinc-900 font-medium hover:bg-zinc-100 transition">
+      <button onclick="openUpdatePopup()" class="shrink-0 px-2.5 py-1 rounded-md bg-white text-zinc-900 font-medium hover:bg-zinc-100 transition">
         อัปเดตตอนนี้
       </button>
     </div>
@@ -86,7 +86,7 @@
       </div>
 
       <div class="flex items-center gap-1.5">
-        <button id="headerUpdateBtn" onclick="applyAppUpdate()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition" title="ล้างแคชหน้าเว็บและโหลดโค้ดใหม่ (ข้อมูลไม่หาย)">
+        <button id="headerUpdateBtn" onclick="openUpdatePopup()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition" title="ล้างแคชหน้าเว็บและโหลดโค้ดใหม่ (ข้อมูลไม่หาย)">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           <span>อัปเดต</span>
         </button>
@@ -211,6 +211,29 @@
       <div id="calendarGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 divide-y divide-x divide-zinc-100"></div>
     </section>
   </main>
+
+  <!-- Update Alert Popup Modal -->
+  <div id="updatePopupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-2xl w-full max-w-sm shadow-xl border border-zinc-200 animate-pop overflow-hidden">
+      <div class="p-5 space-y-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <h3 class="text-sm font-semibold text-zinc-900">อัปเดตโค้ด & ล้างแคชหน้าเว็บ</h3>
+        </div>
+        <p id="updatePopupMessage" class="text-xs text-zinc-600 leading-relaxed">
+          ระบบจะล้างแคชหน้าเว็บและโหลดเวอร์ชันล่าสุด (v1.0.5) โดยที่ข้อมูลกะงานและเงินเดือนที่คุณบันทึกไว้จะไม่หายครับ
+        </p>
+      </div>
+      <div class="px-5 py-3 bg-zinc-50 border-t border-zinc-100 flex justify-end gap-2">
+        <button id="updateCancelBtn" onclick="closeUpdatePopup()" class="px-3.5 py-1.5 text-xs font-medium text-zinc-600 hover:bg-zinc-200/70 rounded-lg transition">
+          ยกเลิก
+        </button>
+        <button id="updateConfirmBtn" onclick="applyAppUpdate()" class="px-4 py-1.5 text-xs font-medium text-white bg-zinc-900 hover:bg-zinc-800 rounded-lg transition">
+          ยืนยันอัปเดต
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Quick Fill Modal -->
   <div id="quickFillModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
@@ -431,7 +454,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.0.4';
+    const APP_VERSION = '1.0.5';
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
     const ACTIVE_TAB_KEY = 'shiftflow_active_tab';
 
@@ -516,6 +539,24 @@
       }
     }
 
+    function openUpdatePopup() {
+      document.getElementById('updatePopupMessage').textContent =
+        `กำลังเตรียมล้างแคชหน้าเว็บและโหลดเวอร์ชันล่าสุด (v${APP_VERSION}) ข้อมูลกะงานและเงินเดือนที่คุณบันทึกไว้จะไม่หายครับ`;
+      document.getElementById('updateCancelBtn').classList.remove('hidden');
+      document.getElementById('updateConfirmBtn').classList.remove('hidden');
+      document.getElementById('updateConfirmBtn').disabled = false;
+      document.getElementById('updateConfirmBtn').textContent = 'ยืนยันอัปเดต';
+      const modal = document.getElementById('updatePopupModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeUpdatePopup() {
+      const modal = document.getElementById('updatePopupModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
     function checkCutoffAlert() {
       const today = new Date();
       const dayOfMonth = today.getDate();
@@ -543,6 +584,16 @@
     }
 
     async function applyAppUpdate() {
+      const confirmBtn = document.getElementById('updateConfirmBtn');
+      const cancelBtn = document.getElementById('updateCancelBtn');
+      if (confirmBtn) {
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = 'กำลังอัปเดต...';
+      }
+      if (cancelBtn) cancelBtn.classList.add('hidden');
+      document.getElementById('updatePopupMessage').textContent =
+        `กำลังล้างแคชหน้าเว็บและรีโหลดเวอร์ชัน v${APP_VERSION} ข้อมูลของคุณยังคงอยู่ครบถ้วน...`;
+
       localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION);
       if ('caches' in window) {
         try {
@@ -556,9 +607,11 @@
           await Promise.all(regs.map(r => r.update()));
         } catch (e) {}
       }
-      const url = new URL(window.location.href);
-      url.searchParams.set('v', `${APP_VERSION}_${Date.now()}`);
-      window.location.replace(url.toString());
+      setTimeout(() => {
+        const url = new URL(window.location.href);
+        url.searchParams.set('v', `${APP_VERSION}_${Date.now()}`);
+        window.location.replace(url.toString());
+      }, 450);
     }
 
     function getCurrentCycleEndDate() {
