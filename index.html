@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>บันทึกกะงาน & คำนวณเงินเดือน</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,6 +45,19 @@
 </head>
 <body class="min-h-screen antialiased pb-16">
 
+  <!-- Update Banner (Shown when a newer APP_VERSION is detected) -->
+  <div id="updateBanner" class="hidden bg-emerald-600 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-200 animate-pulse"></span>
+        <span>มีเวอร์ชันใหม่ (<strong id="newVersionLabel"></strong>) — ข้อมูลกะงานและเงินเดือนของคุณจะไม่หาย</span>
+      </div>
+      <button onclick="applyAppUpdate()" class="shrink-0 px-3 py-1 rounded-lg bg-white text-emerald-700 font-semibold hover:bg-emerald-50 transition shadow-sm">
+        อัปเดตตอนนี้
+      </button>
+    </div>
+  </div>
+
   <!-- Header -->
   <header class="bg-white border-b border-slate-200/80 sticky top-0 z-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
@@ -50,12 +66,18 @@
           กะ
         </div>
         <div>
-          <h1 class="text-base font-semibold leading-tight tracking-tight">ShiftFlow</h1>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-semibold leading-tight tracking-tight">ShiftFlow</h1>
+            <span id="versionTag" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-medium"></span>
+          </div>
           <p class="text-[11px] text-slate-500">ระบบบันทึกกะงาน • ตัดยอดทุกวันที่ 20</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="headerUpdateBtn" onclick="applyAppUpdate()" class="hidden px-2.5 py-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition items-center gap-1 shadow-sm" title="ล้างแคชหน้าเว็บและโหลดโค้ดใหม่ (ข้อมูลไม่หาย)">
+          <span>อัปเดต</span>
+        </button>
         <button onclick="openSettings()" class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
           ตั้งค่าฐานเงินเดือน
         </button>
@@ -294,6 +316,10 @@
   </div>
 
   <script>
+    // เปลี่ยนเลขเวอร์ชันนี้ทุกครั้งที่อัปเดตโค้ด เช่น '1.0.0' -> '1.0.1'
+    const APP_VERSION = '1.0.0';
+    const SEEN_VERSION_KEY = 'shiftflow_seen_version';
+
     // Default Config from Payslip
     const DEFAULT_CONFIG = {
       baseSalary: 15000,
@@ -318,6 +344,50 @@
     let selectedDateKey = null;
     let currentShiftType = 'morning';
 
+    // Update check logic (never touches shiftflow_data or shiftflow_config)
+    function initUpdateChecker() {
+      document.getElementById('versionTag').textContent = `v${APP_VERSION}`;
+      const seenVersion = localStorage.getItem(SEEN_VERSION_KEY);
+
+      if (!seenVersion) {
+        // First time opening on this browser
+        localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION);
+        return;
+      }
+
+      if (seenVersion !== APP_VERSION) {
+        document.getElementById('newVersionLabel').textContent = `v${APP_VERSION}`;
+        document.getElementById('updateBanner').classList.remove('hidden');
+        const headerBtn = document.getElementById('headerUpdateBtn');
+        headerBtn.classList.remove('hidden');
+        headerBtn.classList.add('inline-flex');
+      }
+    }
+
+    async function applyAppUpdate() {
+      // Mark current version as seen so banner hides after reload
+      localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION);
+
+      // Clear Cache Storage & Service Workers if present without touching localStorage shift data
+      if ('caches' in window) {
+        try {
+          const cacheKeys = await caches.keys();
+          await Promise.all(cacheKeys.map(k => caches.delete(k)));
+        } catch (e) {}
+      }
+      if ('serviceWorker' in navigator) {
+        try {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.update()));
+        } catch (e) {}
+      }
+
+      // Force reload bypassing HTTP cache
+      const url = new URL(window.location.href);
+      url.searchParams.set('v', `${APP_VERSION}_${Date.now()}`);
+      window.location.replace(url.toString());
+    }
+
     // Determine which 20th cut-off cycle today belongs to
     function getCurrentCycleEndDate() {
       const today = new Date();
@@ -327,7 +397,7 @@
         month += 1;
         if (month > 11) { month = 0; year += 1; }
       }
-      return { year, month }; // Cut-off on 20th of this month/year
+      return { year, month };
     }
 
     function getCycleDates(endYear, endMonth) {
@@ -443,7 +513,6 @@
         grid.appendChild(cell);
       });
 
-      // Update Summary
       const mealTotal = mealDays * config.mealRate;
       const closeTotal = closeShifts * config.closeRate;
       const grossPay = config.baseSalary + mealTotal + closeTotal + otPayTotal;
@@ -540,7 +609,6 @@
         select.appendChild(opt);
       });
 
-      // Smart defaults when switching shift type manually
       if (!presetTime) {
         document.getElementById('mealToggle').checked = type !== 'off';
         document.getElementById('closeBonusToggle').checked = type === 'close';
@@ -624,6 +692,7 @@
     }
 
     // Initial render
+    initUpdateChecker();
     render();
   </script>
 </body>
