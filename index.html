@@ -49,6 +49,9 @@
 </head>
 <body class="min-h-screen antialiased pb-12">
 
+  <!-- Hidden file input for restoring backup JSON -->
+  <input type="file" id="restoreFileInput" accept=".json,application/json" onchange="handleRestoreFile(event)" class="hidden" />
+
   <!-- Update Banner -->
   <div id="updateBanner" class="hidden bg-zinc-900 text-white border-b border-zinc-800">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3 text-xs">
@@ -77,23 +80,27 @@
 
   <!-- Header -->
   <header class="bg-white/90 backdrop-blur border-b border-zinc-200/70 sticky top-0 z-20">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <span class="text-sm font-semibold tracking-tight">ShiftFlow</span>
         <span id="versionTag" class="text-[11px] text-zinc-400 font-normal"></span>
-        <span class="hidden sm:inline text-zinc-300">•</span>
-        <span class="hidden sm:inline text-xs text-zinc-400">ตัดยอดทุกวันที่ 20</span>
       </div>
 
-      <div class="flex items-center gap-1.5">
-        <button id="headerUpdateBtn" onclick="openUpdatePopup()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition" title="ล้างแคชหน้าเว็บและโหลดโค้ดใหม่ (ข้อมูลไม่หาย)">
+      <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar">
+        <button id="headerUpdateBtn" onclick="openUpdatePopup()" class="inline-flex items-center gap-1 px-2 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition shrink-0" title="ล้างแคชหน้าเว็บและโหลดโค้ดใหม่ (ข้อมูลไม่หาย)">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           <span>อัปเดต</span>
         </button>
-        <button onclick="openSettings()" class="px-2.5 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition">
+        <button onclick="backupDataJSON()" class="px-2 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition shrink-0" title="ดาวน์โหลดไฟล์สำรองข้อมูลเพื่อย้ายไปอีกเครื่อง">
+          สำรองข้อมูล
+        </button>
+        <button onclick="triggerRestoreFile()" class="px-2 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition shrink-0" title="นำเข้าไฟล์ข้อมูลจากเครื่องอื่น">
+          นำเข้าข้อมูล
+        </button>
+        <button onclick="openSettings()" class="px-2 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition shrink-0">
           ตั้งค่า
         </button>
-        <button onclick="exportCSV()" class="px-3 py-1.5 text-xs font-medium text-white bg-zinc-900 hover:bg-zinc-800 rounded-lg transition">
+        <button onclick="exportCSV()" class="px-2.5 py-1.5 text-xs font-medium text-white bg-zinc-900 hover:bg-zinc-800 rounded-lg transition shrink-0">
           CSV
         </button>
       </div>
@@ -212,16 +219,16 @@
     </section>
   </main>
 
-  <!-- Update Alert Popup Modal -->
+  <!-- Update & Restore Alert Popup Modal -->
   <div id="updatePopupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
     <div class="bg-white rounded-2xl w-full max-w-sm shadow-xl border border-zinc-200 animate-pop overflow-hidden">
       <div class="p-5 space-y-2.5">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <h3 class="text-sm font-semibold text-zinc-900">อัปเดตโค้ด & ล้างแคชหน้าเว็บ</h3>
+          <h3 id="updatePopupTitle" class="text-sm font-semibold text-zinc-900">อัปเดตโค้ด & ล้างแคชหน้าเว็บ</h3>
         </div>
         <p id="updatePopupMessage" class="text-xs text-zinc-600 leading-relaxed">
-          ระบบจะล้างแคชหน้าเว็บและโหลดเวอร์ชันล่าสุด (v1.0.5) โดยที่ข้อมูลกะงานและเงินเดือนที่คุณบันทึกไว้จะไม่หายครับ
+          ระบบจะล้างแคชหน้าเว็บและโหลดเวอร์ชันล่าสุด (v1.0.6) โดยที่ข้อมูลกะงานและเงินเดือนที่คุณบันทึกไว้จะไม่หายครับ
         </p>
       </div>
       <div class="px-5 py-3 bg-zinc-50 border-t border-zinc-100 flex justify-end gap-2">
@@ -454,7 +461,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.0.5';
+    const APP_VERSION = '1.0.6';
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
     const ACTIVE_TAB_KEY = 'shiftflow_active_tab';
 
@@ -504,6 +511,73 @@
     let currentShiftType = 'morning';
     let latestNetPay = 0;
 
+    function backupDataJSON() {
+      const payload = {
+        app: 'ShiftFlow',
+        version: APP_VERSION,
+        exportedAt: new Date().toISOString(),
+        config,
+        shifts,
+        actualPayslips
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const todayStr = formatKey(new Date());
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `shiftflow-backup-${todayStr}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function triggerRestoreFile() {
+      const input = document.getElementById('restoreFileInput');
+      input.value = '';
+      input.click();
+    }
+
+    function handleRestoreFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || typeof parsed !== 'object' || !parsed.shifts || typeof parsed.shifts !== 'object') {
+            showInfoPopup('ไฟล์ไม่ถูกต้อง', 'กรุณาเลือกไฟล์สำรองข้อมูล (.json) ที่ส่งออกจาก ShiftFlow ครับ');
+            return;
+          }
+          config = { ...DEFAULT_CONFIG, ...(parsed.config && typeof parsed.config === 'object' ? parsed.config : {}) };
+          shifts = parsed.shifts;
+          actualPayslips = parsed.actualPayslips && typeof parsed.actualPayslips === 'object' ? parsed.actualPayslips : {};
+
+          localStorage.setItem('shiftflow_config', JSON.stringify(config));
+          localStorage.setItem('shiftflow_data', JSON.stringify(shifts));
+          localStorage.setItem('shiftflow_actuals', JSON.stringify(actualPayslips));
+
+          render();
+          showInfoPopup('นำเข้าข้อมูลสำเร็จ', `โหลดข้อมูลจากไฟล์ "${file.name}" ลงเครื่องนี้เรียบร้อยแล้วครับ`);
+        } catch (err) {
+          showInfoPopup('อ่านไฟล์ไม่ได้', 'ไฟล์ข้อมูลเสียหายหรือไม่ใช่รูปแบบ JSON ที่ถูกต้องครับ');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function showInfoPopup(title, message) {
+      document.getElementById('updatePopupTitle').textContent = title;
+      document.getElementById('updatePopupMessage').textContent = message;
+      document.getElementById('updateCancelBtn').classList.add('hidden');
+      const confirmBtn = document.getElementById('updateConfirmBtn');
+      confirmBtn.classList.remove('hidden');
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = 'ตกลง';
+      confirmBtn.onclick = closeUpdatePopup;
+      const modal = document.getElementById('updatePopupModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
     function switchCategory(tab) {
       const isOverview = tab === 'overview';
       document.getElementById('sectionOverview').classList.toggle('hidden', !isOverview);
@@ -540,12 +614,15 @@
     }
 
     function openUpdatePopup() {
+      document.getElementById('updatePopupTitle').textContent = 'อัปเดตโค้ด & ล้างแคชหน้าเว็บ';
       document.getElementById('updatePopupMessage').textContent =
         `กำลังเตรียมล้างแคชหน้าเว็บและโหลดเวอร์ชันล่าสุด (v${APP_VERSION}) ข้อมูลกะงานและเงินเดือนที่คุณบันทึกไว้จะไม่หายครับ`;
       document.getElementById('updateCancelBtn').classList.remove('hidden');
-      document.getElementById('updateConfirmBtn').classList.remove('hidden');
-      document.getElementById('updateConfirmBtn').disabled = false;
-      document.getElementById('updateConfirmBtn').textContent = 'ยืนยันอัปเดต';
+      const confirmBtn = document.getElementById('updateConfirmBtn');
+      confirmBtn.classList.remove('hidden');
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = 'ยืนยันอัปเดต';
+      confirmBtn.onclick = applyAppUpdate;
       const modal = document.getElementById('updatePopupModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
