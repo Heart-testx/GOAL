@@ -19,262 +19,223 @@
             sans: ['"IBM Plex Sans Thai"', 'sans-serif'],
           },
           colors: {
-            surface: '#F7F8FA',
+            surface: '#FAFAFA',
             ink: '#18181B',
-            muted: '#64748B',
-            morning: { bg: '#FFFBEB', text: '#B45309', border: '#FDE68A', dot: '#F59E0B' },
-            mid: { bg: '#EFF6FF', text: '#1D4ED8', border: '#BFDBFE', dot: '#3B82F6' },
-            close: { bg: '#F5F3FF', text: '#6D28D9', border: '#DDD6FE', dot: '#7C3AED' },
-            off: { bg: '#F1F5F9', text: '#475569', border: '#CBD5E1', dot: '#94A3B8' },
           }
         }
       }
     }
   </script>
   <style>
-    body { background-color: #F7F8FA; color: #18181B; }
-    .day-cell { transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease; }
-    .day-cell:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.12); }
-    .modal-backdrop { background-color: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px); }
+    body { background-color: #FAFAFA; color: #18181B; }
+    .day-cell { transition: background-color 0.14s ease; }
+    .day-cell:hover { background-color: #F4F4F5; }
+    .modal-backdrop { background-color: rgba(24, 24, 27, 0.35); backdrop-filter: blur(3px); }
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      from { opacity: 0; transform: scale(0.97) translateY(6px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .animate-pop { animation: popIn 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
+    .animate-pop { animation: popIn 0.16s cubic-bezier(0.16, 1, 0.3, 1); }
   </style>
 </head>
 <body class="min-h-screen antialiased pb-16">
 
   <!-- Update Banner (Shown when a newer APP_VERSION is detected) -->
-  <div id="updateBanner" class="hidden bg-emerald-600 text-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
+  <div id="updateBanner" class="hidden bg-zinc-900 text-white border-b border-zinc-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3 text-xs">
       <div class="flex items-center gap-2">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-200 animate-pulse"></span>
-        <span>มีเวอร์ชันใหม่ (<strong id="newVersionLabel"></strong>) — ข้อมูลกะงานและเงินเดือนของคุณจะไม่หาย</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <span>มีอัปเดตใหม่ <strong id="newVersionLabel" class="font-semibold"></strong> — ข้อมูลที่บันทึกไว้จะไม่หาย</span>
       </div>
-      <button onclick="applyAppUpdate()" class="shrink-0 px-3 py-1 rounded-lg bg-white text-emerald-700 font-semibold hover:bg-emerald-50 transition shadow-sm">
+      <button onclick="applyAppUpdate()" class="shrink-0 px-2.5 py-1 rounded-md bg-white text-zinc-900 font-medium hover:bg-zinc-100 transition">
         อัปเดตตอนนี้
       </button>
     </div>
   </div>
 
   <!-- Header -->
-  <header class="bg-white border-b border-slate-200/80 sticky top-0 z-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-zinc-900 text-white flex items-center justify-center font-semibold text-sm shadow-sm">
-          กะ
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base font-semibold leading-tight tracking-tight">ShiftFlow</h1>
-            <span id="versionTag" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-medium"></span>
-          </div>
-          <p class="text-[11px] text-slate-500">ระบบบันทึกกะงาน • ตัดยอดทุกวันที่ 20</p>
-        </div>
+  <header class="bg-white/90 backdrop-blur border-b border-zinc-200/70 sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="text-sm font-semibold tracking-tight">ShiftFlow</span>
+        <span id="versionTag" class="text-[11px] text-zinc-400 font-normal"></span>
+        <span class="hidden sm:inline text-zinc-300">•</span>
+        <span class="hidden sm:inline text-xs text-zinc-400">ตัดยอดทุกวันที่ 20</span>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="headerUpdateBtn" onclick="applyAppUpdate()" class="hidden px-2.5 py-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition items-center gap-1 shadow-sm" title="ล้างแคชหน้าเว็บและโหลดโค้ดใหม่ (ข้อมูลไม่หาย)">
+      <div class="flex items-center gap-1.5">
+        <button id="headerUpdateBtn" onclick="applyAppUpdate()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition" title="ล้างแคชหน้าเว็บและโหลดโค้ดใหม่ (ข้อมูลไม่หาย)">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           <span>อัปเดต</span>
         </button>
-        <button onclick="openSettings()" class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
-          ตั้งค่าฐานเงินเดือน
+        <button onclick="openSettings()" class="px-2.5 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition">
+          ตั้งค่า
         </button>
         <button onclick="exportCSV()" class="px-3 py-1.5 text-xs font-medium text-white bg-zinc-900 hover:bg-zinc-800 rounded-lg transition">
-          ส่งออก CSV
+          CSV
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-5">
 
-    <!-- Cycle Selector & Net Pay Highlight -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-      <!-- Net Pay Card -->
-      <div class="lg:col-span-5 bg-zinc-900 text-white rounded-2xl p-6 flex flex-col justify-between shadow-sm">
-        <div class="flex items-center justify-between">
-          <span class="text-xs uppercase tracking-wider text-zinc-400 font-medium">รายได้สุทธิประมาณการ</span>
-          <span id="cycleBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-200"></span>
+    <!-- Minimal Summary Strip -->
+    <div class="bg-white border border-zinc-200/80 rounded-2xl p-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-zinc-100">
+        <div>
+          <div class="flex items-center gap-2 text-xs text-zinc-400">
+            <span>รายได้สุทธิประมาณการ</span>
+            <span>•</span>
+            <span id="cycleBadge"></span>
+          </div>
+          <div class="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-900 mt-1" id="netPayDisplay">฿0.00</div>
         </div>
-        <div class="my-4">
-          <div class="text-4xl font-bold tracking-tight" id="netPayDisplay">฿0.00</div>
-          <p class="text-xs text-zinc-400 mt-1" id="subSummaryText">ฐาน 15,000 + ค่าอาหาร + ค่ากะปิด + OT - ประกันสังคม</p>
-        </div>
-        <div class="grid grid-cols-3 gap-2 pt-4 border-t border-zinc-800 text-center">
-          <div>
-            <div class="text-[11px] text-zinc-400">วันทำงาน</div>
-            <div class="text-base font-semibold" id="workDaysCount">0 วัน</div>
-          </div>
-          <div>
-            <div class="text-[11px] text-zinc-400">กะปิด (+50฿)</div>
-            <div class="text-base font-semibold text-violet-300" id="closeShiftCount">0 กะ</div>
-          </div>
-          <div>
-            <div class="text-[11px] text-zinc-400">ชั่วโมง OT</div>
-            <div class="text-base font-semibold text-emerald-300" id="otHoursCount">0 ชม.</div>
-          </div>
+
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-zinc-500">
+          <div>ทำงาน <strong class="text-zinc-900 font-semibold" id="workDaysCount">0 วัน</strong></div>
+          <div>กะปิด <strong class="text-violet-600 font-semibold" id="closeShiftCount">0 กะ</strong></div>
+          <div>OT <strong class="text-emerald-600 font-semibold" id="otHoursCount">0 ชม.</strong></div>
+          <div>หักประกันสังคม <strong class="text-zinc-700 font-medium" id="ssoDisplay">-฿845</strong></div>
         </div>
       </div>
 
-      <!-- Breakdown Cards -->
-      <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
-        <div class="bg-white border border-slate-200/80 rounded-2xl p-4 flex flex-col justify-between">
-          <span class="text-xs text-slate-500">ฐานเงินเดือน</span>
-          <div class="text-xl font-semibold mt-2" id="baseSalaryDisplay">฿15,000</div>
-          <span class="text-[11px] text-slate-400 mt-1" id="hourlyRateHint">62.50 ฿/ชม.</span>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 text-xs">
+        <div>
+          <div class="text-zinc-400">ฐานเงินเดือน</div>
+          <div class="text-sm font-semibold text-zinc-800 mt-0.5" id="baseSalaryDisplay">฿15,000</div>
+          <div class="text-[11px] text-zinc-400" id="hourlyRateHint">62.50 ฿/ชม.</div>
         </div>
-        <div class="bg-white border border-slate-200/80 rounded-2xl p-4 flex flex-col justify-between">
-          <span class="text-xs text-slate-500">ค่าอาหารรายวัน</span>
-          <div class="text-xl font-semibold text-amber-600 mt-2" id="mealTotalDisplay">฿0</div>
-          <span class="text-[11px] text-slate-400 mt-1" id="mealHint">0 วัน × 50฿</span>
+        <div>
+          <div class="text-zinc-400">ค่าอาหาร</div>
+          <div class="text-sm font-semibold text-zinc-800 mt-0.5" id="mealTotalDisplay">฿0</div>
+          <div class="text-[11px] text-zinc-400" id="mealHint">0 วัน × 50฿</div>
         </div>
-        <div class="bg-white border border-slate-200/80 rounded-2xl p-4 flex flex-col justify-between">
-          <span class="text-xs text-slate-500">ค่าปิดร้าน (OP)</span>
-          <div class="text-xl font-semibold text-violet-600 mt-2" id="closeBonusDisplay">฿0</div>
-          <span class="text-[11px] text-slate-400 mt-1" id="closeHint">0 กะ × 50฿</span>
+        <div>
+          <div class="text-zinc-400">ค่าปิดร้าน (OP)</div>
+          <div class="text-sm font-semibold text-zinc-800 mt-0.5" id="closeBonusDisplay">฿0</div>
+          <div class="text-[11px] text-zinc-400" id="closeHint">0 กะ × 50฿</div>
         </div>
-        <div class="bg-white border border-slate-200/80 rounded-2xl p-4 flex flex-col justify-between">
-          <span class="text-xs text-slate-500">ค่าล่วงเวลา (OT)</span>
-          <div class="text-xl font-semibold text-emerald-600 mt-2" id="otTotalDisplay">฿0</div>
-          <span class="text-[11px] text-slate-400 mt-1" id="otHint">OT 1.5x = 93.75฿</span>
-        </div>
-        <div class="bg-white border border-slate-200/80 rounded-2xl p-4 flex flex-col justify-between">
-          <span class="text-xs text-slate-500">รวมรายได้</span>
-          <div class="text-xl font-semibold text-slate-800 mt-2" id="grossPayDisplay">฿0</div>
-          <span class="text-[11px] text-slate-400 mt-1">ก่อนหักรายการ</span>
-        </div>
-        <div class="bg-white border border-slate-200/80 rounded-2xl p-4 flex flex-col justify-between">
-          <span class="text-xs text-slate-500">หักประกันสังคม</span>
-          <div class="text-xl font-semibold text-rose-500 mt-2" id="ssoDisplay">-฿845</div>
-          <span class="text-[11px] text-slate-400 mt-1">ปรับแก้ได้ในตั้งค่า</span>
+        <div>
+          <div class="text-zinc-400">ค่า OT</div>
+          <div class="text-sm font-semibold text-zinc-800 mt-0.5" id="otTotalDisplay">฿0</div>
+          <div class="text-[11px] text-zinc-400" id="otHint">1.5x = 93.75 ฿/ชม.</div>
         </div>
       </div>
     </div>
 
-    <!-- Toolbar & Cycle Navigation -->
-    <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+    <!-- Minimal Calendar Card -->
+    <div class="bg-white border border-zinc-200/80 rounded-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-zinc-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-2">
-          <button onclick="changeCycle(-1)" class="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 transition" title="รอบก่อนหน้า">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <button onclick="changeCycle(-1)" class="w-8 h-8 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-zinc-600 flex items-center justify-center transition" title="รอบก่อนหน้า">
+            ‹
           </button>
-          <div class="px-2">
-            <h2 class="text-base sm:text-lg font-semibold tracking-tight" id="cycleTitle">รอบตัดยอด</h2>
-            <p class="text-xs text-slate-500">กดที่วันที่ใดก็ได้เพื่อบันทึกย้อนหลัง ล่วงหน้า หรือแก้ไข</p>
-          </div>
-          <button onclick="changeCycle(1)" class="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 transition" title="รอบถัดไป">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <button onclick="changeCycle(1)" class="w-8 h-8 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-zinc-600 flex items-center justify-center transition" title="รอบถัดไป">
+            ›
           </button>
-          <button onclick="goTodayCycle()" class="ml-1 px-2.5 py-1 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
-            รอบปัจจุบัน
+          <h2 class="text-sm sm:text-base font-semibold tracking-tight ml-1" id="cycleTitle">รอบตัดยอด</h2>
+          <button onclick="goTodayCycle()" class="px-2 py-1 text-[11px] text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 rounded-md transition">
+            วันนี้
           </button>
         </div>
 
-        <!-- Legend -->
-        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>กะเช้า</span>
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>กะกลาง</span>
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span>กะปิด (+50฿)</span>
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>วันหยุด</span>
+        <!-- Subtle Dot Legend -->
+        <div class="flex flex-wrap items-center gap-4 text-[11px] text-zinc-500">
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>เช้า</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500"></span>กลาง</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-violet-500"></span>ปิด (+50)</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-zinc-300"></span>หยุด</span>
         </div>
       </div>
 
-      <!-- Day Grid (21 -> 20) -->
-      <div id="calendarGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-2.5"></div>
+      <!-- Clean Hairline Grid -->
+      <div id="calendarGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 divide-y divide-x divide-zinc-100"></div>
     </div>
   </main>
 
   <!-- Shift Entry / Edit Modal -->
   <div id="shiftModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white rounded-2xl w-full max-w-md shadow-xl border border-slate-200 animate-pop overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+    <div class="bg-white rounded-2xl w-full max-w-md shadow-xl border border-zinc-200 animate-pop overflow-hidden">
+      <div class="px-5 py-4 border-b border-zinc-100 flex items-center justify-between">
         <div>
-          <h3 class="text-base font-semibold" id="modalDateTitle">บันทึกกะงาน</h3>
-          <p class="text-xs text-slate-500" id="modalDateSubtitle">เลือกประเภทกะและเวลาเข้างาน</p>
+          <h3 class="text-sm font-semibold" id="modalDateTitle">บันทึกกะงาน</h3>
+          <p class="text-[11px] text-zinc-400">คลิกเพื่อบันทึกหรือแก้ไขข้อมูล</p>
         </div>
-        <button onclick="closeShiftModal()" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+        <button onclick="closeShiftModal()" class="p-1.5 text-zinc-400 hover:text-zinc-700 rounded-lg hover:bg-zinc-100">✕</button>
       </div>
 
       <div class="p-5 space-y-4">
-        <!-- Shift Type Buttons -->
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-2">ประเภทกะ</label>
+          <label class="block text-xs font-medium text-zinc-600 mb-2">ประเภทกะ</label>
           <div class="grid grid-cols-2 gap-2" id="shiftTypeButtons">
-            <button type="button" data-type="morning" onclick="selectShiftType('morning')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
-              <div class="text-sm font-semibold">กะเช้า</div>
-              <div class="text-[11px] opacity-75">08:00 / 09:00</div>
+            <button type="button" data-type="morning" onclick="selectShiftType('morning')" class="shift-btn py-2 px-3 rounded-xl border text-left transition">
+              <div class="flex items-center gap-1.5 text-xs font-semibold"><span class="w-2 h-2 rounded-full bg-amber-400"></span>กะเช้า</div>
+              <div class="text-[11px] text-zinc-400 mt-0.5 pl-3.5">08:00 / 09:00</div>
             </button>
-            <button type="button" data-type="mid" onclick="selectShiftType('mid')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
-              <div class="text-sm font-semibold">กะกลาง</div>
-              <div class="text-[11px] opacity-75">10:00 - 13:00</div>
+            <button type="button" data-type="mid" onclick="selectShiftType('mid')" class="shift-btn py-2 px-3 rounded-xl border text-left transition">
+              <div class="flex items-center gap-1.5 text-xs font-semibold"><span class="w-2 h-2 rounded-full bg-blue-500"></span>กะกลาง</div>
+              <div class="text-[11px] text-zinc-400 mt-0.5 pl-3.5">10:00 - 13:00</div>
             </button>
-            <button type="button" data-type="close" onclick="selectShiftType('close')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
-              <div class="text-sm font-semibold">กะปิด (+50฿)</div>
-              <div class="text-[11px] opacity-75">16:00 - 01:00</div>
+            <button type="button" data-type="close" onclick="selectShiftType('close')" class="shift-btn py-2 px-3 rounded-xl border text-left transition">
+              <div class="flex items-center gap-1.5 text-xs font-semibold"><span class="w-2 h-2 rounded-full bg-violet-500"></span>กะปิด (+50฿)</div>
+              <div class="text-[11px] text-zinc-400 mt-0.5 pl-3.5">16:00 - 01:00</div>
             </button>
-            <button type="button" data-type="off" onclick="selectShiftType('off')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
-              <div class="text-sm font-semibold">วันหยุด / OFF</div>
-              <div class="text-[11px] opacity-75">ไม่รับค่าอาหาร</div>
+            <button type="button" data-type="off" onclick="selectShiftType('off')" class="shift-btn py-2 px-3 rounded-xl border text-left transition">
+              <div class="flex items-center gap-1.5 text-xs font-semibold"><span class="w-2 h-2 rounded-full bg-zinc-300"></span>วันหยุด</div>
+              <div class="text-[11px] text-zinc-400 mt-0.5 pl-3.5">OFF</div>
             </button>
           </div>
         </div>
 
-        <!-- Time Preset Selector -->
         <div id="timeSection">
-          <label class="block text-xs font-medium text-slate-600 mb-1.5">เวลาทำงาน</label>
-          <select id="timeSlotSelect" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900"></select>
+          <label class="block text-xs font-medium text-zinc-600 mb-1.5">เวลาทำงาน</label>
+          <select id="timeSlotSelect" class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs bg-zinc-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900"></select>
         </div>
 
-        <!-- Allowances Toggle -->
-        <div id="allowanceSection" class="flex flex-col gap-2 pt-1">
-          <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 cursor-pointer">
-            <span class="text-xs font-medium text-slate-700">รับค่าอาหารรายวัน (+<span id="modalMealRate">50</span>฿)</span>
+        <div id="allowanceSection" class="space-y-2">
+          <label class="flex items-center justify-between px-3 py-2 rounded-xl border border-zinc-100 bg-zinc-50/60 cursor-pointer">
+            <span class="text-xs text-zinc-700">ค่าอาหารรายวัน (+<span id="modalMealRate">50</span>฿)</span>
             <input type="checkbox" id="mealToggle" class="w-4 h-4 accent-zinc-900 rounded">
           </label>
-          <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 cursor-pointer">
-            <span class="text-xs font-medium text-slate-700">รับค่าปิดร้าน / OP (+<span id="modalCloseRate">50</span>฿)</span>
-            <input type="checkbox" id="closeBonusToggle" class="w-4 h-4 accent-violet-600 rounded">
+          <label class="flex items-center justify-between px-3 py-2 rounded-xl border border-zinc-100 bg-zinc-50/60 cursor-pointer">
+            <span class="text-xs text-zinc-700">ค่าปิดร้าน / OP (+<span id="modalCloseRate">50</span>฿)</span>
+            <input type="checkbox" id="closeBonusToggle" class="w-4 h-4 accent-zinc-900 rounded">
           </label>
         </div>
 
-        <!-- OT Section -->
-        <div class="grid grid-cols-2 gap-3 pt-1">
+        <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">ชั่วโมง OT</label>
-            <input type="number" id="otHoursInput" min="0" step="0.5" value="0" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900" placeholder="0">
+            <label class="block text-xs font-medium text-zinc-600 mb-1">ชั่วโมง OT</label>
+            <input type="number" id="otHoursInput" min="0" step="0.5" value="0" class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-zinc-900">
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">ตัวคูณเรท OT</label>
-            <select id="otRateSelect" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-zinc-900">
-              <option value="1.5">1.5x (ปกติ 93.75฿/ชม.)</option>
-              <option value="1">1.0x (วันหยุด 62.50฿/ชม.)</option>
-              <option value="2">2.0x (วันหยุด 125฿/ชม.)</option>
-              <option value="3">3.0x (OT วันหยุด 187.50฿)</option>
+            <label class="block text-xs font-medium text-zinc-600 mb-1">ตัวคูณ OT</label>
+            <select id="otRateSelect" class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs bg-zinc-50 focus:outline-none focus:ring-2 focus:ring-zinc-900">
+              <option value="1.5">1.5x (93.75฿/ชม.)</option>
+              <option value="1">1.0x (62.50฿/ชม.)</option>
+              <option value="2">2.0x (125฿/ชม.)</option>
+              <option value="3">3.0x (187.50฿/ชม.)</option>
             </select>
           </div>
         </div>
 
-        <!-- Notes -->
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">หมายเหตุ (ไม่บังคับ)</label>
-          <input type="text" id="noteInput" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900" placeholder="เช่น แทนกะเพื่อน, ปิดร้านดึก">
+          <label class="block text-xs font-medium text-zinc-600 mb-1">หมายเหตุ</label>
+          <input type="text" id="noteInput" class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-zinc-900" placeholder="ไม่บังคับ">
         </div>
       </div>
 
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
-        <button type="button" id="deleteBtn" onclick="deleteShift()" class="px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-xl transition hidden">
-          ลบข้อมูลวันนี้
+      <div class="px-5 py-3 bg-zinc-50 border-t border-zinc-100 flex items-center justify-between gap-2">
+        <button type="button" id="deleteBtn" onclick="deleteShift()" class="px-3 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-lg transition hidden">
+          ลบ
         </button>
         <div class="flex items-center gap-2 ml-auto">
-          <button type="button" onclick="closeShiftModal()" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-200 rounded-xl transition">
+          <button type="button" onclick="closeShiftModal()" class="px-3.5 py-1.5 text-xs font-medium text-zinc-600 hover:bg-zinc-200/70 rounded-lg transition">
             ยกเลิก
           </button>
-          <button type="button" onclick="saveShift()" class="px-5 py-2 text-xs font-semibold text-white bg-zinc-900 hover:bg-zinc-800 rounded-xl transition shadow-sm">
-            บันทึกกะงาน
+          <button type="button" onclick="saveShift()" class="px-4 py-1.5 text-xs font-medium text-white bg-zinc-900 hover:bg-zinc-800 rounded-lg transition">
+            บันทึก
           </button>
         </div>
       </div>
@@ -283,44 +244,42 @@
 
   <!-- Settings Modal -->
   <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white rounded-2xl w-full max-w-sm shadow-xl border border-slate-200 animate-pop overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-        <h3 class="text-base font-semibold">ตั้งค่าฐานเงินเดือน</h3>
-        <button onclick="closeSettings()" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg">✕</button>
+    <div class="bg-white rounded-2xl w-full max-w-sm shadow-xl border border-zinc-200 animate-pop overflow-hidden">
+      <div class="px-5 py-4 border-b border-zinc-100 flex items-center justify-between">
+        <h3 class="text-sm font-semibold">ตั้งค่าฐานเงินเดือน</h3>
+        <button onclick="closeSettings()" class="p-1.5 text-zinc-400 hover:text-zinc-700 rounded-lg">✕</button>
       </div>
-      <div class="p-5 space-y-3.5">
+      <div class="p-5 space-y-3">
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">ฐานเงินเดือน (บาท)</label>
-          <input type="number" id="setBaseSalary" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          <label class="block text-xs font-medium text-zinc-600 mb-1">ฐานเงินเดือน (บาท)</label>
+          <input type="number" id="setBaseSalary" class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs">
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">ค่าอาหาร/วัน (บาท)</label>
-            <input type="number" id="setMealRate" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+            <label class="block text-xs font-medium text-zinc-600 mb-1">ค่าอาหาร/วัน</label>
+            <input type="number" id="setMealRate" class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs">
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">ค่าปิดร้าน/กะ (บาท)</label>
-            <input type="number" id="setCloseRate" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+            <label class="block text-xs font-medium text-zinc-600 mb-1">ค่าปิดร้าน/กะ</label>
+            <input type="number" id="setCloseRate" class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs">
           </div>
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">หักประกันสังคม (บาท/เดือน)</label>
-          <input type="number" id="setSSO" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+          <label class="block text-xs font-medium text-zinc-600 mb-1">หักประกันสังคม</label>
+          <input type="number" id="setSSO" class="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs">
         </div>
       </div>
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
-        <button onclick="closeSettings()" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-200 rounded-xl">ยกเลิก</button>
-        <button onclick="saveSettings()" class="px-5 py-2 text-xs font-semibold text-white bg-zinc-900 hover:bg-zinc-800 rounded-xl">บันทึกการตั้งค่า</button>
+      <div class="px-5 py-3 bg-zinc-50 border-t border-zinc-100 flex justify-end gap-2">
+        <button onclick="closeSettings()" class="px-3.5 py-1.5 text-xs font-medium text-zinc-600 hover:bg-zinc-200/70 rounded-lg">ยกเลิก</button>
+        <button onclick="saveSettings()" class="px-4 py-1.5 text-xs font-medium text-white bg-zinc-900 hover:bg-zinc-800 rounded-lg">บันทึก</button>
       </div>
     </div>
   </div>
 
   <script>
-    // เปลี่ยนเลขเวอร์ชันนี้ทุกครั้งที่อัปเดตโค้ด เช่น '1.0.0' -> '1.0.1'
     const APP_VERSION = '1.0.0';
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
 
-    // Default Config from Payslip
     const DEFAULT_CONFIG = {
       baseSalary: 15000,
       mealRate: 50,
@@ -335,6 +294,13 @@
       off: ['หยุดพัก']
     };
 
+    const SHIFT_META = {
+      morning: { label: 'เช้า', dot: 'bg-amber-400', num: 'text-zinc-900' },
+      mid: { label: 'กลาง', dot: 'bg-blue-500', num: 'text-zinc-900' },
+      close: { label: 'ปิด', dot: 'bg-violet-500', num: 'text-zinc-900' },
+      off: { label: 'หยุด', dot: 'bg-zinc-300', num: 'text-zinc-400' }
+    };
+
     const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
     const THAI_DAYS = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
 
@@ -344,31 +310,21 @@
     let selectedDateKey = null;
     let currentShiftType = 'morning';
 
-    // Update check logic (never touches shiftflow_data or shiftflow_config)
     function initUpdateChecker() {
       document.getElementById('versionTag').textContent = `v${APP_VERSION}`;
       const seenVersion = localStorage.getItem(SEEN_VERSION_KEY);
-
       if (!seenVersion) {
-        // First time opening on this browser
         localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION);
         return;
       }
-
       if (seenVersion !== APP_VERSION) {
         document.getElementById('newVersionLabel').textContent = `v${APP_VERSION}`;
         document.getElementById('updateBanner').classList.remove('hidden');
-        const headerBtn = document.getElementById('headerUpdateBtn');
-        headerBtn.classList.remove('hidden');
-        headerBtn.classList.add('inline-flex');
       }
     }
 
     async function applyAppUpdate() {
-      // Mark current version as seen so banner hides after reload
       localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION);
-
-      // Clear Cache Storage & Service Workers if present without touching localStorage shift data
       if ('caches' in window) {
         try {
           const cacheKeys = await caches.keys();
@@ -381,14 +337,11 @@
           await Promise.all(regs.map(r => r.update()));
         } catch (e) {}
       }
-
-      // Force reload bypassing HTTP cache
       const url = new URL(window.location.href);
       url.searchParams.set('v', `${APP_VERSION}_${Date.now()}`);
       window.location.replace(url.toString());
     }
 
-    // Determine which 20th cut-off cycle today belongs to
     function getCurrentCycleEndDate() {
       const today = new Date();
       let year = today.getFullYear();
@@ -454,9 +407,8 @@
         const isToday = key === todayKey;
         const isCutoff = date.getDate() === 20;
 
-        let cardStyle = 'bg-slate-50/70 border-slate-200/70 hover:border-slate-300';
-        let badgeHtml = `<span class="text-[11px] text-slate-400">ยังไม่ได้ลงกะ</span>`;
-        let detailHtml = '';
+        let bodyHtml = `<div class="text-[11px] text-zinc-300 mt-5">—</div>`;
+        let numColor = 'text-zinc-700';
 
         if (entry) {
           if (entry.type !== 'off') workDays++;
@@ -467,48 +419,42 @@
             otPayTotal += Number(entry.otHours) * hourlyRate * Number(entry.otRate || 1.5);
           }
 
-          if (entry.type === 'morning') {
-            cardStyle = 'bg-morning-bg border-morning-border';
-            badgeHtml = `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-morning-text"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>กะเช้า</span>`;
-          } else if (entry.type === 'mid') {
-            cardStyle = 'bg-mid-bg border-mid-border';
-            badgeHtml = `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-mid-text"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>กะกลาง</span>`;
-          } else if (entry.type === 'close') {
-            cardStyle = 'bg-close-bg border-close-border';
-            badgeHtml = `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-close-text"><span class="w-1.5 h-1.5 rounded-full bg-violet-600"></span>กะปิด</span>`;
-          } else {
-            cardStyle = 'bg-off-bg border-off-border opacity-80';
-            badgeHtml = `<span class="text-[11px] font-medium text-off-text">วันหยุด</span>`;
-          }
+          const meta = SHIFT_META[entry.type] || SHIFT_META.off;
+          numColor = meta.num;
 
-          detailHtml = `
-            <div class="text-xs font-medium text-slate-700 mt-1">${entry.time || ''}</div>
-            <div class="flex flex-wrap gap-1 mt-1.5">
-              ${entry.closeBonus ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-violet-600 text-white font-medium">+${config.closeRate}฿</span>` : ''}
-              ${entry.otHours > 0 ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white font-medium">OT ${entry.otHours}ชม.</span>` : ''}
+          const extras = [
+            entry.closeBonus ? `+${config.closeRate}` : '',
+            entry.otHours > 0 ? `OT ${entry.otHours}h` : ''
+          ].filter(Boolean).join(' · ');
+
+          bodyHtml = `
+            <div class="mt-3 space-y-0.5">
+              <div class="flex items-center gap-1.5 text-xs font-medium text-zinc-800">
+                <span class="w-1.5 h-1.5 rounded-full ${meta.dot} shrink-0"></span>
+                <span>${meta.label}</span>
+              </div>
+              <div class="text-[11px] text-zinc-500 pl-3">${entry.type === 'off' ? '' : (entry.time || '')}</div>
+              ${extras ? `<div class="text-[10px] text-zinc-400 pl-3 pt-0.5">${extras}</div>` : ''}
             </div>
-            ${entry.note ? `<div class="text-[10px] text-slate-500 truncate mt-1">${entry.note}</div>` : ''}
           `;
         }
 
         const cell = document.createElement('button');
         cell.type = 'button';
         cell.onclick = () => openShiftModal(key, date);
-        cell.className = `day-cell text-left p-3 rounded-xl border min-h-[108px] flex flex-col justify-between ${cardStyle} ${isToday ? 'ring-2 ring-zinc-900 ring-offset-1' : ''}`;
+        if (entry && entry.note) cell.title = entry.note;
+        cell.className = `day-cell text-left p-3.5 min-h-[96px] flex flex-col justify-between bg-white ${isToday ? 'bg-zinc-50/90' : ''}`;
         cell.innerHTML = `
-          <div class="flex items-start justify-between w-full">
-            <div>
-              <span class="text-sm font-bold ${isToday ? 'text-zinc-900' : 'text-slate-700'}">${date.getDate()}</span>
-              <span class="text-[10px] text-slate-400 ml-0.5">${THAI_MONTHS[date.getMonth()]}</span>
+          <div class="flex items-center justify-between w-full">
+            <div class="flex items-baseline gap-1">
+              <span class="text-sm font-semibold ${isToday ? 'underline decoration-zinc-900 underline-offset-4' : ''} ${numColor}">${date.getDate()}</span>
+              <span class="text-[10px] text-zinc-400">${THAI_MONTHS[date.getMonth()]}</span>
             </div>
-            <span class="text-[10px] ${isCutoff ? 'px-1.5 py-0.5 rounded bg-rose-100 text-rose-600 font-semibold' : 'text-slate-400'}">
+            <span class="text-[10px] ${isCutoff ? 'text-zinc-900 font-semibold' : 'text-zinc-400'}">
               ${isCutoff ? 'ตัดยอด' : THAI_DAYS[date.getDay()]}
             </span>
           </div>
-          <div class="mt-2 w-full">
-            ${badgeHtml}
-            ${detailHtml}
-          </div>
+          <div class="w-full">${bodyHtml}</div>
         `;
         grid.appendChild(cell);
       });
@@ -526,7 +472,6 @@
       document.getElementById('closeHint').textContent = `${closeShifts} กะ × ${config.closeRate}฿`;
       document.getElementById('otTotalDisplay').textContent = formatMoney(otPayTotal);
       document.getElementById('otHint').textContent = `1.5x = ${(hourlyRate * 1.5).toFixed(2)} ฿/ชม.`;
-      document.getElementById('grossPayDisplay').textContent = formatMoney(grossPay);
       document.getElementById('ssoDisplay').textContent = `-${formatMoney(config.sso)}`;
       document.getElementById('netPayDisplay').textContent = '฿' + netPay.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -558,10 +503,10 @@
 
       const hourly = getHourlyRate();
       const otSelect = document.getElementById('otRateSelect');
-      otSelect.options[0].text = `1.5x (ปกติ ${(hourly * 1.5).toFixed(2)}฿/ชม.)`;
-      otSelect.options[1].text = `1.0x (วันหยุด ${hourly.toFixed(2)}฿/ชม.)`;
-      otSelect.options[2].text = `2.0x (วันหยุด ${(hourly * 2).toFixed(2)}฿/ชม.)`;
-      otSelect.options[3].text = `3.0x (OT วันหยุด ${(hourly * 3).toFixed(2)}฿)`;
+      otSelect.options[0].text = `1.5x (${(hourly * 1.5).toFixed(2)}฿/ชม.)`;
+      otSelect.options[1].text = `1.0x (${hourly.toFixed(2)}฿/ชม.)`;
+      otSelect.options[2].text = `2.0x (${(hourly * 2).toFixed(2)}฿/ชม.)`;
+      otSelect.options[3].text = `3.0x (${(hourly * 3).toFixed(2)}฿/ชม.)`;
 
       if (entry) {
         selectShiftType(entry.type, entry.time);
@@ -588,15 +533,10 @@
       currentShiftType = type;
       document.querySelectorAll('.shift-btn').forEach(btn => {
         const isSelected = btn.dataset.type === type;
-        btn.className = 'shift-btn py-2.5 px-3 rounded-xl border text-left transition ';
-        if (isSelected) {
-          if (type === 'morning') btn.className += 'bg-amber-50 border-amber-400 text-amber-800 ring-1 ring-amber-400';
-          else if (type === 'mid') btn.className += 'bg-blue-50 border-blue-400 text-blue-800 ring-1 ring-blue-400';
-          else if (type === 'close') btn.className += 'bg-violet-50 border-violet-500 text-violet-800 ring-1 ring-violet-500';
-          else btn.className += 'bg-slate-200 border-slate-400 text-slate-800';
-        } else {
-          btn.className += 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50';
-        }
+        btn.className = 'shift-btn py-2 px-3 rounded-xl border text-left transition ' +
+          (isSelected
+            ? 'border-zinc-900 bg-zinc-50 ring-1 ring-zinc-900'
+            : 'border-zinc-200 bg-white hover:bg-zinc-50');
       });
 
       const select = document.getElementById('timeSlotSelect');
@@ -613,7 +553,7 @@
         document.getElementById('mealToggle').checked = type !== 'off';
         document.getElementById('closeBonusToggle').checked = type === 'close';
       }
-      document.getElementById('allowanceSection').style.display = type === 'off' ? 'none' : 'flex';
+      document.getElementById('allowanceSection').style.display = type === 'off' ? 'none' : 'block';
       document.getElementById('timeSection').style.display = type === 'off' ? 'none' : 'block';
     }
 
@@ -691,7 +631,6 @@
       a.click();
     }
 
-    // Initial render
     initUpdateChecker();
     render();
   </script>
