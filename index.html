@@ -6,7 +6,17 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>บันทึกกะงาน & คำนวณเงินเดือน</title>
+  <meta name="theme-color" content="#09090B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftFlow" />
+  <meta name="application-name" content="ShiftFlow" />
+
+  <!-- Custom SVG App Icon (No external image file needed) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2318181B'/%3E%3Cstop offset='55%25' stop-color='%2309090B'/%3E%3Cstop offset='100%25' stop-color='%231E1B4B'/%3E%3C/linearGradient%3E%3ClinearGradient id='accent' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23A78BFA'/%3E%3Cstop offset='50%25' stop-color='%3D%2334D399'/%3E%3Cstop offset='100%25' stop-color='%23FBBF24'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='124' fill='url(%23bg)'/%3E%3Crect x='20' y='20' width='472' height='472' rx='106' fill='none' stroke='url(%23accent)' stroke-width='5' stroke-opacity='0.45'/%3E%3Ccircle cx='356' cy='156' r='22' fill='%2334D399'/%3E%3Ccircle cx='356' cy='156' r='36' fill='none' stroke='%2334D399' stroke-opacity='0.28' stroke-width='8'/%3E%3Cpath d='M148 182 C148 152 174 134 214 134 C252 134 276 150 276 176 C276 198 258 210 222 216 L196 220 C176 223 166 230 166 242 C166 256 182 266 212 266 C240 266 260 256 272 242 L302 268 C282 292 250 304 210 304 C158 304 126 280 126 244 C126 214 148 196 188 190 L216 186 C232 183 238 178 238 170 C238 160 226 154 208 154 C186 154 172 164 166 186 Z' fill='url(%23accent)'/%3E%3Cpath d='M132 346 H380' stroke='url(%23accent)' stroke-width='10' stroke-linecap='round' stroke-opacity='0.65'/%3E%3Ccircle cx='152' cy='384' r='12' fill='%23FBBF24'/%3E%3Ccircle cx='196' cy='384' r='12' fill='%2360A5FA'/%3E%3Ccircle cx='240' cy='384' r='12' fill='%23A78BFA'/%3E%3Ctext x='272' y='393' fill='%23E4E4E7' font-family='sans-serif' font-size='28' font-weight='700' letter-spacing='3'%3EOT · OP%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2318181B'/%3E%3Cstop offset='55%25' stop-color='%2309090B'/%3E%3Cstop offset='100%25' stop-color='%231E1B4B'/%3E%3C/linearGradient%3E%3ClinearGradient id='accent' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23A78BFA'/%3E%3Cstop offset='50%25' stop-color='%2334D399'/%3E%3Cstop offset='100%25' stop-color='%23FBBF24'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='124' fill='url(%23bg)'/%3E%3Crect x='20' y='20' width='472' height='472' rx='106' fill='none' stroke='url(%23accent)' stroke-width='5' stroke-opacity='0.45'/%3E%3Ccircle cx='356' cy='156' r='22' fill='%2334D399'/%3E%3Ccircle cx='356' cy='156' r='36' fill='none' stroke='%2334D399' stroke-opacity='0.28' stroke-width='8'/%3E%3Cpath d='M148 182 C148 152 174 134 214 134 C252 134 276 150 276 176 C276 198 258 210 222 216 L196 220 C176 223 166 230 166 242 C166 256 182 266 212 266 C240 266 260 256 272 242 L302 268 C282 292 250 304 210 304 C158 304 126 280 126 244 C126 214 148 196 188 190 L216 186 C232 183 238 178 238 170 C238 160 226 154 208 154 C186 154 172 164 166 186 Z' fill='url(%23accent)'/%3E%3Cpath d='M132 346 H380' stroke='url(%23accent)' stroke-width='10' stroke-linecap='round' stroke-opacity='0.65'/%3E%3Ccircle cx='152' cy='384' r='12' fill='%23FBBF24'/%3E%3Ccircle cx='196' cy='384' r='12' fill='%2360A5FA'/%3E%3Ccircle cx='240' cy='384' r='12' fill='%23A78BFA'/%3E%3Ctext x='272' y='393' fill='%23E4E4E7' font-family='sans-serif' font-size='28' font-weight='700' letter-spacing='3'%3EOT · OP%3C/text%3E%3C/svg%3E" />
+
+  <title>ShiftFlow — บันทึกกะงาน & เงินเดือน</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -306,7 +316,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.0.1';
+    const APP_VERSION = '1.0.2';
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
 
     const DEFAULT_CONFIG = {
