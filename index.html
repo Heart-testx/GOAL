@@ -304,7 +304,7 @@
           <h3 id="updatePopupTitle" class="text-sm font-semibold text-white">อัปเดตโค้ด & ล้างแคชหน้าเว็บ</h3>
         </div>
         <p id="updatePopupMessage" class="text-xs text-zinc-300 leading-relaxed">
-          ระบบจะล้างแคชหน้าเว็บและโหลดเวอร์ชันล่าสุด (v1.2.2) โดยที่ข้อมูลกะงานและเงินเดือนที่คุณบันทึกไว้จะไม่หายครับ
+          ระบบจะล้างแคชหน้าเว็บและโหลดเวอร์ชันล่าสุด (v1.2.1) โดยที่ข้อมูลกะงานและเงินเดือนที่คุณบันทึกไว้จะไม่หายครับ
         </p>
       </div>
       <div class="px-5 py-3 bg-[#0E0E13] border-t border-white/[0.07] flex justify-end gap-2">
@@ -511,7 +511,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.2.2';
+    const APP_VERSION = '1.2.1';
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
     const ACTIVE_TAB_KEY = 'shiftflow_active_tab';
 
@@ -704,35 +704,16 @@
     function closeUpdatePopup() { const modal = document.getElementById('updatePopupModal'); modal.classList.add('hidden'); modal.classList.remove('flex'); }
 
     function checkCutoffAlert() {
-      const today = new Date();
-      const dayOfMonth = today.getDate();
-      const cycleKey = getCycleKey(currentCycleEnd.year, currentCycleEnd.month);
+      const today = new Date(), dayOfMonth = today.getDate(), cycleKey = getCycleKey(currentCycleEnd.year, currentCycleEnd.month);
       const dismissedKey = `shiftflow_cutoff_dismissed_${cycleKey}_${today.getFullYear()}-${today.getMonth() + 1}`;
-      const banner = document.getElementById('cutoffAlertBanner');
-
-      if (dayOfMonth < 18 || dayOfMonth > 20) {
-        banner.classList.add('hidden');
-        return;
-      }
-
-      const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
-      const todayStr = formatKey(today);
-      const unfilled = dates.filter(d => formatKey(d) <= todayStr && !shifts[formatKey(d)]).length;
-
-      // กรอกครบถึงวันนี้แล้ว ไม่ต้องแสดงแจ้งเตือน
-      if (unfilled === 0) {
-        banner.classList.add('hidden');
-        return;
-      }
-
-      if (!sessionStorage.getItem(dismissedKey)) {
+      if (dayOfMonth >= 18 && dayOfMonth <= 20 && !sessionStorage.getItem(dismissedKey)) {
+        const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month), todayStr = formatKey(today);
+        const unfilled = dates.filter(d => formatKey(d) <= todayStr && !shifts[formatKey(d)]).length;
         document.getElementById('cutoffAlertText').textContent = dayOfMonth === 20
           ? `วันนี้วันตัดยอด (20) แล้ว! ยังไม่ได้ลงกะในรอบนี้ถึงวันนี้ ${unfilled} วัน`
           : `เหลือเวลา ${20 - dayOfMonth} วันจะถึงวันตัดยอดวันที่ 20 (ยังไม่ได้ลงกะถึงวันนี้ ${unfilled} วัน)`;
-        banner.classList.remove('hidden');
-      } else {
-        banner.classList.add('hidden');
-      }
+        document.getElementById('cutoffAlertBanner').classList.remove('hidden');
+      } else { document.getElementById('cutoffAlertBanner').classList.add('hidden'); }
     }
 
     function dismissCutoffAlert() {
