@@ -18,7 +18,7 @@
   <title>ShiftFlow — บันทึกกะงาน & เงินเดือน</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -26,7 +26,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"IBM Plex Sans Thai"', 'sans-serif'],
+            sans: ['"IBM Plex Sans Thai"', '"Plus Jakarta Sans"', 'sans-serif'],
           }
         }
       }
@@ -40,29 +40,39 @@
       -webkit-tap-highlight-color: transparent;
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     }
+    .ambient-bg {
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(124, 58, 237, 0.14), transparent 42%),
+        radial-gradient(circle at 86% 12%, rgba(16, 185, 129, 0.09), transparent 36%);
+    }
     .num-tab { font-variant-numeric: tabular-nums; }
     button, [role="button"], .day-cell {
       touch-action: manipulation;
       min-height: 36px;
     }
-    .day-cell { transition: background-color 0.14s ease, border-color 0.14s ease; }
-    .day-cell:hover { background-color: #18181D; }
-    .modal-backdrop { background-color: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px); }
+    button:active, .day-cell:active { transform: scale(0.985); }
+    .day-cell { transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease; }
+    .day-cell:hover { background-color: #17171E; }
+    .glass-card {
+      background: linear-gradient(155deg, rgba(24, 24, 33, 0.92) 0%, rgba(15, 15, 20, 0.96) 58%, rgba(25, 20, 46, 0.88) 100%);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 24px 60px -28px rgba(0, 0, 0, 0.85);
+    }
+    .modal-backdrop { background-color: rgba(0, 0, 0, 0.75); backdrop-filter: blur(10px); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.97) translateY(6px); }
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .animate-pop { animation: popIn 0.16s cubic-bezier(0.16, 1, 0.3, 1); }
+    .animate-pop { animation: popIn 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
     @keyframes toastIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .animate-toast { animation: toastIn 0.18s ease-out; }
   </style>
 </head>
-<body class="min-h-screen antialiased pb-24 sm:pb-12 bg-[#09090B] text-zinc-100">
+<body class="min-h-screen antialiased pb-24 sm:pb-12 bg-[#09090B] ambient-bg text-zinc-100">
 
   <input type="file" id="restoreFileInput" accept=".json,application/json" onchange="handleRestoreFile(event)" class="hidden" />
 
@@ -90,26 +100,26 @@
     </div>
   </div>
 
-  <header class="bg-[#09090B]/90 backdrop-blur border-b border-zinc-800/80 sticky top-0 z-20">
+  <header class="bg-[#09090B]/80 backdrop-blur-xl border-b border-white/[0.07] sticky top-0 z-20">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 shrink-0">
-        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-violet-400 via-emerald-400 to-amber-300"></span>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-violet-400 via-emerald-400 to-amber-300 shadow-[0_0_12px_rgba(167,139,250,0.65)]"></span>
         <span class="text-sm font-semibold tracking-tight text-white">ShiftFlow</span>
         <span id="versionTag" class="text-[11px] text-zinc-500 font-normal num-tab"></span>
       </div>
 
       <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar">
-        <button id="headerUpdateBtn" onclick="openUpdatePopup()" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/80 rounded-lg transition shrink-0" title="ล้างแคชหน้าเว็บและโหลดโค้ดใหม่ (ข้อมูลไม่หาย)">
+        <button id="headerUpdateBtn" onclick="openUpdatePopup()" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] rounded-lg transition shrink-0" title="ล้างแคชหน้าเว็บและโหลดโค้ดใหม่ (ข้อมูลไม่หาย)">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
           <span>อัปเดต</span>
         </button>
-        <button onclick="backupDataJSON()" class="px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/80 rounded-lg transition shrink-0" title="ดาวน์โหลดไฟล์สำรองข้อมูลเพื่อย้ายไปอีกเครื่อง">
+        <button onclick="backupDataJSON()" class="px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] rounded-lg transition shrink-0" title="ดาวน์โหลดไฟล์สำรองข้อมูล">
           สำรอง
         </button>
-        <button onclick="triggerRestoreFile()" class="px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/80 rounded-lg transition shrink-0" title="นำเข้าไฟล์ข้อมูลจากเครื่องอื่น">
+        <button onclick="triggerRestoreFile()" class="px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] rounded-lg transition shrink-0" title="นำเข้าไฟล์ข้อมูล">
           นำเข้า
         </button>
-        <button onclick="exportCSV()" class="px-2.5 py-1.5 text-xs font-medium text-zinc-950 bg-zinc-100 hover:bg-white rounded-lg transition shrink-0">
+        <button onclick="exportCSV()" class="px-2.5 py-1.5 text-xs font-semibold text-zinc-950 bg-zinc-100 hover:bg-white rounded-lg transition shrink-0">
           CSV
         </button>
       </div>
@@ -120,19 +130,19 @@
 
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div class="flex items-center gap-2">
-        <button onclick="changeCycle(-1)" class="w-9 h-9 rounded-xl border border-zinc-800 bg-[#111115] hover:bg-zinc-800 text-zinc-300 flex items-center justify-center transition" title="รอบก่อนหน้า">
+        <button onclick="changeCycle(-1)" class="w-9 h-9 rounded-xl border border-white/[0.08] bg-[#121218] hover:bg-white/[0.07] text-zinc-300 flex items-center justify-center transition" title="รอบก่อนหน้า">
           ‹
         </button>
-        <button onclick="changeCycle(1)" class="w-9 h-9 rounded-xl border border-zinc-800 bg-[#111115] hover:bg-zinc-800 text-zinc-300 flex items-center justify-center transition" title="รอบถัดไป">
+        <button onclick="changeCycle(1)" class="w-9 h-9 rounded-xl border border-white/[0.08] bg-[#121218] hover:bg-white/[0.07] text-zinc-300 flex items-center justify-center transition" title="รอบถัดไป">
           ›
         </button>
         <h2 class="text-sm sm:text-base font-semibold tracking-tight text-white ml-1 num-tab" id="cycleTitle">รอบตัดยอด</h2>
-        <button onclick="goTodayCycle()" class="px-2.5 py-1 text-[11px] text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition">
+        <button onclick="goTodayCycle()" class="px-2.5 py-1 text-[11px] text-zinc-400 hover:text-white hover:bg-white/[0.06] rounded-lg transition">
           วันนี้
         </button>
       </div>
 
-      <div class="hidden sm:inline-flex p-1 rounded-xl bg-[#141419] border border-zinc-800/80 self-start sm:self-auto">
+      <div class="hidden sm:inline-flex p-1 rounded-xl bg-[#121218] border border-white/[0.08] self-start sm:self-auto">
         <button id="tabOverview" onclick="switchCategory('overview')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 text-white transition">
           ภาพรวม & รายได้
         </button>
@@ -143,63 +153,65 @@
     </div>
 
     <section id="sectionOverview" class="space-y-4">
-      <div class="bg-gradient-to-br from-[#14141B] via-[#111115] to-[#17142B] border border-zinc-800/90 rounded-2xl p-5 sm:p-6 space-y-5">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-zinc-800/80">
+      <div class="glass-card border border-white/[0.08] rounded-3xl p-5 sm:p-7 space-y-6 relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 -right-20 w-64 h-64 rounded-full bg-violet-500/10 blur-3xl"></div>
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-white/[0.07] relative">
           <div>
             <div class="flex items-center gap-2 text-xs text-zinc-400">
               <span>รายได้สุทธิประมาณการ</span>
               <span>•</span>
               <span id="cycleBadge" class="text-violet-300 num-tab"></span>
             </div>
-            <div class="flex items-baseline gap-1 mt-1.5 num-tab">
+            <div class="flex items-baseline gap-1.5 mt-1.5 num-tab">
               <span class="text-xl sm:text-2xl font-light text-zinc-400">฿</span>
-              <span class="text-3xl sm:text-4xl font-semibold tracking-tight text-white" id="netPayDisplay">0.00</span>
+              <span class="text-4xl sm:text-5xl font-semibold tracking-tight text-white" id="netPayDisplay">0.00</span>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-zinc-400 num-tab">
-            <div>ทำงาน <strong class="text-white font-semibold" id="workDaysCount">0 วัน</strong></div>
-            <div>กะปิด <strong class="text-violet-400 font-semibold" id="closeShiftCount">0 กะ</strong></div>
-            <div>OT <strong class="text-emerald-400 font-semibold" id="otHoursCount">0 ชม.</strong></div>
-            <div>ว่าง <strong class="text-amber-300 font-semibold" id="missingDaysCount">0 วัน</strong></div>
+          <div class="flex flex-wrap items-center gap-2 text-xs num-tab">
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.07] text-zinc-300">ทำงาน <strong class="text-white font-semibold" id="workDaysCount">0 วัน</strong></span>
+            <span class="px-3 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-200">กะปิด <strong class="font-semibold" id="closeShiftCount">0 กะ</strong></span>
+            <span class="px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">OT <strong class="font-semibold" id="otHoursCount">0 ชม.</strong></span>
+            <span class="px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-200">ว่าง <strong class="font-semibold" id="missingDaysCount">0 วัน</strong></span>
           </div>
         </div>
 
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-[11px] text-zinc-400 num-tab">
-            <span>สัดส่วนรายได้สุทธิเทียบกับรายการหัก</span>
+        <div class="space-y-2 relative">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400 num-tab">
+            <span id="cycleCompletionText">ลงกะแล้ว 0 / 31 วัน</span>
             <span id="deductionSummaryText">หักรวม ฿0</span>
           </div>
-          <div class="h-2 w-full rounded-full bg-zinc-800 overflow-hidden flex">
-            <div id="barNet" class="bg-emerald-400 transition-all duration-300" style="width: 85%"></div>
+          <div class="h-2 w-full rounded-full bg-zinc-900/90 border border-white/[0.05] overflow-hidden flex">
+            <div id="barNet" class="bg-gradient-to-r from-emerald-400 to-teal-300 transition-all duration-300" style="width: 85%"></div>
             <div id="barDeduct" class="bg-rose-400/80 transition-all duration-300" style="width: 15%"></div>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-          <div class="bg-[#0D0D11]/80 border border-zinc-800/70 rounded-xl p-3.5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs relative">
+          <div class="bg-[#0B0B10]/85 border border-white/[0.06] rounded-2xl p-4">
             <div class="text-zinc-400 text-[11px]">ฐานเงินเดือน</div>
-            <div class="text-base font-semibold text-white mt-1 num-tab" id="baseSalaryDisplay">฿15,000</div>
+            <div class="text-base font-semibold text-white mt-1.5 num-tab" id="baseSalaryDisplay">฿15,000</div>
             <div class="text-[11px] text-zinc-500 mt-0.5 num-tab" id="hourlyRateHint">62.50 ฿/ชม.</div>
           </div>
-          <div class="bg-[#0D0D11]/80 border border-zinc-800/70 rounded-xl p-3.5">
+          <div class="bg-[#0B0B10]/85 border border-white/[0.06] rounded-2xl p-4">
             <div class="text-zinc-400 text-[11px]">ค่าอาหาร</div>
-            <div class="text-base font-semibold text-white mt-1 num-tab" id="mealTotalDisplay">฿0</div>
+            <div class="text-base font-semibold text-white mt-1.5 num-tab" id="mealTotalDisplay">฿0</div>
             <div class="text-[11px] text-zinc-500 mt-0.5 num-tab" id="mealHint">0 วัน × 50฿</div>
           </div>
-          <div class="bg-[#0D0D11]/80 border border-zinc-800/70 rounded-xl p-3.5">
+          <div class="bg-[#0B0B10]/85 border border-white/[0.06] rounded-2xl p-4">
             <div class="text-zinc-400 text-[11px]">ค่าปิดร้าน (OP)</div>
-            <div class="text-base font-semibold text-violet-300 mt-1 num-tab" id="closeBonusDisplay">฿0</div>
+            <div class="text-base font-semibold text-violet-300 mt-1.5 num-tab" id="closeBonusDisplay">฿0</div>
             <div class="text-[11px] text-zinc-500 mt-0.5 num-tab" id="closeHint">0 กะ × 50฿</div>
           </div>
-          <div class="bg-[#0D0D11]/80 border border-zinc-800/70 rounded-xl p-3.5">
+          <div class="bg-[#0B0B10]/85 border border-white/[0.06] rounded-2xl p-4">
             <div class="text-zinc-400 text-[11px]">ค่า OT</div>
-            <div class="text-base font-semibold text-emerald-300 mt-1 num-tab" id="otTotalDisplay">฿0</div>
+            <div class="text-base font-semibold text-emerald-300 mt-1.5 num-tab" id="otTotalDisplay">฿0</div>
             <div class="text-[11px] text-zinc-500 mt-0.5 num-tab" id="otBreakdownHint">ไม่มี OT</div>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-zinc-800/70 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/[0.07] text-xs relative">
           <div class="flex flex-wrap items-center gap-4 text-zinc-400 num-tab">
             <span>ประกันสังคม <strong class="text-rose-300 font-medium" id="ssoDisplay">-฿845</strong></span>
             <span>กองทุนสำรองฯ <strong class="text-rose-300 font-medium" id="pvdDisplay">-฿0</strong></span>
@@ -207,29 +219,37 @@
 
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-zinc-400">สลิปจริง:</span>
-            <input type="number" id="actualPayslipInput" min="0" step="0.01" oninput="updatePayslipDiff()" placeholder="ยอดเงินเข้าจริง" class="w-32 rounded-lg border border-zinc-700 px-2.5 py-1.5 text-xs text-white bg-[#09090B] focus:outline-none focus:border-violet-400 num-tab">
-            <span id="payslipDiffDisplay" class="px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-400 text-[11px] num-tab">ยังไม่กรอก</span>
+            <input type="number" id="actualPayslipInput" min="0" step="0.01" oninput="updatePayslipDiff()" placeholder="ยอดเงินเข้าจริง" class="w-32 rounded-xl border border-white/[0.1] px-3 py-1.5 text-xs text-white bg-[#09090D] focus:outline-none focus:border-violet-400 num-tab">
+            <span id="payslipDiffDisplay" class="px-2.5 py-1 rounded-lg bg-zinc-800/90 text-zinc-400 text-[11px] num-tab">ยังไม่กรอก</span>
           </div>
         </div>
 
-        <div class="flex items-center justify-between gap-2 pt-1">
-          <button onclick="openSettings()" class="px-3 py-2 rounded-xl border border-zinc-700/80 text-zinc-300 hover:text-white hover:bg-zinc-800 text-xs font-medium transition">
-            ตั้งค่าฐานเงินเดือน
-          </button>
-          <button onclick="switchCategory('calendar')" class="px-4 py-2 rounded-xl bg-white text-zinc-950 text-xs font-semibold hover:bg-zinc-200 transition">
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 relative">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openSettings()" class="px-3.5 py-2 rounded-xl border border-white/[0.1] text-zinc-300 hover:text-white hover:bg-white/[0.06] text-xs font-medium transition">
+              ตั้งค่าฐานเงินเดือน
+            </button>
+            <button onclick="copyCycleSummary()" class="px-3.5 py-2 rounded-xl border border-white/[0.1] text-zinc-300 hover:text-white hover:bg-white/[0.06] text-xs font-medium transition">
+              ก๊อปสรุปรอบ
+            </button>
+          </div>
+          <button onclick="switchCategory('calendar')" class="px-4 py-2.5 rounded-xl bg-white text-zinc-950 text-xs font-semibold hover:bg-zinc-200 transition shadow-lg shadow-white/10">
             ไปหน้าปฏิทินกะงาน →
           </button>
         </div>
       </div>
     </section>
 
-    <section id="sectionCalendar" class="hidden bg-[#111115] border border-zinc-800/90 rounded-2xl overflow-hidden">
-      <div class="px-4 sm:px-5 py-3.5 border-b border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <section id="sectionCalendar" class="hidden bg-[#111116] border border-white/[0.08] rounded-3xl overflow-hidden shadow-2xl">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#13131A]">
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openQuickFillModal()" class="px-3 py-1.5 text-xs font-medium text-white bg-violet-600 hover:bg-violet-500 rounded-lg transition">
+          <button onclick="openQuickFillModal()" class="px-3 py-1.5 text-xs font-medium text-white bg-violet-600 hover:bg-violet-500 rounded-xl transition shadow-sm shadow-violet-600/40">
             + กรอกกะด่วน
           </button>
-          <button id="filterMissingBtn" onclick="toggleMissingFilter()" class="px-3 py-1.5 text-xs font-medium text-zinc-300 bg-zinc-800/80 hover:bg-zinc-700 rounded-lg transition">
+          <button onclick="copyPreviousCycle()" class="px-3 py-1.5 text-xs font-medium text-zinc-300 bg-white/[0.06] hover:bg-white/[0.1] rounded-xl transition">
+            คัดลอกรอบก่อน
+          </button>
+          <button id="filterMissingBtn" onclick="toggleMissingFilter()" class="px-3 py-1.5 text-xs font-medium text-zinc-300 bg-white/[0.06] hover:bg-white/[0.1] rounded-xl transition">
             ดูเฉพาะวันที่ยังไม่ลง
           </button>
         </div>
@@ -242,22 +262,21 @@
         </div>
       </div>
 
-      <!-- Desktop Weekday Header -->
-      <div id="calendarWeekdayHeader" class="hidden lg:grid grid-cols-7 border-b border-zinc-800/80 bg-[#0E0E12] text-center text-[11px] font-medium text-zinc-500">
-        <div class="py-2 text-rose-400/80">อา.</div>
-        <div class="py-2">จ.</div>
-        <div class="py-2">อ.</div>
-        <div class="py-2">พ.</div>
-        <div class="py-2">พฤ.</div>
-        <div class="py-2">ศ.</div>
-        <div class="py-2 text-indigo-400/80">ส.</div>
+      <div id="calendarWeekdayHeader" class="hidden lg:grid grid-cols-7 border-b border-white/[0.06] bg-[#0D0D12] text-center text-[11px] font-medium text-zinc-500">
+        <div class="py-2.5 text-rose-400/80">อา.</div>
+        <div class="py-2.5">จ.</div>
+        <div class="py-2.5">อ.</div>
+        <div class="py-2.5">พ.</div>
+        <div class="py-2.5">พฤ.</div>
+        <div class="py-2.5">ศ.</div>
+        <div class="py-2.5 text-indigo-400/80">ส.</div>
       </div>
 
-      <div id="calendarGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 divide-y divide-x divide-zinc-800/70"></div>
+      <div id="calendarGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 divide-y divide-x divide-white/[0.06]"></div>
     </section>
   </main>
 
-  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0D0D11]/95 backdrop-blur border-t border-zinc-800/90 px-2 py-1.5 grid grid-cols-4 gap-1">
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0D0D12]/92 backdrop-blur-xl border-t border-white/[0.08] px-2 py-1.5 grid grid-cols-4 gap-1">
     <button id="mNavOverview" onclick="switchCategory('overview')" class="flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-medium text-white bg-zinc-800/90">
       <span>ภาพรวม</span>
     </button>
@@ -274,41 +293,38 @@
 
   <div id="toastContainer" class="fixed bottom-20 sm:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <div id="updatePopupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-[#141419] rounded-2xl w-full max-w-sm shadow-2xl border border-zinc-700/80 animate-pop overflow-hidden">
+  <!-- Modals -->
+  <div id="updatePopupModal" onclick="if(event.target===this)closeUpdatePopup()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-[#14141B] rounded-2xl w-full max-w-sm shadow-2xl border border-white/[0.1] animate-pop overflow-hidden">
       <div class="p-5 space-y-2.5">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
           <h3 id="updatePopupTitle" class="text-sm font-semibold text-white">อัปเดตโค้ด & ล้างแคชหน้าเว็บ</h3>
         </div>
         <p id="updatePopupMessage" class="text-xs text-zinc-300 leading-relaxed">
-          ระบบจะล้างแคชหน้าเว็บและโหลดเวอร์ชันล่าสุด (v1.1.0) โดยที่ข้อมูลกะงานและเงินเดือนที่คุณบันทึกไว้จะไม่หายครับ
+          ระบบจะล้างแคชหน้าเว็บและโหลดเวอร์ชันล่าสุด (v1.2.0) โดยที่ข้อมูลกะงานและเงินเดือนที่คุณบันทึกไว้จะไม่หายครับ
         </p>
       </div>
-      <div class="px-5 py-3 bg-[#0E0E12] border-t border-zinc-800 flex justify-end gap-2">
-        <button id="updateCancelBtn" onclick="closeUpdatePopup()" class="px-4 py-2 text-xs font-medium text-zinc-300 hover:bg-zinc-800 rounded-xl transition">
-          ยกเลิก
-        </button>
-        <button id="updateConfirmBtn" onclick="applyAppUpdate()" class="px-4 py-2 text-xs font-medium text-zinc-950 bg-white hover:bg-zinc-200 rounded-xl transition">
-          ยืนยันอัปเดต
-        </button>
+      <div class="px-5 py-3 bg-[#0E0E13] border-t border-white/[0.07] flex justify-end gap-2">
+        <button id="updateCancelBtn" onclick="closeUpdatePopup()" class="px-4 py-2 text-xs font-medium text-zinc-300 hover:bg-white/[0.06] rounded-xl transition">ยกเลิก</button>
+        <button id="updateConfirmBtn" onclick="applyAppUpdate()" class="px-4 py-2 text-xs font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-xl transition">ยืนยันอัปเดต</button>
       </div>
     </div>
   </div>
 
-  <div id="quickFillModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-[#141419] rounded-2xl w-full max-w-md shadow-2xl border border-zinc-700/80 animate-pop overflow-hidden">
-      <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between">
+  <div id="quickFillModal" onclick="if(event.target===this)closeQuickFillModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-[#14141B] rounded-2xl w-full max-w-md shadow-2xl border border-white/[0.1] animate-pop overflow-hidden">
+      <div class="px-5 py-4 border-b border-white/[0.07] flex items-center justify-between">
         <div>
           <h3 class="text-sm font-semibold text-white">กรอกกะด่วนในรอบนี้</h3>
           <p class="text-[11px] text-zinc-400">เลือกวันในสัปดาห์หรือช่วงวันที่ต้องการลงกะทีเดียว</p>
         </div>
-        <button onclick="closeQuickFillModal()" class="px-2.5 py-1 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800">✕</button>
+        <button onclick="closeQuickFillModal()" class="px-2.5 py-1 text-zinc-400 hover:text-white rounded-lg hover:bg-white/[0.06]">✕</button>
       </div>
       <div class="p-5 space-y-4 text-xs">
         <div>
           <label class="block font-medium text-zinc-300 mb-1.5">กะที่ต้องการลง</label>
-          <select id="qfType" class="w-full rounded-xl border border-zinc-700 px-3 py-2.5 bg-[#09090B] text-white focus:outline-none focus:border-violet-400">
+          <select id="qfType" class="w-full rounded-xl border border-white/[0.1] px-3 py-2.5 bg-[#09090D] text-white focus:outline-none focus:border-violet-400">
             <option value="morning">กะเช้า (08:00 - 17:00)</option>
             <option value="morning_9">กะเช้า (09:00 - 18:00)</option>
             <option value="mid_10">กะกลาง (10:00 - 19:00)</option>
@@ -322,23 +338,23 @@
         <div>
           <label class="block font-medium text-zinc-300 mb-1.5">เลือกวันในสัปดาห์ (ในรอบปัจจุบัน)</label>
           <div class="grid grid-cols-7 gap-1.5 text-center" id="qfWeekdays">
-            <button type="button" data-day="0" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-zinc-700 bg-[#09090B] text-zinc-300 hover:bg-zinc-800 font-medium">อา</button>
-            <button type="button" data-day="1" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-zinc-700 bg-[#09090B] text-zinc-300 hover:bg-zinc-800 font-medium">จ</button>
-            <button type="button" data-day="2" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-zinc-700 bg-[#09090B] text-zinc-300 hover:bg-zinc-800 font-medium">อ</button>
-            <button type="button" data-day="3" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-zinc-700 bg-[#09090B] text-zinc-300 hover:bg-zinc-800 font-medium">พ</button>
-            <button type="button" data-day="4" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-zinc-700 bg-[#09090B] text-zinc-300 hover:bg-zinc-800 font-medium">พฤ</button>
-            <button type="button" data-day="5" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-zinc-700 bg-[#09090B] text-zinc-300 hover:bg-zinc-800 font-medium">ศ</button>
-            <button type="button" data-day="6" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-zinc-700 bg-[#09090B] text-zinc-300 hover:bg-zinc-800 font-medium">ส</button>
+            <button type="button" data-day="0" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-white/[0.1] bg-[#09090D] text-zinc-300 hover:bg-white/[0.06] font-medium">อา</button>
+            <button type="button" data-day="1" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-white/[0.1] bg-[#09090D] text-zinc-300 hover:bg-white/[0.06] font-medium">จ</button>
+            <button type="button" data-day="2" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-white/[0.1] bg-[#09090D] text-zinc-300 hover:bg-white/[0.06] font-medium">อ</button>
+            <button type="button" data-day="3" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-white/[0.1] bg-[#09090D] text-zinc-300 hover:bg-white/[0.06] font-medium">พ</button>
+            <button type="button" data-day="4" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-white/[0.1] bg-[#09090D] text-zinc-300 hover:bg-white/[0.06] font-medium">พฤ</button>
+            <button type="button" data-day="5" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-white/[0.1] bg-[#09090D] text-zinc-300 hover:bg-white/[0.06] font-medium">ศ</button>
+            <button type="button" data-day="6" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-white/[0.1] bg-[#09090D] text-zinc-300 hover:bg-white/[0.06] font-medium">ส</button>
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-zinc-800">
+        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-white/[0.07]">
           <div>
             <label class="block text-[11px] text-zinc-400 mb-1">หรือตั้งแต่ช่วงวันที่</label>
-            <input type="date" id="qfStartDate" class="w-full rounded-xl border border-zinc-700 bg-[#09090B] text-white px-2.5 py-2 text-xs num-tab">
+            <input type="date" id="qfStartDate" class="w-full rounded-xl border border-white/[0.1] bg-[#09090D] text-white px-2.5 py-2 text-xs num-tab">
           </div>
           <div>
             <label class="block text-[11px] text-zinc-400 mb-1">ถึงวันที่</label>
-            <input type="date" id="qfEndDate" class="w-full rounded-xl border border-zinc-700 bg-[#09090B] text-white px-2.5 py-2 text-xs num-tab">
+            <input type="date" id="qfEndDate" class="w-full rounded-xl border border-white/[0.1] bg-[#09090D] text-white px-2.5 py-2 text-xs num-tab">
           </div>
         </div>
         <label class="flex items-center gap-2.5 text-zinc-300 cursor-pointer py-1">
@@ -346,21 +362,21 @@
           <span>เขียนทับวันที่เคยบันทึกไว้แล้วในรอบนี้</span>
         </label>
       </div>
-      <div class="px-5 py-3 bg-[#0E0E12] border-t border-zinc-800 flex justify-end gap-2">
-        <button onclick="closeQuickFillModal()" class="px-4 py-2 text-xs font-medium text-zinc-300 hover:bg-zinc-800 rounded-xl">ยกเลิก</button>
-        <button onclick="applyQuickFill()" class="px-4 py-2 text-xs font-medium text-zinc-950 bg-white hover:bg-zinc-200 rounded-xl">ลงกะทันที</button>
+      <div class="px-5 py-3 bg-[#0E0E13] border-t border-white/[0.07] flex justify-end gap-2">
+        <button onclick="closeQuickFillModal()" class="px-4 py-2 text-xs font-medium text-zinc-300 hover:bg-white/[0.06] rounded-xl">ยกเลิก</button>
+        <button onclick="applyQuickFill()" class="px-4 py-2 text-xs font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-xl">ลงกะทันที</button>
       </div>
     </div>
   </div>
 
-  <div id="shiftModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-[#141419] rounded-2xl w-full max-w-md shadow-2xl border border-zinc-700/80 animate-pop overflow-hidden">
-      <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between">
+  <div id="shiftModal" onclick="if(event.target===this)closeShiftModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-[#14141B] rounded-2xl w-full max-w-md shadow-2xl border border-white/[0.1] animate-pop overflow-hidden">
+      <div class="px-5 py-4 border-b border-white/[0.07] flex items-center justify-between">
         <div>
           <h3 class="text-sm font-semibold text-white num-tab" id="modalDateTitle">บันทึกกะงาน</h3>
           <p class="text-[11px] text-zinc-400">คลิกเพื่อบันทึกหรือแก้ไขข้อมูล</p>
         </div>
-        <button onclick="closeShiftModal()" class="px-2.5 py-1 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800">✕</button>
+        <button onclick="closeShiftModal()" class="px-2.5 py-1 text-zinc-400 hover:text-white rounded-lg hover:bg-white/[0.06]">✕</button>
       </div>
       <div class="p-5 space-y-4">
         <div>
@@ -386,26 +402,26 @@
         </div>
         <div id="timeSection">
           <label class="block text-xs font-medium text-zinc-300 mb-1.5">เวลาทำงาน</label>
-          <select id="timeSlotSelect" class="w-full rounded-xl border border-zinc-700 px-3 py-2.5 text-xs bg-[#09090B] text-white focus:outline-none focus:border-violet-400 num-tab"></select>
+          <select id="timeSlotSelect" class="w-full rounded-xl border border-white/[0.1] px-3 py-2.5 text-xs bg-[#09090D] text-white focus:outline-none focus:border-violet-400 num-tab"></select>
         </div>
         <div id="allowanceSection" class="space-y-2">
-          <label class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-zinc-800 bg-[#0D0D11] cursor-pointer">
+          <label class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-white/[0.07] bg-[#0D0D12] cursor-pointer">
             <span class="text-xs text-zinc-200 num-tab">ค่าอาหารรายวัน (+<span id="modalMealRate">50</span>฿)</span>
-            <input type="checkbox" id="mealToggle" class="w-4 h-4 accent-violet-500 rounded">
+            <input type="checkbox" id="mealToggle" onchange="updateModalLiveImpact()" class="w-4 h-4 accent-violet-500 rounded">
           </label>
-          <label class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-zinc-800 bg-[#0D0D11] cursor-pointer">
+          <label class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-white/[0.07] bg-[#0D0D12] cursor-pointer">
             <span class="text-xs text-zinc-200 num-tab">ค่าปิดร้าน / OP (+<span id="modalCloseRate">50</span>฿)</span>
-            <input type="checkbox" id="closeBonusToggle" class="w-4 h-4 accent-violet-500 rounded">
+            <input type="checkbox" id="closeBonusToggle" onchange="updateModalLiveImpact()" class="w-4 h-4 accent-violet-500 rounded">
           </label>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-zinc-300 mb-1">ชั่วโมง OT</label>
-            <input type="number" id="otHoursInput" min="0" step="0.5" value="0" class="w-full rounded-xl border border-zinc-700 bg-[#09090B] text-white px-3 py-2.5 text-xs focus:outline-none focus:border-violet-400 num-tab">
+            <input type="number" id="otHoursInput" min="0" step="0.5" value="0" oninput="updateModalLiveImpact()" class="w-full rounded-xl border border-white/[0.1] bg-[#09090D] text-white px-3 py-2.5 text-xs focus:outline-none focus:border-violet-400 num-tab">
           </div>
           <div>
             <label class="block text-xs font-medium text-zinc-300 mb-1">ตัวคูณ OT</label>
-            <select id="otRateSelect" class="w-full rounded-xl border border-zinc-700 px-3 py-2.5 text-xs bg-[#09090B] text-white focus:outline-none focus:border-violet-400 num-tab">
+            <select id="otRateSelect" onchange="updateModalLiveImpact()" class="w-full rounded-xl border border-white/[0.1] px-3 py-2.5 text-xs bg-[#09090D] text-white focus:outline-none focus:border-violet-400 num-tab">
               <option value="1.5">1.5x (93.75฿/ชม.)</option>
               <option value="1">1.0x (62.50฿/ชม.)</option>
               <option value="2">2.0x (125฿/ชม.)</option>
@@ -415,48 +431,52 @@
         </div>
         <div>
           <label class="block text-xs font-medium text-zinc-300 mb-1">หมายเหตุ</label>
-          <input type="text" id="noteInput" class="w-full rounded-xl border border-zinc-700 bg-[#09090B] text-white px-3 py-2.5 text-xs focus:outline-none focus:border-violet-400" placeholder="ไม่บังคับ">
+          <input type="text" id="noteInput" class="w-full rounded-xl border border-white/[0.1] bg-[#09090D] text-white px-3 py-2.5 text-xs focus:outline-none focus:border-violet-400" placeholder="ไม่บังคับ">
+        </div>
+        <div class="px-3.5 py-2.5 rounded-xl bg-emerald-500/[0.08] border border-emerald-500/20 flex items-center justify-between text-xs num-tab">
+          <span class="text-zinc-300">รายได้เพิ่มของวันนี้</span>
+          <span id="modalLiveImpact" class="font-semibold text-emerald-300">+฿0.00</span>
         </div>
       </div>
-      <div class="px-5 py-3 bg-[#0E0E12] border-t border-zinc-800 flex items-center justify-between gap-2">
+      <div class="px-5 py-3 bg-[#0E0E13] border-t border-white/[0.07] flex items-center justify-between gap-2">
         <button type="button" id="deleteBtn" onclick="deleteShift()" class="px-3.5 py-2 text-xs font-medium text-rose-400 hover:bg-rose-950/60 rounded-xl transition hidden">ลบ</button>
         <div class="flex items-center gap-2 ml-auto">
-          <button type="button" onclick="closeShiftModal()" class="px-4 py-2 text-xs font-medium text-zinc-300 hover:bg-zinc-800 rounded-xl transition">ยกเลิก</button>
-          <button type="button" onclick="saveShift()" class="px-4 py-2 text-xs font-medium text-zinc-950 bg-white hover:bg-zinc-200 rounded-xl transition">บันทึก</button>
+          <button type="button" onclick="closeShiftModal()" class="px-4 py-2 text-xs font-medium text-zinc-300 hover:bg-white/[0.06] rounded-xl transition">ยกเลิก</button>
+          <button type="button" onclick="saveShift()" class="px-4 py-2 text-xs font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-xl transition">บันทึก</button>
         </div>
       </div>
     </div>
   </div>
 
-  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-[#141419] rounded-2xl w-full max-w-sm shadow-2xl border border-zinc-700/80 animate-pop overflow-hidden">
-      <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between">
+  <div id="settingsModal" onclick="if(event.target===this)closeSettings()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-[#14141B] rounded-2xl w-full max-w-sm shadow-2xl border border-white/[0.1] animate-pop overflow-hidden">
+      <div class="px-5 py-4 border-b border-white/[0.07] flex items-center justify-between">
         <h3 class="text-sm font-semibold text-white">ตั้งค่าฐานเงินเดือน</h3>
-        <button onclick="closeSettings()" class="px-2.5 py-1 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800">✕</button>
+        <button onclick="closeSettings()" class="px-2.5 py-1 text-zinc-400 hover:text-white rounded-lg hover:bg-white/[0.06]">✕</button>
       </div>
       <div class="p-5 space-y-3 text-xs">
         <div>
           <label class="block font-medium text-zinc-300 mb-1">ฐานเงินเดือน (บาท)</label>
-          <input type="number" id="setBaseSalary" min="0" class="w-full rounded-xl border border-zinc-700 bg-[#09090B] text-white px-3 py-2.5 num-tab">
+          <input type="number" id="setBaseSalary" min="0" class="w-full rounded-xl border border-white/[0.1] bg-[#09090D] text-white px-3 py-2.5 num-tab">
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-medium text-zinc-300 mb-1">ค่าอาหาร/วัน</label>
-            <input type="number" id="setMealRate" min="0" class="w-full rounded-xl border border-zinc-700 bg-[#09090B] text-white px-3 py-2.5 num-tab">
+            <input type="number" id="setMealRate" min="0" class="w-full rounded-xl border border-white/[0.1] bg-[#09090D] text-white px-3 py-2.5 num-tab">
           </div>
           <div>
             <label class="block font-medium text-zinc-300 mb-1">ค่าปิดร้าน/กะ</label>
-            <input type="number" id="setCloseRate" min="0" class="w-full rounded-xl border border-zinc-700 bg-[#09090B] text-white px-3 py-2.5 num-tab">
+            <input type="number" id="setCloseRate" min="0" class="w-full rounded-xl border border-white/[0.1] bg-[#09090D] text-white px-3 py-2.5 num-tab">
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-medium text-zinc-300 mb-1">หักประกันสังคม</label>
-            <input type="number" id="setSSO" min="0" class="w-full rounded-xl border border-zinc-700 bg-[#09090B] text-white px-3 py-2.5 num-tab">
+            <input type="number" id="setSSO" min="0" class="w-full rounded-xl border border-white/[0.1] bg-[#09090D] text-white px-3 py-2.5 num-tab">
           </div>
           <div>
             <label class="block font-medium text-zinc-300 mb-1">กองทุนสำรองฯ (3–15%)</label>
-            <select id="setPVDRate" class="w-full rounded-xl border border-zinc-700 px-3 py-2.5 bg-[#09090B] text-white num-tab">
+            <select id="setPVDRate" class="w-full rounded-xl border border-white/[0.1] px-3 py-2.5 bg-[#09090D] text-white num-tab">
               <option value="0">ไม่หัก (0%)</option>
               <option value="3">3%</option><option value="4">4%</option><option value="5">5%</option>
               <option value="6">6%</option><option value="7">7%</option><option value="8">8%</option>
@@ -468,43 +488,34 @@
         </div>
         <div>
           <label class="block font-medium text-zinc-300 mb-1">ฐานคำนวณกองทุนสำรองฯ</label>
-          <select id="setPVDBase" class="w-full rounded-xl border border-zinc-700 px-3 py-2.5 bg-[#09090B] text-white">
+          <select id="setPVDBase" class="w-full rounded-xl border border-white/[0.1] px-3 py-2.5 bg-[#09090D] text-white">
             <option value="base">จากฐานเงินเดือนอย่างเดียว</option>
             <option value="gross">จากรวมรายได้ (ฐาน + ค่าอาหาร + กะปิด + OT)</option>
           </select>
         </div>
       </div>
-      <div class="px-5 py-3 bg-[#0E0E12] border-t border-zinc-800 flex items-center justify-between gap-2">
+      <div class="px-5 py-3 bg-[#0E0E13] border-t border-white/[0.07] flex items-center justify-between gap-2">
         <button type="button" onclick="resetDefaultSettings()" class="px-3 py-2 text-xs font-medium text-zinc-400 hover:text-rose-400 hover:bg-rose-950/40 rounded-xl transition">รีเซ็ตค่าเริ่มต้น</button>
         <div class="flex gap-2">
-          <button onclick="closeSettings()" class="px-3.5 py-2 text-xs font-medium text-zinc-300 hover:bg-zinc-800 rounded-xl">ยกเลิก</button>
-          <button onclick="saveSettings()" class="px-4 py-2 text-xs font-medium text-zinc-950 bg-white hover:bg-zinc-200 rounded-xl">บันทึก</button>
+          <button onclick="closeSettings()" class="px-3.5 py-2 text-xs font-medium text-zinc-300 hover:bg-white/[0.06] rounded-xl">ยกเลิก</button>
+          <button onclick="saveSettings()" class="px-4 py-2 text-xs font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-xl">บันทึก</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const APP_VERSION = '1.1.0';
+    const APP_VERSION = '1.2.0';
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
     const ACTIVE_TAB_KEY = 'shiftflow_active_tab';
 
-    const DEFAULT_CONFIG = {
-      baseSalary: 15000,
-      mealRate: 50,
-      closeRate: 50,
-      sso: 845,
-      pvdRate: 0,
-      pvdBase: 'base'
-    };
-
+    const DEFAULT_CONFIG = { baseSalary: 15000, mealRate: 50, closeRate: 50, sso: 845, pvdRate: 0, pvdBase: 'base' };
     const TIME_PRESETS = {
       morning: ['08:00 - 17:00', '09:00 - 18:00'],
       mid: ['10:00 - 19:00', '11:00 - 20:00', '12:00 - 21:00', '13:00 - 22:00'],
       close: ['16:00 - 01:00'],
       off: ['หยุดพัก']
     };
-
     const QUICK_PRESETS = {
       morning: { type: 'morning', time: '08:00 - 17:00', meal: true, closeBonus: false },
       morning_9: { type: 'morning', time: '09:00 - 18:00', meal: true, closeBonus: false },
@@ -515,14 +526,12 @@
       close: { type: 'close', time: '16:00 - 01:00', meal: true, closeBonus: true },
       off: { type: 'off', time: 'วันหยุด', meal: false, closeBonus: false }
     };
-
     const SHIFT_META = {
       morning: { label: 'เช้า', dot: 'bg-amber-400', chip: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
       mid: { label: 'กลาง', dot: 'bg-blue-400', chip: 'bg-blue-500/15 text-blue-300 border-blue-500/30' },
       close: { label: 'ปิด', dot: 'bg-violet-400', chip: 'bg-violet-500/15 text-violet-300 border-violet-500/30' },
       off: { label: 'หยุด', dot: 'bg-zinc-500', chip: 'bg-zinc-800 text-zinc-400 border-zinc-700' }
     };
-
     const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
     const THAI_DAYS = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
 
@@ -532,9 +541,7 @@
         if (!raw) return fallback;
         const parsed = JSON.parse(raw);
         return parsed && typeof parsed === 'object' ? parsed : fallback;
-      } catch {
-        return fallback;
-      }
+      } catch { return fallback; }
     }
 
     let config = { ...DEFAULT_CONFIG, ...safeReadJSON('shiftflow_config', {}) };
@@ -544,27 +551,65 @@
     let selectedDateKey = null;
     let currentShiftType = 'morning';
     let latestNetPay = 0;
+    let latestSummaryText = '';
     let onlyMissingDays = false;
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      closeShiftModal(); closeQuickFillModal(); closeSettings(); closeUpdatePopup();
+    });
 
     function showToast(message) {
       const container = document.getElementById('toastContainer');
       const el = document.createElement('div');
-      el.className = 'animate-toast px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white shadow-xl';
+      el.className = 'animate-toast px-3.5 py-2.5 rounded-xl bg-[#181820]/95 backdrop-blur border border-white/[0.12] text-xs text-white shadow-2xl';
       el.textContent = message;
       container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.2s ease';
-        setTimeout(() => el.remove(), 220);
-      }, 2200);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.2s ease'; setTimeout(() => el.remove(), 220); }, 2200);
+    }
+
+    function copyCycleSummary() {
+      if (!latestSummaryText) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(latestSummaryText).then(() => showToast('ก๊อปสรุปรอบแล้ว')).catch(() => fallbackCopy(latestSummaryText));
+      } else { fallbackCopy(latestSummaryText); }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('ก๊อปสรุปรอบแล้ว'); } catch { showToast('ก๊อปไม่สำเร็จ'); }
+      ta.remove();
+    }
+
+    function copyPreviousCycle() {
+      let prevM = currentCycleEnd.month - 1, prevY = currentCycleEnd.year;
+      if (prevM < 0) { prevM = 11; prevY -= 1; }
+      const prevDates = getCycleDates(prevY, prevM);
+      const currDates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
+      let copied = 0;
+      currDates.forEach((d, idx) => {
+        if (!prevDates[idx]) return;
+        const prevEntry = shifts[formatKey(prevDates[idx])];
+        if (!prevEntry) return;
+        const currKey = formatKey(d);
+        if (shifts[currKey]) return;
+        shifts[currKey] = {
+          type: prevEntry.type, time: prevEntry.time, meal: !!prevEntry.meal, closeBonus: !!prevEntry.closeBonus,
+          otHours: 0, otRate: Number(prevEntry.otRate) || 1.5, note: prevEntry.note || ''
+        };
+        copied++;
+      });
+      if (copied > 0) { localStorage.setItem('shiftflow_data', JSON.stringify(shifts)); render(); showToast(`คัดลอกกะจากรอบก่อน ${copied} วัน`); }
+      else { showToast('ไม่มีช่องว่างให้คัดลอกเพิ่ม'); }
     }
 
     function toggleMissingFilter() {
       onlyMissingDays = !onlyMissingDays;
       const btn = document.getElementById('filterMissingBtn');
       btn.className = onlyMissingDays
-        ? 'px-3 py-1.5 text-xs font-medium text-amber-200 bg-amber-500/20 border border-amber-500/40 rounded-lg transition'
-        : 'px-3 py-1.5 text-xs font-medium text-zinc-300 bg-zinc-800/80 hover:bg-zinc-700 rounded-lg transition';
+        ? 'px-3 py-1.5 text-xs font-medium text-amber-200 bg-amber-500/20 border border-amber-500/40 rounded-xl transition'
+        : 'px-3 py-1.5 text-xs font-medium text-zinc-300 bg-white/[0.06] hover:bg-white/[0.1] rounded-xl transition';
       render();
     }
 
@@ -573,18 +618,12 @@
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `shiftflow-backup-${formatKey(new Date())}.json`;
-      a.click();
+      a.href = url; a.download = `shiftflow-backup-${formatKey(new Date())}.json`; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('สำรองข้อมูล .json แล้ว');
     }
 
-    function triggerRestoreFile() {
-      const input = document.getElementById('restoreFileInput');
-      input.value = '';
-      input.click();
-    }
+    function triggerRestoreFile() { const input = document.getElementById('restoreFileInput'); input.value = ''; input.click(); }
 
     function handleRestoreFile(event) {
       const file = event.target.files && event.target.files[0];
@@ -594,8 +633,7 @@
         try {
           const parsed = JSON.parse(reader.result);
           if (!parsed || typeof parsed !== 'object' || !parsed.shifts || typeof parsed.shifts !== 'object') {
-            showInfoPopup('ไฟล์ไม่ถูกต้อง', 'กรุณาเลือกไฟล์สำรองข้อมูล (.json) ที่ส่งออกจาก ShiftFlow ครับ');
-            return;
+            showInfoPopup('ไฟล์ไม่ถูกต้อง', 'กรุณาเลือกไฟล์สำรองข้อมูล (.json) ที่ส่งออกจาก ShiftFlow ครับ'); return;
           }
           config = { ...DEFAULT_CONFIG, ...(parsed.config && typeof parsed.config === 'object' ? parsed.config : {}) };
           shifts = parsed.shifts;
@@ -605,9 +643,7 @@
           localStorage.setItem('shiftflow_actuals', JSON.stringify(actualPayslips));
           render();
           showInfoPopup('นำเข้าข้อมูลสำเร็จ', `โหลดข้อมูลจากไฟล์ "${file.name}" เรียบร้อยแล้วครับ`);
-        } catch {
-          showInfoPopup('อ่านไฟล์ไม่ได้', 'ไฟล์ข้อมูลเสียหายหรือไม่ใช่รูปแบบ JSON ที่ถูกต้องครับ');
-        }
+        } catch { showInfoPopup('อ่านไฟล์ไม่ได้', 'ไฟล์ข้อมูลเสียหายหรือไม่ใช่รูปแบบ JSON ที่ถูกต้องครับ'); }
       };
       reader.readAsText(file);
     }
@@ -617,27 +653,20 @@
       document.getElementById('updatePopupMessage').textContent = message;
       document.getElementById('updateCancelBtn').classList.add('hidden');
       const confirmBtn = document.getElementById('updateConfirmBtn');
-      confirmBtn.classList.remove('hidden');
-      confirmBtn.disabled = false;
-      confirmBtn.textContent = 'ตกลง';
-      confirmBtn.onclick = closeUpdatePopup;
-      const modal = document.getElementById('updatePopupModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      confirmBtn.classList.remove('hidden'); confirmBtn.disabled = false; confirmBtn.textContent = 'ตกลง'; confirmBtn.onclick = closeUpdatePopup;
+      const modal = document.getElementById('updatePopupModal'); modal.classList.remove('hidden'); modal.classList.add('flex');
     }
 
     function switchCategory(tab) {
       const isOverview = tab === 'overview';
       document.getElementById('sectionOverview').classList.toggle('hidden', !isOverview);
       document.getElementById('sectionCalendar').classList.toggle('hidden', isOverview);
-      const tabOv = document.getElementById('tabOverview');
-      const tabCal = document.getElementById('tabCalendar');
+      const tabOv = document.getElementById('tabOverview'), tabCal = document.getElementById('tabCalendar');
       if (tabOv && tabCal) {
         tabOv.className = isOverview ? 'px-3.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 text-white transition' : 'px-3.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition';
         tabCal.className = !isOverview ? 'px-3.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 text-white transition' : 'px-3.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition';
       }
-      const mOv = document.getElementById('mNavOverview');
-      const mCal = document.getElementById('mNavCalendar');
+      const mOv = document.getElementById('mNavOverview'), mCal = document.getElementById('mNavCalendar');
       if (mOv && mCal) {
         mOv.className = isOverview ? 'flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-medium text-white bg-zinc-800/90' : 'flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-medium text-zinc-400';
         mCal.className = !isOverview ? 'flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-medium text-white bg-zinc-800/90' : 'flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-medium text-zinc-400';
@@ -651,10 +680,7 @@
       document.getElementById('versionTag').textContent = `v${APP_VERSION}`;
       const seenVersion = localStorage.getItem(SEEN_VERSION_KEY);
       if (!seenVersion) { localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION); return; }
-      if (seenVersion !== APP_VERSION) {
-        document.getElementById('newVersionLabel').textContent = `v${APP_VERSION}`;
-        document.getElementById('updateBanner').classList.remove('hidden');
-      }
+      if (seenVersion !== APP_VERSION) { document.getElementById('newVersionLabel').textContent = `v${APP_VERSION}`; document.getElementById('updateBanner').classList.remove('hidden'); }
     }
 
     function openUpdatePopup() {
@@ -662,125 +688,81 @@
       document.getElementById('updatePopupMessage').textContent = `กำลังเตรียมล้างแคชหน้าเว็บและโหลดเวอร์ชันล่าสุด (v${APP_VERSION}) ข้อมูลกะงานและเงินเดือนที่คุณบันทึกไว้จะไม่หายครับ`;
       document.getElementById('updateCancelBtn').classList.remove('hidden');
       const confirmBtn = document.getElementById('updateConfirmBtn');
-      confirmBtn.classList.remove('hidden');
-      confirmBtn.disabled = false;
-      confirmBtn.textContent = 'ยืนยันอัปเดต';
-      confirmBtn.onclick = applyAppUpdate;
-      const modal = document.getElementById('updatePopupModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      confirmBtn.classList.remove('hidden'); confirmBtn.disabled = false; confirmBtn.textContent = 'ยืนยันอัปเดต'; confirmBtn.onclick = applyAppUpdate;
+      const modal = document.getElementById('updatePopupModal'); modal.classList.remove('hidden'); modal.classList.add('flex');
     }
 
-    function closeUpdatePopup() {
-      const modal = document.getElementById('updatePopupModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
+    function closeUpdatePopup() { const modal = document.getElementById('updatePopupModal'); modal.classList.add('hidden'); modal.classList.remove('flex'); }
 
     function checkCutoffAlert() {
-      const today = new Date();
-      const dayOfMonth = today.getDate();
-      const cycleKey = getCycleKey(currentCycleEnd.year, currentCycleEnd.month);
+      const today = new Date(), dayOfMonth = today.getDate(), cycleKey = getCycleKey(currentCycleEnd.year, currentCycleEnd.month);
       const dismissedKey = `shiftflow_cutoff_dismissed_${cycleKey}_${today.getFullYear()}-${today.getMonth() + 1}`;
       if (dayOfMonth >= 18 && dayOfMonth <= 20 && !sessionStorage.getItem(dismissedKey)) {
-        const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
-        const todayStr = formatKey(today);
-        const pastOrTodayUnfilled = dates.filter(d => formatKey(d) <= todayStr && !shifts[formatKey(d)]).length;
+        const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month), todayStr = formatKey(today);
+        const unfilled = dates.filter(d => formatKey(d) <= todayStr && !shifts[formatKey(d)]).length;
         document.getElementById('cutoffAlertText').textContent = dayOfMonth === 20
-          ? `วันนี้วันตัดยอด (20) แล้ว! ยังไม่ได้ลงกะในรอบนี้ถึงวันนี้ ${pastOrTodayUnfilled} วัน`
-          : `เหลือเวลา ${20 - dayOfMonth} วันจะถึงวันตัดยอดวันที่ 20 (ยังไม่ได้ลงกะถึงวันนี้ ${pastOrTodayUnfilled} วัน)`;
+          ? `วันนี้วันตัดยอด (20) แล้ว! ยังไม่ได้ลงกะในรอบนี้ถึงวันนี้ ${unfilled} วัน`
+          : `เหลือเวลา ${20 - dayOfMonth} วันจะถึงวันตัดยอดวันที่ 20 (ยังไม่ได้ลงกะถึงวันนี้ ${unfilled} วัน)`;
         document.getElementById('cutoffAlertBanner').classList.remove('hidden');
-      } else {
-        document.getElementById('cutoffAlertBanner').classList.add('hidden');
-      }
+      } else { document.getElementById('cutoffAlertBanner').classList.add('hidden'); }
     }
 
     function dismissCutoffAlert() {
-      const today = new Date();
-      const cycleKey = getCycleKey(currentCycleEnd.year, currentCycleEnd.month);
+      const today = new Date(), cycleKey = getCycleKey(currentCycleEnd.year, currentCycleEnd.month);
       sessionStorage.setItem(`shiftflow_cutoff_dismissed_${cycleKey}_${today.getFullYear()}-${today.getMonth() + 1}`, '1');
       document.getElementById('cutoffAlertBanner').classList.add('hidden');
     }
 
     async function applyAppUpdate() {
-      const confirmBtn = document.getElementById('updateConfirmBtn');
-      const cancelBtn = document.getElementById('updateCancelBtn');
+      const confirmBtn = document.getElementById('updateConfirmBtn'), cancelBtn = document.getElementById('updateCancelBtn');
       if (confirmBtn) { confirmBtn.disabled = true; confirmBtn.textContent = 'กำลังอัปเดต...'; }
       if (cancelBtn) cancelBtn.classList.add('hidden');
       localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION);
-      if ('caches' in window) {
-        try { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); } catch {}
-      }
-      if ('serviceWorker' in navigator) {
-        try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.update())); } catch {}
-      }
-      setTimeout(() => {
-        const url = new URL(window.location.href);
-        url.searchParams.set('v', `${APP_VERSION}_${Date.now()}`);
-        window.location.replace(url.toString());
-      }, 450);
+      if ('caches' in window) { try { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); } catch {} }
+      if ('serviceWorker' in navigator) { try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.update())); } catch {} }
+      setTimeout(() => { const url = new URL(window.location.href); url.searchParams.set('v', `${APP_VERSION}_${Date.now()}`); window.location.replace(url.toString()); }, 450);
     }
 
     function getCurrentCycleEndDate() {
-      const today = new Date();
-      let year = today.getFullYear(), month = today.getMonth();
+      const today = new Date(); let year = today.getFullYear(), month = today.getMonth();
       if (today.getDate() > 20) { month += 1; if (month > 11) { month = 0; year += 1; } }
       return { year, month };
     }
 
     function getCycleDates(endYear, endMonth) {
-      const dates = [];
-      let startMonth = endMonth - 1, startYear = endYear;
+      const dates = []; let startMonth = endMonth - 1, startYear = endYear;
       if (startMonth < 0) { startMonth = 11; startYear -= 1; }
-      const d = new Date(startYear, startMonth, 21);
-      const end = new Date(endYear, endMonth, 20);
+      const d = new Date(startYear, startMonth, 21), end = new Date(endYear, endMonth, 20);
       while (d <= end) { dates.push(new Date(d)); d.setDate(d.getDate() + 1); }
       return dates;
     }
 
-    function formatKey(date) {
-      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-    }
-
-    function formatMoney(num) {
-      return '฿' + Number(num || 0).toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-    }
-
+    function formatKey(date) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
+    function formatMoney(num) { return '฿' + Number(num || 0).toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
     function getHourlyRate() { return (Number(config.baseSalary) || 0) / 30 / 8; }
 
     function render() {
       const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
       const first = dates[0], last = dates[dates.length - 1];
-      document.getElementById('cycleTitle').textContent = `${first.getDate()} ${THAI_MONTHS[first.getMonth()]} – ${last.getDate()} ${THAI_MONTHS[last.getMonth()]} ${last.getFullYear() + 543}`;
+      const cycleText = `${first.getDate()} ${THAI_MONTHS[first.getMonth()]} – ${last.getDate()} ${THAI_MONTHS[last.getMonth()]} ${last.getFullYear() + 543}`;
+      document.getElementById('cycleTitle').textContent = cycleText;
       document.getElementById('cycleBadge').textContent = `ตัดยอด 20 ${THAI_MONTHS[last.getMonth()]}`;
 
-      const grid = document.getElementById('calendarGrid');
-      const weekdayHeader = document.getElementById('calendarWeekdayHeader');
+      const grid = document.getElementById('calendarGrid'), weekdayHeader = document.getElementById('calendarWeekdayHeader');
       grid.innerHTML = '';
-
-      if (weekdayHeader) {
-        weekdayHeader.classList.toggle('lg:grid', !onlyMissingDays);
-      }
-
+      if (weekdayHeader) weekdayHeader.classList.toggle('lg:grid', !onlyMissingDays);
       if (!onlyMissingDays) {
-        const leadingBlanks = first.getDay();
-        for (let i = 0; i < leadingBlanks; i++) {
-          const blank = document.createElement('div');
-          blank.className = 'hidden lg:block bg-[#0C0C0F] min-h-[104px]';
-          grid.appendChild(blank);
+        for (let i = 0; i < first.getDay(); i++) {
+          const blank = document.createElement('div'); blank.className = 'hidden lg:block bg-[#0C0C10] min-h-[104px]'; grid.appendChild(blank);
         }
       }
 
       const todayKey = formatKey(new Date());
       let workDays = 0, closeShifts = 0, mealDays = 0, otHoursTotal = 0, otPayTotal = 0, missingDays = 0;
-      const otByRate = {};
-      const hourlyRate = getHourlyRate();
+      const otByRate = {}, hourlyRate = getHourlyRate();
 
       dates.forEach(date => {
-        const key = formatKey(date);
-        const entry = shifts[key];
-        const isToday = key === todayKey;
-        const isCutoff = date.getDate() === 20;
+        const key = formatKey(date), entry = shifts[key], isToday = key === todayKey, isCutoff = date.getDate() === 20;
         if (!entry) missingDays++;
         if (onlyMissingDays && entry) return;
 
@@ -789,13 +771,8 @@
           if (entry.type !== 'off') workDays++;
           if (entry.meal) mealDays++;
           if (entry.closeBonus) closeShifts++;
-          const otH = Math.max(0, Number(entry.otHours) || 0);
-          const otR = Number(entry.otRate) || 1.5;
-          if (otH > 0) {
-            otHoursTotal += otH;
-            otPayTotal += otH * hourlyRate * otR;
-            otByRate[otR] = (otByRate[otR] || 0) + otH;
-          }
+          const otH = Math.max(0, Number(entry.otHours) || 0), otR = Number(entry.otRate) || 1.5;
+          if (otH > 0) { otHoursTotal += otH; otPayTotal += otH * hourlyRate * otR; otByRate[otR] = (otByRate[otR] || 0) + otH; }
           const meta = SHIFT_META[entry.type] || SHIFT_META.off;
           const badges = [
             entry.closeBonus ? `<span class="text-violet-300 num-tab">+${config.closeRate}</span>` : '',
@@ -814,10 +791,9 @@
         }
 
         const cell = document.createElement('button');
-        cell.type = 'button';
-        cell.onclick = () => openShiftModal(key, date);
+        cell.type = 'button'; cell.onclick = () => openShiftModal(key, date);
         if (entry && entry.note) cell.title = entry.note;
-        cell.className = `day-cell text-left p-3.5 min-h-[104px] flex flex-col justify-between bg-[#111115] ${isToday ? 'ring-1 ring-inset ring-emerald-400/60 bg-emerald-950/15' : ''} ${isCutoff ? 'bg-violet-950/15' : ''}`;
+        cell.className = `day-cell text-left p-3.5 min-h-[104px] flex flex-col justify-between bg-[#111116] ${isToday ? 'ring-1 ring-inset ring-emerald-400/60 bg-emerald-950/15' : ''} ${isCutoff ? 'bg-violet-950/15' : ''}`;
         cell.innerHTML = `
           <div class="flex items-center justify-between w-full">
             <div class="flex items-baseline gap-1 num-tab">
@@ -831,21 +807,19 @@
         grid.appendChild(cell);
       });
 
-      const hasDayCells = dates.some(d => !onlyMissingDays || !shifts[formatKey(d)]);
-      if (!hasDayCells) {
+      if (!dates.some(d => !onlyMissingDays || !shifts[formatKey(d)])) {
         grid.innerHTML = `<div class="col-span-full py-10 text-center text-xs text-zinc-400">ทุกรายการในรอบนี้ลงกะครบแล้วครับ</div>`;
       }
 
-      const mealTotal = mealDays * config.mealRate;
-      const closeTotal = closeShifts * config.closeRate;
+      const mealTotal = mealDays * config.mealRate, closeTotal = closeShifts * config.closeRate;
       const grossPay = config.baseSalary + mealTotal + closeTotal + otPayTotal;
       const pvdRate = Number(config.pvdRate) || 0;
-      const pvdBaseAmount = config.pvdBase === 'gross' ? grossPay : config.baseSalary;
-      const pvdDeduction = (pvdBaseAmount * pvdRate) / 100;
-      const totalDeductions = config.sso + pvdDeduction;
-      const netPay = grossPay - totalDeductions;
+      const pvdDeduction = ((config.pvdBase === 'gross' ? grossPay : config.baseSalary) * pvdRate) / 100;
+      const totalDeductions = config.sso + pvdDeduction, netPay = grossPay - totalDeductions;
       latestNetPay = netPay;
 
+      const filledDays = dates.length - missingDays;
+      document.getElementById('cycleCompletionText').textContent = `ลงกะแล้ว ${filledDays} / ${dates.length} วัน`;
       const deductPct = Math.min(45, Math.max(3, (totalDeductions / Math.max(grossPay, 1)) * 100));
       document.getElementById('barDeduct').style.width = `${deductPct}%`;
       document.getElementById('barNet').style.width = `${100 - deductPct}%`;
@@ -853,7 +827,6 @@
 
       const otParts = Object.keys(otByRate).sort((a, b) => Number(a) - Number(b)).map(r => `${r}x: ${otByRate[r]}h`);
       document.getElementById('otBreakdownHint').textContent = otParts.length ? otParts.join(' · ') : 'ไม่มี OT';
-
       document.getElementById('baseSalaryDisplay').textContent = formatMoney(config.baseSalary);
       document.getElementById('hourlyRateHint').textContent = `${hourlyRate.toFixed(2)} ฿/ชม.`;
       document.getElementById('mealTotalDisplay').textContent = formatMoney(mealTotal);
@@ -870,6 +843,13 @@
       document.getElementById('otHoursCount').textContent = `${otHoursTotal} ชม.`;
       document.getElementById('missingDaysCount').textContent = `${missingDays} วัน`;
 
+      latestSummaryText = [
+        `ShiftFlow รอบ ${cycleText}`,
+        `ทำงาน ${workDays} วัน | กะปิด ${closeShifts} กะ | OT ${otHoursTotal} ชม.`,
+        `ค่าอาหาร ${formatMoney(mealTotal)} | ค่าปิดร้าน ${formatMoney(closeTotal)} | ค่า OT ${formatMoney(otPayTotal)}`,
+        `สุทธิประมาณการ ${formatMoney(netPay)}`
+      ].join('\n');
+
       const cKey = getCycleKey(currentCycleEnd.year, currentCycleEnd.month);
       document.getElementById('actualPayslipInput').value = actualPayslips[cKey] !== undefined ? actualPayslips[cKey] : '';
       updatePayslipDiff();
@@ -877,120 +857,76 @@
     }
 
     function updatePayslipDiff() {
-      const cKey = getCycleKey(currentCycleEnd.year, currentCycleEnd.month);
-      const rawVal = document.getElementById('actualPayslipInput').value;
-      const disp = document.getElementById('payslipDiffDisplay');
-      if (rawVal === '') {
-        delete actualPayslips[cKey];
-        localStorage.setItem('shiftflow_actuals', JSON.stringify(actualPayslips));
-        disp.className = 'px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-400 text-[11px] num-tab';
-        disp.textContent = 'ยังไม่กรอก';
-        return;
-      }
+      const cKey = getCycleKey(currentCycleEnd.year, currentCycleEnd.month), rawVal = document.getElementById('actualPayslipInput').value, disp = document.getElementById('payslipDiffDisplay');
+      if (rawVal === '') { delete actualPayslips[cKey]; localStorage.setItem('shiftflow_actuals', JSON.stringify(actualPayslips)); disp.className = 'px-2.5 py-1 rounded-lg bg-zinc-800/90 text-zinc-400 text-[11px] num-tab'; disp.textContent = 'ยังไม่กรอก'; return; }
       const actualNum = parseFloat(rawVal);
       if (!Number.isFinite(actualNum) || actualNum < 0) return;
-      actualPayslips[cKey] = actualNum;
-      localStorage.setItem('shiftflow_actuals', JSON.stringify(actualPayslips));
-      const diff = actualNum - latestNetPay;
-      const absDiff = Math.abs(diff).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      if (Math.abs(diff) < 0.01) {
-        disp.className = 'px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-medium text-[11px] num-tab';
-        disp.textContent = 'ตรงเป๊ะ';
-      } else if (diff > 0) {
-        disp.className = 'px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-medium text-[11px] num-tab';
-        disp.textContent = `+฿${absDiff}`;
-      } else {
-        disp.className = 'px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 font-medium text-[11px] num-tab';
-        disp.textContent = `-฿${absDiff}`;
-      }
+      actualPayslips[cKey] = actualNum; localStorage.setItem('shiftflow_actuals', JSON.stringify(actualPayslips));
+      const diff = actualNum - latestNetPay, absDiff = Math.abs(diff).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (Math.abs(diff) < 0.01) { disp.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-medium text-[11px] num-tab'; disp.textContent = 'ตรงเป๊ะ'; }
+      else if (diff > 0) { disp.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-medium text-[11px] num-tab'; disp.textContent = `+฿${absDiff}`; }
+      else { disp.className = 'px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-medium text-[11px] num-tab'; disp.textContent = `-฿${absDiff}`; }
     }
 
     function openQuickFillModal() {
       const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
-      document.getElementById('qfStartDate').value = formatKey(dates[0]);
-      document.getElementById('qfEndDate').value = formatKey(dates[dates.length - 1]);
-      document.querySelectorAll('.qf-wd').forEach(btn => {
-        btn.dataset.active = '0';
-        btn.className = 'qf-wd py-2 rounded-lg border border-zinc-700 bg-[#09090B] text-zinc-300 hover:bg-zinc-800 font-medium';
-      });
+      document.getElementById('qfStartDate').value = formatKey(dates[0]); document.getElementById('qfEndDate').value = formatKey(dates[dates.length - 1]);
+      document.querySelectorAll('.qf-wd').forEach(btn => { btn.dataset.active = '0'; btn.className = 'qf-wd py-2 rounded-lg border border-white/[0.1] bg-[#09090D] text-zinc-300 hover:bg-white/[0.06] font-medium'; });
       const m = document.getElementById('quickFillModal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
-
-    function closeQuickFillModal() {
-      const m = document.getElementById('quickFillModal'); m.classList.add('hidden'); m.classList.remove('flex');
-    }
-
+    function closeQuickFillModal() { const m = document.getElementById('quickFillModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
     function toggleWeekdayBtn(btn) {
-      const isActive = btn.dataset.active === '1';
-      btn.dataset.active = isActive ? '0' : '1';
-      btn.className = isActive
-        ? 'qf-wd py-2 rounded-lg border border-zinc-700 bg-[#09090B] text-zinc-300 hover:bg-zinc-800 font-medium'
-        : 'qf-wd py-2 rounded-lg border border-violet-400 bg-violet-600 text-white font-medium';
+      const isActive = btn.dataset.active === '1'; btn.dataset.active = isActive ? '0' : '1';
+      btn.className = isActive ? 'qf-wd py-2 rounded-lg border border-white/[0.1] bg-[#09090D] text-zinc-300 hover:bg-white/[0.06] font-medium' : 'qf-wd py-2 rounded-lg border border-violet-400 bg-violet-600 text-white font-medium';
     }
 
     function applyQuickFill() {
       const preset = QUICK_PRESETS[document.getElementById('qfType').value] || QUICK_PRESETS.morning;
-      const overwrite = document.getElementById('qfOverwrite').checked;
-      const startStr = document.getElementById('qfStartDate').value;
-      const endStr = document.getElementById('qfEndDate').value;
+      const overwrite = document.getElementById('qfOverwrite').checked, startStr = document.getElementById('qfStartDate').value, endStr = document.getElementById('qfEndDate').value;
       const selectedWeekdays = new Set(Array.from(document.querySelectorAll('.qf-wd')).filter(b => b.dataset.active === '1').map(b => Number(b.dataset.day)));
-      const cycleDates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
       let count = 0;
-
-      cycleDates.forEach(d => {
+      getCycleDates(currentCycleEnd.year, currentCycleEnd.month).forEach(d => {
         const k = formatKey(d);
-        const matchWeekday = selectedWeekdays.size > 0 && selectedWeekdays.has(d.getDay());
-        const matchRange = selectedWeekdays.size === 0 && startStr && endStr && k >= startStr && k <= endStr;
-        if (matchWeekday || matchRange) {
+        if ((selectedWeekdays.size > 0 && selectedWeekdays.has(d.getDay())) || (selectedWeekdays.size === 0 && startStr && endStr && k >= startStr && k <= endStr)) {
           if (!overwrite && shifts[k]) return;
           const existing = shifts[k];
-          shifts[k] = {
-            type: preset.type, time: preset.time, meal: preset.meal, closeBonus: preset.closeBonus,
-            otHours: existing ? (Number(existing.otHours) || 0) : 0,
-            otRate: existing ? (Number(existing.otRate) || 1.5) : 1.5,
-            note: existing ? (existing.note || '') : ''
-          };
+          shifts[k] = { type: preset.type, time: preset.time, meal: preset.meal, closeBonus: preset.closeBonus, otHours: existing ? (Number(existing.otHours) || 0) : 0, otRate: existing ? (Number(existing.otRate) || 1.5) : 1.5, note: existing ? (existing.note || '') : '' };
           count++;
         }
       });
-
       if (count > 0) { localStorage.setItem('shiftflow_data', JSON.stringify(shifts)); render(); showToast(`ลงกะด่วนแล้ว ${count} วัน`); }
       closeQuickFillModal();
     }
 
-    function changeCycle(delta) {
-      let m = currentCycleEnd.month + delta, y = currentCycleEnd.year;
-      if (m < 0) { m = 11; y -= 1; }
-      if (m > 11) { m = 0; y += 1; }
-      currentCycleEnd = { year: y, month: m }; render();
-    }
-
+    function changeCycle(delta) { let m = currentCycleEnd.month + delta, y = currentCycleEnd.year; if (m < 0) { m = 11; y -= 1; } if (m > 11) { m = 0; y += 1; } currentCycleEnd = { year: y, month: m }; render(); }
     function goTodayCycle() { currentCycleEnd = getCurrentCycleEndDate(); render(); }
 
+    function updateModalLiveImpact() {
+      if (currentShiftType === 'off') { document.getElementById('modalLiveImpact').textContent = '฿0.00'; return; }
+      const meal = document.getElementById('mealToggle').checked ? config.mealRate : 0;
+      const closeB = document.getElementById('closeBonusToggle').checked ? config.closeRate : 0;
+      const otH = Math.max(0, parseFloat(document.getElementById('otHoursInput').value) || 0);
+      const otR = parseFloat(document.getElementById('otRateSelect').value) || 1.5;
+      const total = meal + closeB + (otH * getHourlyRate() * otR);
+      document.getElementById('modalLiveImpact').textContent = `+฿${total.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
     function openShiftModal(key, dateObj) {
-      selectedDateKey = key;
-      const entry = shifts[key];
+      selectedDateKey = key; const entry = shifts[key];
       document.getElementById('modalDateTitle').textContent = `วัน${THAI_DAYS[dateObj.getDay()]} ${dateObj.getDate()} ${THAI_MONTHS[dateObj.getMonth()]} ${dateObj.getFullYear() + 543}`;
-      document.getElementById('modalMealRate').textContent = config.mealRate;
-      document.getElementById('modalCloseRate').textContent = config.closeRate;
-      const hourly = getHourlyRate();
-      const otSelect = document.getElementById('otRateSelect');
+      document.getElementById('modalMealRate').textContent = config.mealRate; document.getElementById('modalCloseRate').textContent = config.closeRate;
+      const hourly = getHourlyRate(), otSelect = document.getElementById('otRateSelect');
       [1.5, 1, 2, 3].forEach((mult, idx) => { otSelect.options[idx].text = `${mult.toFixed(1)}x (${(hourly * mult).toFixed(2)}฿/ชม.)`; });
       if (entry) {
         selectShiftType(entry.type, entry.time);
-        document.getElementById('mealToggle').checked = !!entry.meal;
-        document.getElementById('closeBonusToggle').checked = !!entry.closeBonus;
-        document.getElementById('otHoursInput').value = entry.otHours || 0;
-        document.getElementById('otRateSelect').value = String(entry.otRate || '1.5');
-        document.getElementById('noteInput').value = entry.note || '';
-        document.getElementById('deleteBtn').classList.remove('hidden');
+        document.getElementById('mealToggle').checked = !!entry.meal; document.getElementById('closeBonusToggle').checked = !!entry.closeBonus;
+        document.getElementById('otHoursInput').value = entry.otHours || 0; document.getElementById('otRateSelect').value = String(entry.otRate || '1.5');
+        document.getElementById('noteInput').value = entry.note || ''; document.getElementById('deleteBtn').classList.remove('hidden');
       } else {
-        selectShiftType('morning');
-        document.getElementById('otHoursInput').value = 0;
-        document.getElementById('otRateSelect').value = '1.5';
-        document.getElementById('noteInput').value = '';
-        document.getElementById('deleteBtn').classList.add('hidden');
+        selectShiftType('morning'); document.getElementById('otHoursInput').value = 0; document.getElementById('otRateSelect').value = '1.5';
+        document.getElementById('noteInput').value = ''; document.getElementById('deleteBtn').classList.add('hidden');
       }
+      updateModalLiveImpact();
       const modal = document.getElementById('shiftModal'); modal.classList.remove('hidden'); modal.classList.add('flex');
     }
 
@@ -998,90 +934,51 @@
       currentShiftType = type;
       document.querySelectorAll('.shift-btn').forEach(btn => {
         const isSelected = btn.dataset.type === type;
-        btn.className = 'shift-btn py-2.5 px-3 rounded-xl border text-left transition ' + (isSelected ? 'border-violet-400 bg-violet-950/40 ring-1 ring-violet-400' : 'border-zinc-700 bg-[#09090B] hover:bg-zinc-800/80');
+        btn.className = 'shift-btn py-2.5 px-3 rounded-xl border text-left transition ' + (isSelected ? 'border-violet-400 bg-violet-950/40 ring-1 ring-violet-400' : 'border-white/[0.1] bg-[#09090D] hover:bg-white/[0.05]');
       });
       const select = document.getElementById('timeSlotSelect'); select.innerHTML = '';
-      TIME_PRESETS[type].forEach(t => {
-        const opt = document.createElement('option'); opt.value = t; opt.textContent = t;
-        if (presetTime && presetTime === t) opt.selected = true;
-        select.appendChild(opt);
-      });
-      if (!presetTime) {
-        document.getElementById('mealToggle').checked = type !== 'off';
-        document.getElementById('closeBonusToggle').checked = type === 'close';
-      }
+      TIME_PRESETS[type].forEach(t => { const opt = document.createElement('option'); opt.value = t; opt.textContent = t; if (presetTime && presetTime === t) opt.selected = true; select.appendChild(opt); });
+      if (!presetTime) { document.getElementById('mealToggle').checked = type !== 'off'; document.getElementById('closeBonusToggle').checked = type === 'close'; }
       document.getElementById('allowanceSection').style.display = type === 'off' ? 'none' : 'block';
       document.getElementById('timeSection').style.display = type === 'off' ? 'none' : 'block';
+      updateModalLiveImpact();
     }
 
     function saveShift() {
       shifts[selectedDateKey] = {
-        type: currentShiftType,
-        time: currentShiftType === 'off' ? 'วันหยุด' : document.getElementById('timeSlotSelect').value,
+        type: currentShiftType, time: currentShiftType === 'off' ? 'วันหยุด' : document.getElementById('timeSlotSelect').value,
         meal: currentShiftType === 'off' ? false : document.getElementById('mealToggle').checked,
         closeBonus: currentShiftType === 'off' ? false : document.getElementById('closeBonusToggle').checked,
         otHours: Math.max(0, parseFloat(document.getElementById('otHoursInput').value) || 0),
-        otRate: parseFloat(document.getElementById('otRateSelect').value) || 1.5,
-        note: document.getElementById('noteInput').value.trim()
+        otRate: parseFloat(document.getElementById('otRateSelect').value) || 1.5, note: document.getElementById('noteInput').value.trim()
       };
-      localStorage.setItem('shiftflow_data', JSON.stringify(shifts));
-      closeShiftModal(); render(); showToast('บันทึกกะงานแล้ว');
+      localStorage.setItem('shiftflow_data', JSON.stringify(shifts)); closeShiftModal(); render(); showToast('บันทึกกะงานแล้ว');
     }
 
     function deleteShift() { delete shifts[selectedDateKey]; localStorage.setItem('shiftflow_data', JSON.stringify(shifts)); closeShiftModal(); render(); showToast('ลบกะงานแล้ว'); }
     function closeShiftModal() { const modal = document.getElementById('shiftModal'); modal.classList.add('hidden'); modal.classList.remove('flex'); }
 
     function openSettings() {
-      document.getElementById('setBaseSalary').value = config.baseSalary;
-      document.getElementById('setMealRate').value = config.mealRate;
-      document.getElementById('setCloseRate').value = config.closeRate;
-      document.getElementById('setSSO').value = config.sso;
-      document.getElementById('setPVDRate').value = String(config.pvdRate ?? 0);
-      document.getElementById('setPVDBase').value = config.pvdBase || 'base';
+      document.getElementById('setBaseSalary').value = config.baseSalary; document.getElementById('setMealRate').value = config.mealRate;
+      document.getElementById('setCloseRate').value = config.closeRate; document.getElementById('setSSO').value = config.sso;
+      document.getElementById('setPVDRate').value = String(config.pvdRate ?? 0); document.getElementById('setPVDBase').value = config.pvdBase || 'base';
       const m = document.getElementById('settingsModal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
-
     function resetDefaultSettings() { config = { ...DEFAULT_CONFIG }; localStorage.setItem('shiftflow_config', JSON.stringify(config)); openSettings(); render(); showToast('รีเซ็ตค่าเริ่มต้นแล้ว'); }
-
     function saveSettings() {
       const rawPVD = Number(document.getElementById('setPVDRate').value);
-      config = {
-        baseSalary: Math.max(0, Number(document.getElementById('setBaseSalary').value) || 15000),
-        mealRate: Math.max(0, Number(document.getElementById('setMealRate').value) || 0),
-        closeRate: Math.max(0, Number(document.getElementById('setCloseRate').value) || 0),
-        sso: Math.max(0, Number(document.getElementById('setSSO').value) || 0),
-        pvdRate: rawPVD === 0 ? 0 : Math.min(15, Math.max(3, rawPVD)),
-        pvdBase: document.getElementById('setPVDBase').value === 'gross' ? 'gross' : 'base'
-      };
-      localStorage.setItem('shiftflow_config', JSON.stringify(config));
-      closeSettings(); render(); showToast('บันทึกการตั้งค่าแล้ว');
+      config = { baseSalary: Math.max(0, Number(document.getElementById('setBaseSalary').value) || 15000), mealRate: Math.max(0, Number(document.getElementById('setMealRate').value) || 0), closeRate: Math.max(0, Number(document.getElementById('setCloseRate').value) || 0), sso: Math.max(0, Number(document.getElementById('setSSO').value) || 0), pvdRate: rawPVD === 0 ? 0 : Math.min(15, Math.max(3, rawPVD)), pvdBase: document.getElementById('setPVDBase').value === 'gross' ? 'gross' : 'base' };
+      localStorage.setItem('shiftflow_config', JSON.stringify(config)); closeSettings(); render(); showToast('บันทึกการตั้งค่าแล้ว');
     }
-
     function closeSettings() { const m = document.getElementById('settingsModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
-    function csvCell(val) {
-      let s = String(val ?? '');
-      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
-      return `"${s.replace(/"/g, '""')}"`;
-    }
-
+    function csvCell(val) { let s = String(val ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; }
     function exportCSV() {
       const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
       let csv = '\uFEFFวันที่,ประเภทกะ,เวลา,ค่าอาหาร,ค่าปิดร้าน,ชั่วโมง OT,ตัวคูณ OT,หมายเหตุ\n';
-      dates.forEach(d => {
-        const key = formatKey(d);
-        const e = shifts[key];
-        if (e) {
-          csv += [key, e.type, e.time, e.meal ? config.mealRate : 0, e.closeBonus ? config.closeRate : 0, e.otHours || 0, e.otRate || 1.5, csvCell(e.note || '')].join(',') + '\n';
-        }
-      });
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `shift-summary-${currentCycleEnd.year}-${currentCycleEnd.month + 1}.csv`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      dates.forEach(d => { const key = formatKey(d), e = shifts[key]; if (e) csv += [key, e.type, e.time, e.meal ? config.mealRate : 0, e.closeBonus ? config.closeRate : 0, e.otHours || 0, e.otRate || 1.5, csvCell(e.note || '')].join(',') + '\n'; });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = `shift-summary-${currentCycleEnd.year}-${currentCycleEnd.month + 1}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('ส่งออกไฟล์ CSV แล้ว');
     }
 
