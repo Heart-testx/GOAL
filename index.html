@@ -151,30 +151,42 @@
     .day-cell {
       position: relative;
       overflow: hidden;
-      border-radius: 18px;
-      border: 1px solid #E6EDE9;
-      background: #FFFFFF;
-      box-shadow: 0 2px 8px -5px rgba(15, 23, 42, 0.07);
+      border-radius: 20px;
+      border: 1px solid #E2EAE5;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFDFC 100%);
+      box-shadow: 0 4px 12px -8px rgba(15, 23, 42, 0.12);
     }
     .day-cell:hover {
-      background-color: #F4FCF7;
-      border-color: rgba(0, 169, 80, 0.45);
+      background: linear-gradient(180deg, #F6FDF9 0%, #EDF9F2 100%);
+      border-color: rgba(0, 169, 80, 0.55);
       transform: translateY(-3px);
-      box-shadow: 0 16px 26px -16px rgba(0, 122, 59, 0.35);
+      box-shadow: 0 18px 28px -16px rgba(0, 122, 59, 0.38);
       z-index: 2;
     }
-    .day-cell:hover .cell-ico { transform: scale(1.18) rotate(-4deg); }
+    .day-cell:hover .cell-ico { transform: scale(1.16) rotate(-4deg); }
     .cell-ico { transition: transform 0.24s var(--ease-spring); }
     .day-cell::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0, 169, 80, 0.13), transparent 60%);
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0, 169, 80, 0.14), transparent 60%);
       opacity: 0;
       transition: opacity 0.25s ease;
       pointer-events: none;
     }
     .day-cell:hover::after { opacity: 1; }
+
+    .day-cell-empty {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(241, 245, 249, 0.65),
+        rgba(241, 245, 249, 0.65) 8px,
+        rgba(255, 255, 255, 0.85) 8px,
+        rgba(255, 255, 255, 0.85) 16px
+      );
+      border-style: dashed;
+      border-color: #CBD5E1;
+    }
 
     .floating-dock {
       background: rgba(255, 255, 255, 0.9);
@@ -351,6 +363,9 @@
     </symbol>
     <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
       <path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
     </symbol>
   </svg>
 
@@ -588,24 +603,64 @@
       </div>
     </section>
 
-    <!-- SECTION: CALENDAR -->
+    <!-- SECTION: CALENDAR (SHIFT AGENDA STUDIO) -->
     <section id="sectionCalendar" class="hidden k-surface-card rounded-[28px] overflow-hidden">
-      <div class="p-4 sm:p-5 border-b border-[#E5EAE7] flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-[#F9FCFA]">
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openQuickFillModal()" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#00A950] hover:bg-[#008F44] rounded-2xl transition shadow-md shadow-emerald-600/20">
-            <svg class="ico-sm"><use href="#i-sparkles"/></svg>
-            <span>รัวกะด่วน</span>
-          </button>
-          <button id="copyPrevBtn" onclick="copyPreviousCycle(this)" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-2xl transition">
-            <svg class="ico-sm"><use href="#i-copy"/></svg>
-            <span>ก๊อปรอบก่อนมาแปะ</span>
-          </button>
-          <button id="filterMissingBtn" onclick="toggleMissingFilter()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-2xl transition">
-            <svg class="ico-sm"><use href="#i-filter"/></svg>
-            <span>ส่องวันยังว่าง</span>
-          </button>
+      <!-- Top Studio Header -->
+      <div class="p-4 sm:p-5 border-b border-[#E5EAE7] bg-gradient-to-b from-[#FAFDFB] to-[#F4F8F6] space-y-3.5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openQuickFillModal()" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#00A950] hover:bg-[#008F44] rounded-2xl transition shadow-md shadow-emerald-600/20">
+              <svg class="ico-sm"><use href="#i-sparkles"/></svg>
+              <span>รัวกะด่วน</span>
+            </button>
+            <button id="copyPrevBtn" onclick="copyPreviousCycle(this)" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-2xl transition">
+              <svg class="ico-sm"><use href="#i-copy"/></svg>
+              <span>ก๊อปรอบก่อน</span>
+            </button>
+            <button id="filterMissingBtn" onclick="toggleMissingFilter()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-2xl transition">
+              <svg class="ico-sm"><use href="#i-filter"/></svg>
+              <span>ส่องวันว่าง</span>
+            </button>
+            <button id="clearCycleBtn" onclick="clearCurrentCycle(this)" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-rose-600 bg-white border border-rose-200/80 hover:bg-rose-50 rounded-2xl transition" title="ล้างกะเฉพาะรอบนี้">
+              <svg class="ico-sm"><use href="#i-trash"/></svg>
+              <span class="hidden sm:inline">ล้างรอบ</span>
+            </button>
+          </div>
+
+          <div class="inline-flex p-1 rounded-2xl bg-slate-100/90 border border-slate-200/70 self-start lg:self-auto">
+            <button id="calViewCycleBtn" type="button" onclick="setCalendarViewMode('cycle')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-[#007A3B] shadow-sm transition">ทั้งรอบ</button>
+            <button id="calViewWeekBtn" type="button" onclick="setCalendarViewMode('week')" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition">รายสัปดาห์</button>
+          </div>
         </div>
 
+        <!-- Mini KPI Strip inside Calendar -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs num-tab">
+          <div class="px-3 py-2 rounded-2xl bg-white border border-[#E2EAE5] flex items-center justify-between">
+            <span class="text-[11px] text-slate-500">ลงแล้ว</span>
+            <strong id="calKpiFilled" class="font-extrabold text-slate-900">0/31</strong>
+          </div>
+          <div class="px-3 py-2 rounded-2xl bg-white border border-[#E2EAE5] flex items-center justify-between">
+            <span class="text-[11px] text-slate-500">ลุยงาน</span>
+            <strong id="calKpiWork" class="font-extrabold text-[#007A3B]">0 วัน</strong>
+          </div>
+          <div class="px-3 py-2 rounded-2xl bg-white border border-[#E2EAE5] flex items-center justify-between">
+            <span class="text-[11px] text-slate-500">ปิดร้าน</span>
+            <strong id="calKpiClose" class="font-extrabold text-violet-700">0 กะ</strong>
+          </div>
+          <div class="px-3 py-2 rounded-2xl bg-white border border-[#E2EAE5] flex items-center justify-between">
+            <span class="text-[11px] text-slate-500">OT รวม</span>
+            <strong id="calKpiOt" class="font-extrabold text-emerald-700">0 ชม.</strong>
+          </div>
+        </div>
+
+        <!-- Week Nav (visible in week mode) -->
+        <div id="weekNavBar" class="hidden items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-emerald-50/70 border border-emerald-200/70 text-xs">
+          <button type="button" onclick="shiftWeekOffset(-1)" class="px-2.5 py-1 rounded-xl bg-white border border-emerald-200 text-[#007A3B] font-bold hover:bg-emerald-50">‹ สัปดาห์ก่อน</button>
+          <span id="weekRangeLabel" class="font-bold text-slate-800 num-tab">สัปดาห์ที่ 1</span>
+          <button type="button" onclick="shiftWeekOffset(1)" class="px-2.5 py-1 rounded-xl bg-white border border-emerald-200 text-[#007A3B] font-bold hover:bg-emerald-50">สัปดาห์ถัดไป ›</button>
+        </div>
+
+        <!-- Legend -->
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-medium text-slate-600">
           <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>เช้า</span>
           <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400"></span>กลาง</span>
@@ -618,17 +673,17 @@
         </div>
       </div>
 
-      <div id="calendarWeekdayHeader" class="hidden lg:grid grid-cols-7 gap-2 px-4 pt-3 pb-1.5 bg-[#F4F8F6] text-center text-[11px] font-bold text-slate-500">
-        <div class="py-1.5 text-rose-500">อา.</div>
-        <div class="py-1.5">จ.</div>
-        <div class="py-1.5">อ.</div>
-        <div class="py-1.5">พ.</div>
-        <div class="py-1.5">พฤ.</div>
-        <div class="py-1.5">ศ.</div>
-        <div class="py-1.5 text-[#007A3B]">ส.</div>
+      <div id="calendarWeekdayHeader" class="hidden lg:grid grid-cols-7 gap-2.5 px-4 pt-3.5 pb-1.5 bg-[#F4F8F6] text-center text-[11px] font-bold text-slate-500">
+        <div class="py-1.5 rounded-xl bg-rose-50/70 text-rose-600">อา.</div>
+        <div class="py-1.5 rounded-xl bg-white/80">จ.</div>
+        <div class="py-1.5 rounded-xl bg-white/80">อ.</div>
+        <div class="py-1.5 rounded-xl bg-white/80">พ.</div>
+        <div class="py-1.5 rounded-xl bg-white/80">พฤ.</div>
+        <div class="py-1.5 rounded-xl bg-white/80">ศ.</div>
+        <div class="py-1.5 rounded-xl bg-emerald-50/80 text-[#007A3B]">ส.</div>
       </div>
 
-      <div id="calendarGrid" class="p-3 sm:p-4 bg-[#F4F8F6] grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-2"></div>
+      <div id="calendarGrid" class="p-3 sm:p-4 bg-[#F4F8F6] grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-2.5"></div>
     </section>
   </main>
 
@@ -927,7 +982,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.8.1';
+    const APP_VERSION = '1.9.0';
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
     const ACTIVE_TAB_KEY = 'shiftflow_active_tab';
     const CONSENT_KEY = 'shiftflow_consent_accepted';
@@ -1101,7 +1156,7 @@
     let shifts = safeReadJSON('shiftflow_data', {});
     let actualPayslips = safeReadJSON('shiftflow_actuals', {});
     let currentCycleEnd = getCurrentCycleEndDate();
-    let selectedDateKey = null, currentShiftType = 'morning', latestNetPay = 0, latestSummaryText = '', lastRenderedNetStr = '', onlyMissingDays = false, lastFocusedBeforeModal = null;
+    let selectedDateKey = null, currentShiftType = 'morning', latestNetPay = 0, latestSummaryText = '', lastRenderedNetStr = '', onlyMissingDays = false, calendarViewMode = 'cycle', weekOffset = 0, lastFocusedBeforeModal = null;
     const busyKeys = new Set(); let pendingRestoreBtn = null;
 
     function setGlobalLoading(show, text = 'กำลังจัดให้แม่ แป๊บนึง...') {
@@ -1150,6 +1205,41 @@
       el.innerHTML = `<svg class="ico-sm text-emerald-400"><use href="#i-sparkles"/></svg><span>${message}</span>`;
       container.appendChild(el);
       setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; el.style.transition = 'all 0.24s ease'; setTimeout(() => el.remove(), 260); }, 2300);
+    }
+
+    function setCalendarViewMode(mode) {
+      calendarViewMode = mode === 'week' ? 'week' : 'cycle';
+      if (calendarViewMode === 'week') {
+        const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
+        const todayKey = formatKey(new Date());
+        const idx = dates.findIndex(d => formatKey(d) === todayKey);
+        weekOffset = idx >= 0 ? Math.floor(idx / 7) : 0;
+      }
+      document.getElementById('calViewCycleBtn').className = calendarViewMode === 'cycle' ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-[#007A3B] shadow-sm transition' : 'px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('calViewWeekBtn').className = calendarViewMode === 'week' ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-[#007A3B] shadow-sm transition' : 'px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      render();
+    }
+    function shiftWeekOffset(delta) {
+      const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
+      const maxOffset = Math.max(0, Math.ceil(dates.length / 7) - 1);
+      weekOffset = Math.min(maxOffset, Math.max(0, weekOffset + delta));
+      render();
+    }
+    function clearCurrentCycle(btn) {
+      runGuardedAction(btn, { key: 'clearCycle', loadingText: 'กำลังล้าง...', lockMs: 650 }, () => {
+        const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
+        const snapshot = cloneShifts(shifts);
+        let removed = 0;
+        dates.forEach(d => { const k = formatKey(d); if (shifts[k]) { delete shifts[k]; removed++; } });
+        if (removed > 0) {
+          pushUndoSnapshot('การล้างกะรอบนี้', snapshot);
+          safeWriteJSON('shiftflow_data', shifts);
+          render();
+          showUndoToast(`ล้างกะรอบนี้ไปแล้ว ${removed} วัน`, 'การล้างกะรอบนี้');
+        } else {
+          showToast('รอบนี้ยังว่างอยู่แล้วแม่');
+        }
+      });
     }
 
     function copyCycleSummary(btn) {
@@ -1297,37 +1387,65 @@
       document.getElementById('cycleTitle').textContent = cycleText;
       document.getElementById('cycleBadge').textContent = `ตัดยอด 20 ${THAI_MONTHS[last.getMonth()]}`;
 
-      const grid = document.getElementById('calendarGrid'), weekdayHeader = document.getElementById('calendarWeekdayHeader');
-      grid.innerHTML = '';
-      if (weekdayHeader) weekdayHeader.classList.toggle('lg:grid', !onlyMissingDays);
-      if (!onlyMissingDays) {
-        for (let i = 0; i < first.getDay(); i++) { const blank = document.createElement('div'); blank.className = 'hidden lg:block rounded-[18px] bg-slate-200/25 border border-dashed border-slate-300/40 min-h-[112px]'; grid.appendChild(blank); }
+      const todayKey = formatKey(new Date()), dailyRate = getDailyRate(), hourlyRate = getHourlyRate(), otByRate = {};
+      let workDays = 0, closeShifts = 0, exDays = 0, offDays = 0, mealDays = 0, sickDays = 0, personalDays = 0, unpaidDays = 0, otHoursTotal = 0, otPayTotal = 0, missingDays = 0;
+
+      // First pass: cycle totals
+      dates.forEach(date => {
+        const entry = shifts[formatKey(date)];
+        if (!entry) { missingDays++; return; }
+        if (entry.type === 'sick') sickDays++; else if (entry.type === 'personal') personalDays++; else if (entry.type === 'unpaid') unpaidDays++; else if (entry.type === 'holiday_ex') exDays++; else if (entry.type === 'off') offDays++; else workDays++;
+        if (entry.meal) mealDays++; if (entry.closeBonus) closeShifts++;
+        const otH = Math.max(0, Number(entry.otHours) || 0), otR = Number(entry.otRate) || 1.5;
+        if (otH > 0) { otHoursTotal += otH; otPayTotal += otH * hourlyRate * otR; otByRate[otR] = (otByRate[otR] || 0) + otH; }
+      });
+
+      const filledDays = dates.length - missingDays;
+      document.getElementById('calKpiFilled').textContent = `${filledDays}/${dates.length}`;
+      document.getElementById('calKpiWork').textContent = `${workDays} วัน`;
+      document.getElementById('calKpiClose').textContent = `${closeShifts} กะ`;
+      document.getElementById('calKpiOt').textContent = `${otHoursTotal} ชม.`;
+
+      // Determine visible dates
+      let visibleDates = dates.filter(d => !onlyMissingDays || !shifts[formatKey(d)]);
+      const weekNav = document.getElementById('weekNavBar');
+      if (calendarViewMode === 'week' && !onlyMissingDays) {
+        const maxOffset = Math.max(0, Math.ceil(dates.length / 7) - 1);
+        weekOffset = Math.min(maxOffset, Math.max(0, weekOffset));
+        const startIdx = weekOffset * 7;
+        visibleDates = dates.slice(startIdx, startIdx + 7);
+        weekNav.classList.remove('hidden'); weekNav.classList.add('flex');
+        const wFirst = visibleDates[0], wLast = visibleDates[visibleDates.length - 1];
+        document.getElementById('weekRangeLabel').textContent = `สัปดาห์ที่ ${weekOffset + 1} (${wFirst.getDate()} ${THAI_MONTHS[wFirst.getMonth()]} – ${wLast.getDate()} ${THAI_MONTHS[wLast.getMonth()]})`;
+      } else {
+        weekNav.classList.add('hidden'); weekNav.classList.remove('flex');
       }
 
-      const todayKey = formatKey(new Date()), dailyRate = getDailyRate(), hourlyRate = getHourlyRate(), otByRate = {};
-      let workDays = 0, closeShifts = 0, exDays = 0, offDays = 0, mealDays = 0, sickDays = 0, personalDays = 0, unpaidDays = 0, otHoursTotal = 0, otPayTotal = 0, missingDays = 0, staggerIdx = 0;
+      const grid = document.getElementById('calendarGrid'), weekdayHeader = document.getElementById('calendarWeekdayHeader');
+      grid.innerHTML = '';
+      const showAlignBlanks = !onlyMissingDays && calendarViewMode === 'cycle';
+      if (weekdayHeader) weekdayHeader.classList.toggle('lg:grid', showAlignBlanks);
+      if (showAlignBlanks) {
+        for (let i = 0; i < first.getDay(); i++) { const blank = document.createElement('div'); blank.className = 'hidden lg:block rounded-[20px] bg-slate-200/25 border border-dashed border-slate-300/40 min-h-[122px]'; grid.appendChild(blank); }
+      }
 
-      dates.forEach(date => {
+      let staggerIdx = 0;
+      visibleDates.forEach(date => {
         const key = formatKey(date), entry = shifts[key], isToday = key === todayKey, isCutoff = date.getDate() === 20;
-        if (!entry) missingDays++;
-        if (onlyMissingDays && entry) return;
-
         let stripColor = 'bg-transparent';
-        let bodyHtml = `<div class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 mt-4"><svg class="ico-sm opacity-70"><use href="#i-calendar"/></svg>รอจิ้มกะ</div>`;
+        let bodyHtml = `<div class="mt-3 flex flex-col gap-1"><span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-400"><svg class="ico-sm opacity-70"><use href="#i-calendar"/></svg>รอจิ้มกะ</span><span class="text-[10px] text-slate-400/80">แตะเพื่อลงกะ</span></div>`;
+
         if (entry) {
-          if (entry.type === 'sick') sickDays++; else if (entry.type === 'personal') personalDays++; else if (entry.type === 'unpaid') unpaidDays++; else if (entry.type === 'holiday_ex') exDays++; else if (entry.type === 'off') offDays++; else workDays++;
-          if (entry.meal) mealDays++; if (entry.closeBonus) closeShifts++;
-          const otH = Math.max(0, Number(entry.otHours) || 0), otR = Number(entry.otRate) || 1.5;
-          if (otH > 0) { otHoursTotal += otH; otPayTotal += otH * hourlyRate * otR; otByRate[otR] = (otByRate[otR] || 0) + otH; }
+          const otH = Math.max(0, Number(entry.otHours) || 0);
           const meta = SHIFT_META[entry.type] || SHIFT_META.off; stripColor = meta.strip;
-          const badges = [
-            (entry.type === 'unpaid' && config.deductUnpaidFromBase !== false) ? `<span class="text-rose-600 font-bold num-tab">-${Math.round(dailyRate)}</span>` : '',
-            entry.closeBonus ? `<span class="text-violet-700 font-bold num-tab">+${config.closeRate}</span>` : '',
-            otH > 0 ? `<span class="inline-flex items-center gap-0.5 text-[#007A3B] font-bold num-tab"><svg class="ico-sm"><use href="#i-zap"/></svg>${otH}h</span>` : '',
-            entry.note ? `<span class="text-slate-500 font-medium">โน้ต</span>` : ''
-          ].filter(Boolean).join(' · ');
           const isNonWork = NON_WORK_TYPES.has(entry.type);
-          bodyHtml = `<div class="mt-2 space-y-1"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[11px] font-bold ${meta.chip}"><svg class="cell-ico ico-sm"><use href="#${meta.icon}"/></svg>${meta.label}</span><div class="text-[10px] font-medium text-slate-500 tracking-tight num-tab">${isNonWork ? '' : (entry.time || '')}</div>${badges ? `<div class="inline-flex items-center gap-1 text-[10px] pt-0.5">${badges}</div>` : ''}</div>`;
+          const badges = [
+            (entry.type === 'unpaid' && config.deductUnpaidFromBase !== false) ? `<span class="px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-600 font-bold num-tab">-${Math.round(dailyRate)}</span>` : '',
+            entry.closeBonus ? `<span class="px-1.5 py-0.5 rounded-md bg-violet-50 text-violet-700 font-bold num-tab">+${config.closeRate}</span>` : '',
+            otH > 0 ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-emerald-50 text-[#007A3B] font-bold num-tab"><svg class="ico-sm"><use href="#i-zap"/></svg>${otH}h</span>` : '',
+            entry.note ? `<span class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 font-semibold">โน้ต</span>` : ''
+          ].filter(Boolean).join('');
+          bodyHtml = `<div class="mt-2.5 space-y-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[11px] font-bold ${meta.chip}"><svg class="cell-ico ico-sm"><use href="#${meta.icon}"/></svg>${meta.label}</span><div class="text-[10px] font-medium text-slate-500 tracking-tight num-tab truncate">${isNonWork ? 'ไม่มีเวลาเข้า-ออก' : (entry.time || '')}</div>${badges ? `<div class="flex flex-wrap items-center gap-1 text-[10px] pt-0.5">${badges}</div>` : ''}</div>`;
         }
 
         const cell = document.createElement('button');
@@ -1335,12 +1453,12 @@
         cell.onpointermove = (e) => { const r = cell.getBoundingClientRect(); cell.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`); cell.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`); };
         if (entry && entry.note) cell.title = entry.note;
         cell.style.animationDelay = `${Math.min(staggerIdx * 14, 280)}ms`; staggerIdx++;
-        cell.className = `day-cell animate-cell text-left p-3 min-h-[112px] flex flex-col justify-between ${isToday ? 'ring-2 ring-[#00A950] border-[#00A950] bg-emerald-50/60 shadow-md shadow-emerald-600/15' : ''} ${isCutoff && !isToday ? 'border-emerald-300 bg-emerald-50/30' : ''}`;
-        cell.innerHTML = `<div class="absolute top-0 inset-x-0 h-1 ${stripColor}"></div><div class="flex items-center justify-between w-full pt-0.5"><div class="flex items-baseline gap-1 num-tab"><span class="text-sm font-extrabold ${isToday ? 'text-[#007A3B]' : 'text-slate-900'}">${date.getDate()}</span><span class="text-[10px] font-medium text-slate-400">${THAI_MONTHS[date.getMonth()]}</span></div><span class="text-[10px] px-1.5 py-0.5 rounded-md ${isCutoff ? 'bg-emerald-100 text-[#007A3B] font-bold' : isToday ? 'bg-[#00A950] text-white font-bold' : 'text-slate-400 lg:hidden'}">${isToday ? 'วันนี้' : isCutoff ? 'ตัดยอด' : THAI_DAYS[date.getDay()]}</span></div><div class="w-full">${bodyHtml}</div>`;
+        cell.className = `day-cell animate-cell text-left p-3 min-h-[122px] flex flex-col justify-between ${!entry ? 'day-cell-empty' : ''} ${isToday ? 'ring-2 ring-[#00A950] border-[#00A950] bg-emerald-50/60 shadow-md shadow-emerald-600/15' : ''} ${isCutoff && !isToday ? 'border-emerald-300 bg-emerald-50/30' : ''}`;
+        cell.innerHTML = `<div class="absolute top-0 inset-x-0 h-1.5 ${stripColor}"></div><div class="flex items-center justify-between w-full pt-1"><div class="flex items-baseline gap-1 num-tab"><span class="text-sm font-extrabold ${isToday ? 'text-[#007A3B]' : 'text-slate-900'}">${date.getDate()}</span><span class="text-[10px] font-medium text-slate-400">${THAI_MONTHS[date.getMonth()]}</span></div><span class="text-[10px] px-1.5 py-0.5 rounded-md ${isCutoff ? 'bg-emerald-100 text-[#007A3B] font-bold' : isToday ? 'bg-[#00A950] text-white font-bold' : 'text-slate-500 bg-slate-100/80 lg:bg-transparent lg:text-slate-400'}">${isToday ? 'วันนี้' : isCutoff ? 'ตัดยอด' : THAI_DAYS[date.getDay()]}</span></div><div class="w-full">${bodyHtml}</div>`;
         grid.appendChild(cell);
       });
 
-      if (!dates.some(d => !onlyMissingDays || !shifts[formatKey(d)])) {
+      if (visibleDates.length === 0) {
         grid.innerHTML = `<div class="col-span-full py-12 text-center text-xs font-semibold text-slate-500">ครบทุกวันแล้วแม่ เก่งตัวแม่สุดๆ 🎉</div>`;
       }
 
@@ -1352,7 +1470,7 @@
       const totalDeductions = config.sso + pvdDeduction + otherDeduction + unpaidApplied, netPay = grossPay - totalDeductions;
       latestNetPay = netPay;
 
-      const filledDays = dates.length - missingDays, pct = Math.round((filledDays / Math.max(dates.length, 1)) * 100);
+      const pct = Math.round((filledDays / Math.max(dates.length, 1)) * 100);
       document.getElementById('cycleCompletionText').textContent = `ฟาดกะไปแล้ว ${filledDays} / ${dates.length} วัน`;
       document.getElementById('cycleCompletionPct').textContent = `${pct}%`;
       document.getElementById('grossPill').textContent = `รวมก่อนหัก ${formatMoney(grossPay)}`;
@@ -1433,8 +1551,8 @@
         closeQuickFillModal();
       });
     }
-    function changeCycle(delta) { let m = currentCycleEnd.month + delta, y = currentCycleEnd.year; if (m < 0) { m = 11; y -= 1; } if (m > 11) { m = 0; y += 1; } currentCycleEnd = { year: y, month: m }; render(); }
-    function goTodayCycle() { currentCycleEnd = getCurrentCycleEndDate(); render(); }
+    function changeCycle(delta) { let m = currentCycleEnd.month + delta, y = currentCycleEnd.year; if (m < 0) { m = 11; y -= 1; } if (m > 11) { m = 0; y += 1; } currentCycleEnd = { year: y, month: m }; weekOffset = 0; render(); }
+    function goTodayCycle() { currentCycleEnd = getCurrentCycleEndDate(); weekOffset = 0; render(); }
 
     function updateModalLiveImpact() {
       const box = document.getElementById('modalImpactBox'), label = document.getElementById('modalImpactLabel'), value = document.getElementById('modalLiveImpact');
