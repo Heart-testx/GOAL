@@ -184,6 +184,8 @@
     .animate-pop { animation: popIn 0.25s var(--ease-spring) both; }
     @keyframes toastIn { from { opacity: 0; transform: translateY(14px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .animate-toast { animation: toastIn 0.25s var(--ease-spring) both; }
+    @keyframes undoBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+    .undo-bar { transform-origin: left center; animation: undoBar 5s linear forwards; }
     @keyframes numPop { 0% { transform: translateY(3px) scale(0.98); opacity: 0.72; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
     .num-pop { animation: numPop 0.28s var(--ease-spring) both; }
 
@@ -202,7 +204,7 @@
 <body class="min-h-screen antialiased pb-24 sm:pb-12 bg-[#F3F6F4] ambient-bg text-slate-900">
   <div id="scrollProgress"></div>
 
-  <!-- Consent Gate (triggers on first visit and on every APP_VERSION update) -->
+  <!-- Consent Gate -->
   <div id="consentModal" role="dialog" aria-modal="true" aria-labelledby="consentTitle" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md">
     <div class="modal-sheet bg-white rounded-3xl w-full max-w-md shadow-2xl border border-[#E5EAE7] animate-pop overflow-hidden">
       <div class="px-6 py-5 bg-gradient-to-r from-[#00A950] to-[#007A3B] text-white flex items-center gap-3">
@@ -283,6 +285,9 @@
     <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
     </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+    </symbol>
     <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
     </symbol>
@@ -321,6 +326,9 @@
     </symbol>
     <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
       <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5Z"/>
+    </symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>
     </symbol>
   </svg>
 
@@ -432,6 +440,7 @@
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-white"><svg class="ico-sm"><use href="#i-sun"/></svg>ลุยงาน <strong class="font-semibold" id="workDaysCount">0 วัน</strong></span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-white"><svg class="ico-sm"><use href="#i-moon"/></svg>ปิดร้าน <strong class="font-semibold" id="closeShiftCount">0 กะ</strong></span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-white"><svg class="ico-sm"><use href="#i-zap"/></svg>OT <strong class="font-semibold" id="otHoursCount">0 ชม.</strong></span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-300/25 text-amber-100"><svg class="ico-sm"><use href="#i-star"/></svg>หยุดพิเศษ Ex <strong class="font-semibold" id="exDaysCount">0 วัน</strong></span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/15 text-emerald-50"><svg class="ico-sm"><use href="#i-heart"/></svg>ป่วย <strong class="font-semibold" id="sickDaysCount">0 วัน</strong></span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/15 text-emerald-50"><svg class="ico-sm"><use href="#i-briefcase"/></svg>ลากิจ <strong class="font-semibold" id="personalDaysCount">0 วัน</strong></span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/35 text-white"><svg class="ico-sm"><use href="#i-minus-circle"/></svg>ไม่รับเงิน <strong class="font-semibold" id="unpaidDaysCount">0 วัน</strong></span>
@@ -542,6 +551,7 @@
           <span class="inline-flex items-center gap-1"><svg class="ico-sm text-amber-500"><use href="#i-sun"/></svg>เช้า</span>
           <span class="inline-flex items-center gap-1"><svg class="ico-sm text-sky-500"><use href="#i-clock"/></svg>กลาง</span>
           <span class="inline-flex items-center gap-1"><svg class="ico-sm text-violet-500"><use href="#i-moon"/></svg>ปิด (+50)</span>
+          <span class="inline-flex items-center gap-1"><svg class="ico-sm text-amber-600"><use href="#i-star"/></svg>หยุดพิเศษ Ex</span>
           <span class="inline-flex items-center gap-1"><svg class="ico-sm text-rose-500"><use href="#i-heart"/></svg>ป่วย</span>
           <span class="inline-flex items-center gap-1"><svg class="ico-sm text-indigo-500"><use href="#i-briefcase"/></svg>ลากิจ</span>
           <span class="inline-flex items-center gap-1"><svg class="ico-sm text-red-600"><use href="#i-minus-circle"/></svg>ไม่รับเงิน</span>
@@ -570,7 +580,7 @@
     <button onclick="openSettings()" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-medium text-slate-500"><svg class="ico-sm"><use href="#i-sliders"/></svg><span>ตั้งเรต</span></button>
   </nav>
 
-  <div id="toastContainer" class="fixed bottom-20 sm:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
+  <div id="toastContainer" class="fixed bottom-20 sm:bottom-6 right-4 z-50 flex flex-col gap-2 max-w-sm" aria-live="polite"></div>
 
   <!-- Modals -->
   <div id="updatePopupModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeUpdatePopup()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
@@ -581,7 +591,7 @@
           <h3 id="updatePopupTitle" class="text-sm font-semibold text-slate-900">อัปเดตความปัง & ล้างแคช</h3>
         </div>
         <p id="updatePopupMessage" class="text-xs text-slate-600 leading-relaxed">
-          เดี๋ยวเคลียร์แคชให้ใหม่เอี่ยม (v1.7.1) ข้อมูลกะงานกับเงินเดือนแม่ยังอยู่ครบไม่หายแน่นอนค่าา
+          เดี๋ยวเคลียร์แคชให้ใหม่เอี่ยม (v1.7.2) ข้อมูลกะงานกับเงินเดือนแม่ยังอยู่ครบไม่หายแน่นอนค่าา
         </p>
       </div>
       <div class="px-5 py-3 bg-[#F8FAF9] border-t border-[#E5EAE7] flex justify-end gap-2">
@@ -614,6 +624,7 @@
             <option value="mid_12">กะกลางกรุบ (12:00 - 21:00)</option>
             <option value="mid_13">กะกลางกรุบ (13:00 - 22:00)</option>
             <option value="close">กะปิดฉ่ำ (16:00 - 01:00, +50฿)</option>
+            <option value="holiday_ex">กะวันหยุดพิเศษ (Ex)</option>
             <option value="sick">ป่วยขอพัก (มีตังค์ / อดค่าข้าว)</option>
             <option value="personal">ลากิจ (มีตังค์ / อดค่าข้าว)</option>
             <option value="unpaid">หยุดไม่รับเงินเดือน (หักรายวัน)</option>
@@ -682,6 +693,10 @@
               <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-violet-500"><use href="#i-moon"/></svg>ปิดฉ่ำ (+50฿)</div>
               <div class="text-[11px] text-slate-500 mt-0.5 pl-5 num-tab">16:00 - 01:00</div>
             </button>
+            <button type="button" data-type="holiday_ex" onclick="selectShiftType('holiday_ex')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-amber-600"><use href="#i-star"/></svg>หยุดพิเศษ Ex</div>
+              <div class="text-[11px] text-amber-700 mt-0.5 pl-5">วันหยุดนักขัตฤกษ์</div>
+            </button>
             <button type="button" data-type="sick" onclick="selectShiftType('sick')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
               <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-rose-500"><use href="#i-heart"/></svg>ป่วยขอพัก</div>
               <div class="text-[11px] text-slate-500 mt-0.5 pl-5">มีตังค์ / อดค่าข้าว</div>
@@ -694,7 +709,7 @@
               <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-red-600"><use href="#i-minus-circle"/></svg>หยุดไม่รับเงิน</div>
               <div class="text-[11px] text-rose-600 mt-0.5 pl-5">หักฐานรายวัน (÷30)</div>
             </button>
-            <button type="button" data-type="off" onclick="selectShiftType('off')" class="shift-btn col-span-2 py-2.5 px-3 rounded-xl border text-left transition">
+            <button type="button" data-type="off" onclick="selectShiftType('off')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
               <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-slate-500"><use href="#i-feather"/></svg>ไก่หยุด (OFF)</div>
             </button>
           </div>
@@ -849,7 +864,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.7.1';
+    const APP_VERSION = '1.7.2';
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
     const ACTIVE_TAB_KEY = 'shiftflow_active_tab';
     const CONSENT_KEY = 'shiftflow_consent_accepted';
@@ -869,6 +884,7 @@
       morning: ['08:00 - 17:00', '09:00 - 18:00'],
       mid: ['10:00 - 19:00', '11:00 - 20:00', '12:00 - 21:00', '13:00 - 22:00'],
       close: ['16:00 - 01:00'],
+      holiday_ex: ['วันหยุดพิเศษ Ex', '08:00 - 17:00', '16:00 - 01:00'],
       sick: ['ป่วยขอพัก'],
       personal: ['ลากิจ'],
       unpaid: ['หยุดไม่รับเงิน'],
@@ -882,6 +898,7 @@
       mid_12: { type: 'mid', time: '12:00 - 21:00', meal: true, closeBonus: false },
       mid_13: { type: 'mid', time: '13:00 - 22:00', meal: true, closeBonus: false },
       close: { type: 'close', time: '16:00 - 01:00', meal: true, closeBonus: true },
+      holiday_ex: { type: 'holiday_ex', time: 'วันหยุดพิเศษ Ex', meal: false, closeBonus: false },
       sick: { type: 'sick', time: 'ป่วยขอพัก', meal: false, closeBonus: false },
       personal: { type: 'personal', time: 'ลากิจ', meal: false, closeBonus: false },
       unpaid: { type: 'unpaid', time: 'หยุดไม่รับเงิน', meal: false, closeBonus: false },
@@ -891,6 +908,7 @@
       morning: { label: 'เช้าสดใส', icon: 'i-sun', chip: 'bg-amber-50 text-amber-800 border-amber-200' },
       mid: { label: 'กลางกรุบ', icon: 'i-clock', chip: 'bg-sky-50 text-sky-800 border-sky-200' },
       close: { label: 'ปิดฉ่ำ', icon: 'i-moon', chip: 'bg-violet-50 text-violet-800 border-violet-200' },
+      holiday_ex: { label: 'หยุดพิเศษ Ex', icon: 'i-star', chip: 'bg-amber-100/80 text-amber-900 border-amber-300' },
       sick: { label: 'ป่วยขอพัก', icon: 'i-heart', chip: 'bg-rose-50 text-rose-800 border-rose-200' },
       personal: { label: 'ลากิจ', icon: 'i-briefcase', chip: 'bg-indigo-50 text-indigo-800 border-indigo-200' },
       unpaid: { label: 'ไม่รับเงิน', icon: 'i-minus-circle', chip: 'bg-red-50 text-red-700 border-red-200' },
@@ -898,6 +916,62 @@
     };
     const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
     const THAI_DAYS = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+
+    let undoSnapshot = null;
+    let undoTimer = null;
+
+    function cloneShifts(obj) {
+      try { return JSON.parse(JSON.stringify(obj || {})); }
+      catch { return {}; }
+    }
+
+    function pushUndoSnapshot(reason, prevShifts) {
+      undoSnapshot = { reason, shifts: cloneShifts(prevShifts) };
+      if (undoTimer) clearTimeout(undoTimer);
+      undoTimer = setTimeout(() => {
+        undoSnapshot = null;
+        undoTimer = null;
+      }, 5000);
+    }
+
+    function applyUndo() {
+      if (!undoSnapshot) return;
+      shifts = cloneShifts(undoSnapshot.shifts);
+      safeWriteJSON('shiftflow_data', shifts);
+      const reason = undoSnapshot.reason;
+      undoSnapshot = null;
+      if (undoTimer) { clearTimeout(undoTimer); undoTimer = null; }
+      document.querySelectorAll('.undo-toast').forEach(el => el.remove());
+      render();
+      showToast(`ย้อนกลับ${reason}เรียบร้อยแม่`);
+    }
+
+    function showUndoToast(message, reason) {
+      const container = document.getElementById('toastContainer');
+      container.querySelectorAll('.undo-toast').forEach(el => el.remove());
+      const el = document.createElement('div');
+      el.className = 'undo-toast pointer-events-auto animate-toast relative overflow-hidden rounded-xl bg-slate-900 text-xs text-white shadow-2xl border border-white/10';
+      el.innerHTML = `
+        <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 min-w-0">
+            <svg class="ico-sm text-emerald-400 shrink-0"><use href="#i-sparkles"/></svg>
+            <span class="truncate">${message}</span>
+          </div>
+          <button type="button" onclick="applyUndo()" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">
+            <svg class="ico-sm"><use href="#i-undo"/></svg>
+            <span>ย้อนกลับ</span>
+          </button>
+        </div>
+        <div class="undo-bar h-0.5 bg-emerald-400 w-full"></div>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.24s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 5000);
+    }
 
     function hasAcceptedConsent() {
       try {
@@ -1210,7 +1284,7 @@
     function showToast(message) {
       const container = document.getElementById('toastContainer');
       const el = document.createElement('div');
-      el.className = 'animate-toast px-3.5 py-2.5 rounded-xl bg-slate-900 text-xs text-white shadow-xl flex items-center gap-2';
+      el.className = 'pointer-events-none animate-toast px-3.5 py-2.5 rounded-xl bg-slate-900 text-xs text-white shadow-xl flex items-center gap-2';
       el.innerHTML = `<svg class="ico-sm text-emerald-400"><use href="#i-sparkles"/></svg><span>${message}</span>`;
       container.appendChild(el);
       setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; el.style.transition = 'all 0.24s ease'; setTimeout(() => el.remove(), 260); }, 2300);
@@ -1232,6 +1306,7 @@
 
     function copyPreviousCycle(btn) {
       runGuardedAction(btn, { key: 'copyPrev', loadingText: 'กำลังแปะ...', lockMs: 650 }, () => {
+        const snapshot = cloneShifts(shifts);
         let prevM = currentCycleEnd.month - 1, prevY = currentCycleEnd.year;
         if (prevM < 0) { prevM = 11; prevY -= 1; }
         const prevDates = getCycleDates(prevY, prevM), currDates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
@@ -1245,7 +1320,12 @@
           shifts[currKey] = { type: prevEntry.type, time: prevEntry.time, meal: !!prevEntry.meal, closeBonus: !!prevEntry.closeBonus, otHours: 0, otRate: Number(prevEntry.otRate) || 1.5, note: prevEntry.note || '' };
           copied++;
         });
-        if (copied > 0) { safeWriteJSON('shiftflow_data', shifts); render(); showToast(`ก๊อปกะรอบก่อนมาแปะแล้ว ${copied} วัน`); }
+        if (copied > 0) {
+          pushUndoSnapshot('การแปะกะรอบก่อน', snapshot);
+          safeWriteJSON('shiftflow_data', shifts);
+          render();
+          showUndoToast(`ก๊อปกะรอบก่อนมาแปะแล้ว ${copied} วัน`, 'การแปะกะรอบก่อน');
+        }
         else { showToast('ไม่เหลือช่องว่างให้แปะเพิ่มแล้วแม่'); }
       });
     }
@@ -1442,7 +1522,7 @@
       }
 
       const todayKey = formatKey(new Date()), dailyRate = getDailyRate(), hourlyRate = getHourlyRate(), otByRate = {};
-      let workDays = 0, closeShifts = 0, mealDays = 0, sickDays = 0, personalDays = 0, unpaidDays = 0, otHoursTotal = 0, otPayTotal = 0, missingDays = 0, staggerIdx = 0;
+      let workDays = 0, closeShifts = 0, exDays = 0, mealDays = 0, sickDays = 0, personalDays = 0, unpaidDays = 0, otHoursTotal = 0, otPayTotal = 0, missingDays = 0, staggerIdx = 0;
 
       dates.forEach(date => {
         const key = formatKey(date), entry = shifts[key], isToday = key === todayKey, isCutoff = date.getDate() === 20;
@@ -1454,6 +1534,7 @@
           if (entry.type === 'sick') sickDays++;
           else if (entry.type === 'personal') personalDays++;
           else if (entry.type === 'unpaid') unpaidDays++;
+          else if (entry.type === 'holiday_ex') exDays++;
           else if (entry.type !== 'off') workDays++;
 
           if (entry.meal) mealDays++;
@@ -1541,6 +1622,7 @@
       document.getElementById('workDaysCount').textContent = `${workDays} วัน`;
       document.getElementById('closeShiftCount').textContent = `${closeShifts} กะ`;
       document.getElementById('otHoursCount').textContent = `${otHoursTotal} ชม.`;
+      document.getElementById('exDaysCount').textContent = `${exDays} วัน`;
       document.getElementById('sickDaysCount').textContent = `${sickDays} วัน`;
       document.getElementById('personalDaysCount').textContent = `${personalDays} วัน`;
       document.getElementById('unpaidDaysCount').textContent = `${unpaidDays} วัน`;
@@ -1548,7 +1630,7 @@
 
       latestSummaryText = [
         `ไก่หยุด รอบ ${cycleText}`,
-        `ลุยงาน ${workDays} วัน | ปิดร้าน ${closeShifts} กะ | ป่วย ${sickDays} วัน | ลากิจ ${personalDays} วัน | หยุดไม่รับเงิน ${unpaidDays} วัน | OT ${otHoursTotal} ชม.`,
+        `ลุยงาน ${workDays} วัน | ปิดร้าน ${closeShifts} กะ | หยุดพิเศษ Ex ${exDays} วัน | ป่วย ${sickDays} วัน | ลากิจ ${personalDays} วัน | หยุดไม่รับเงิน ${unpaidDays} วัน | OT ${otHoursTotal} ชม.`,
         `ค่าข้าว ${formatMoney(mealTotal)} | ค่าปิดร้าน ${formatMoney(closeTotal)} | ค่า OT ${formatMoney(otPayTotal)}${unpaidDeduction > 0 ? ` | หักหยุดไม่รับเงิน -${formatMoney(unpaidDeduction)}` : ''}`,
         `สุทธิตัวแม่ประมาณการ ${formatMoney(netPay)}`
       ].join('\n');
@@ -1583,6 +1665,7 @@
 
     function applyQuickFill(btn) {
       runGuardedAction(btn, { key: 'quickFill', loadingText: 'กำลังรัว...', lockMs: 550 }, () => {
+        const snapshot = cloneShifts(shifts);
         const preset = QUICK_PRESETS[document.getElementById('qfType').value] || QUICK_PRESETS.morning;
         const overwrite = document.getElementById('qfOverwrite').checked, startStr = document.getElementById('qfStartDate').value, endStr = document.getElementById('qfEndDate').value;
         const selectedWeekdays = new Set(Array.from(document.querySelectorAll('.qf-wd')).filter(b => b.dataset.active === '1').map(b => Number(b.dataset.day)));
@@ -1596,7 +1679,12 @@
             count++;
           }
         });
-        if (count > 0) { safeWriteJSON('shiftflow_data', shifts); render(); showToast(`ฟาดกะด่วนไปแล้ว ${count} วันแม่`); }
+        if (count > 0) {
+          pushUndoSnapshot('การรัวกะด่วน', snapshot);
+          safeWriteJSON('shiftflow_data', shifts);
+          render();
+          showUndoToast(`ฟาดกะด่วนไปแล้ว ${count} วันแม่`, 'การรัวกะด่วน');
+        }
         else { showToast('ไม่ตรงวันไหนเลยแม่ ลองจิ้มใหม่นะ'); }
         closeQuickFillModal();
       });
@@ -1656,16 +1744,16 @@
       document.querySelectorAll('.shift-btn').forEach(btn => {
         const isSelected = btn.dataset.type === type;
         const activeStyle =
-          type === 'sick' ? 'border-rose-500 bg-rose-50 ring-1 ring-rose-500'
+          type === 'holiday_ex' ? 'border-amber-500 bg-amber-50 ring-1 ring-amber-500'
+          : type === 'sick' ? 'border-rose-500 bg-rose-50 ring-1 ring-rose-500'
           : type === 'personal' ? 'border-indigo-500 bg-indigo-50 ring-1 ring-indigo-500'
           : type === 'unpaid' ? 'border-red-600 bg-red-50 ring-1 ring-red-600'
           : 'border-[#00A950] bg-emerald-50/70 ring-1 ring-[#00A950]';
-        const colSpan = btn.dataset.type === 'off' ? ' col-span-2' : '';
-        btn.className = `shift-btn${colSpan} py-2.5 px-3 rounded-xl border text-left transition ` + (isSelected ? activeStyle : 'border-slate-200 bg-white hover:bg-slate-50');
+        btn.className = `shift-btn py-2.5 px-3 rounded-xl border text-left transition ` + (isSelected ? activeStyle : 'border-slate-200 bg-white hover:bg-slate-50');
       });
       const select = document.getElementById('timeSlotSelect'); select.innerHTML = '';
       (TIME_PRESETS[type] || TIME_PRESETS.off).forEach(t => { const opt = document.createElement('option'); opt.value = t; opt.textContent = t; if (presetTime && presetTime === t) opt.selected = true; select.appendChild(opt); });
-      if (!presetTime) { document.getElementById('mealToggle').checked = !isNoAllowance; document.getElementById('closeBonusToggle').checked = type === 'close'; }
+      if (!presetTime) { document.getElementById('mealToggle').checked = !isNoAllowance && type !== 'holiday_ex'; document.getElementById('closeBonusToggle').checked = type === 'close'; }
       document.getElementById('allowanceSection').style.display = isNoAllowance ? 'none' : 'block';
       document.getElementById('timeSection').style.display = isNoAllowance ? 'none' : 'block';
       document.getElementById('otSection').style.display = isNoAllowance ? 'none' : 'grid';
@@ -1674,6 +1762,7 @@
 
     function saveShift(btn) {
       runGuardedAction(btn, { key: 'saveShift', loadingText: 'กำลังเซฟ...', lockMs: 500 }, () => {
+        const snapshot = cloneShifts(shifts);
         const isNoAllowance = NON_WORK_TYPES.has(currentShiftType);
         const defaultTime = (TIME_PRESETS[currentShiftType] && TIME_PRESETS[currentShiftType][0]) || 'ไก่หยุด';
         shifts[selectedDateKey] = {
@@ -1685,13 +1774,23 @@
           otRate: parseFloat(document.getElementById('otRateSelect').value) || 1.5,
           note: document.getElementById('noteInput').value.trim()
         };
-        safeWriteJSON('shiftflow_data', shifts); closeShiftModal(); render(); showToast('เซฟกะฉ่ำๆ แล้วแม่');
+        pushUndoSnapshot('การแก้กะ', snapshot);
+        safeWriteJSON('shiftflow_data', shifts);
+        closeShiftModal();
+        render();
+        showUndoToast('เซฟกะฉ่ำๆ แล้วแม่', 'การแก้กะ');
       });
     }
 
     function deleteShift(btn) {
       runGuardedAction(btn, { key: 'deleteShift', loadingText: 'กำลังลบ...', lockMs: 500 }, () => {
-        delete shifts[selectedDateKey]; safeWriteJSON('shiftflow_data', shifts); closeShiftModal(); render(); showToast('ลบทิ้งเรียบร้อยแม่');
+        const snapshot = cloneShifts(shifts);
+        delete shifts[selectedDateKey];
+        pushUndoSnapshot('การลบก๊ะ', snapshot);
+        safeWriteJSON('shiftflow_data', shifts);
+        closeShiftModal();
+        render();
+        showUndoToast('ลบก๊ะเรียบร้อยแม่', 'การลบก๊ะ');
       });
     }
     function closeShiftModal() { closeModalEl('shiftModal'); }
