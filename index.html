@@ -114,7 +114,7 @@
     .cell-ico { transition: transform 0.25s var(--ease-spring); }
     .day-cell::after {
       content: "";
-      position: inset(0);
+      position: absolute;
       inset: 0;
       background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0, 169, 80, 0.14), transparent 60%);
       opacity: 0;
@@ -592,7 +592,7 @@
           <h3 id="updatePopupTitle" class="text-sm font-semibold text-slate-900">อัปเดตความปัง & ล้างแคช</h3>
         </div>
         <p id="updatePopupMessage" class="text-xs text-slate-600 leading-relaxed">
-          เดี๋ยวเคลียร์แคชให้ใหม่เอี่ยม (v1.7.3) ข้อมูลกะงานกับเงินเดือนแม่ยังอยู่ครบไม่หายแน่นอนค่าา
+          เดี๋ยวเคลียร์แคชให้ใหม่เอี่ยม (v1.7.4) ข้อมูลกะงานกับเงินเดือนแม่ยังอยู่ครบไม่หายแน่นอนค่าา
         </p>
       </div>
       <div class="px-5 py-3 bg-[#F8FAF9] border-t border-[#E5EAE7] flex justify-end gap-2">
@@ -865,7 +865,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.7.3';
+    const APP_VERSION = '1.7.4';
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
     const ACTIVE_TAB_KEY = 'shiftflow_active_tab';
     const CONSENT_KEY = 'shiftflow_consent_accepted';
@@ -1435,10 +1435,21 @@
 
     function initUpdateChecker() {
       document.getElementById('versionTag').textContent = `v${APP_VERSION}`;
+      const banner = document.getElementById('updateBanner');
+      if (banner) banner.classList.add('hidden');
+
       let seenVersion = null;
       try { seenVersion = localStorage.getItem(SEEN_VERSION_KEY); } catch {}
-      if (!seenVersion) { try { localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION); } catch {} return; }
-      if (seenVersion !== APP_VERSION) { document.getElementById('newVersionLabel').textContent = `v${APP_VERSION}`; document.getElementById('updateBanner').classList.remove('hidden'); }
+
+      if (!seenVersion) {
+        try { localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION); } catch {}
+        return;
+      }
+
+      if (seenVersion !== APP_VERSION) {
+        try { localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION); } catch {}
+        setTimeout(() => showToast(`อัปเดตเป็น v${APP_VERSION} เรียบร้อยแล้วแม่`), 400);
+      }
     }
 
     function openUpdatePopup() {
