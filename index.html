@@ -73,12 +73,12 @@
       transition: width 0.12s linear;
     }
 
-    button, [role="button"], .day-cell, input, select { touch-action: manipulation; }
+    button, [role="button"], .day-cell, input, select, textarea { touch-action: manipulation; }
     button, [role="button"], .day-cell {
       min-height: 36px;
       transition: transform 0.22s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease, opacity 0.2s ease;
     }
-    button:focus-visible, [role="button"]:focus-visible, .day-cell:focus-visible, input:focus-visible, select:focus-visible {
+    button:focus-visible, [role="button"]:focus-visible, .day-cell:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
       outline: 2px solid rgba(0, 169, 80, 0.75);
       outline-offset: 2px;
     }
@@ -202,7 +202,7 @@
 <body class="min-h-screen antialiased pb-24 sm:pb-12 bg-[#F3F6F4] ambient-bg text-slate-900">
   <div id="scrollProgress"></div>
 
-  <!-- First-time Consent Gate (บังคับติ๊กถูกก่อนเข้าใช้งานครั้งแรก + ใช้เปิดดูซ้ำจากหน้าตั้งค่าได้) -->
+  <!-- First-time Consent Gate -->
   <div id="consentModal" role="dialog" aria-modal="true" aria-labelledby="consentTitle" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md">
     <div class="modal-sheet bg-white rounded-3xl w-full max-w-md shadow-2xl border border-[#E5EAE7] animate-pop overflow-hidden">
       <div class="px-6 py-5 bg-gradient-to-r from-[#00A950] to-[#007A3B] text-white flex items-center gap-3">
@@ -226,7 +226,7 @@
           <li><strong>การอ้างอิงยอดเงิน:</strong> ตัวเลขทั้งหมดเป็นเพียงค่าประมาณการ ผู้ใช้ต้องตรวจสอบยอดจริงกับสลิปหรือฝ่ายบุคคลทุกครั้ง</li>
           <li><strong>การจัดเก็บข้อมูล:</strong> ข้อมูลอยู่บนเบราว์เซอร์เครื่องนี้ (<code>localStorage</code>) อาจหายได้หากล้างแคช เปลี่ยนเครื่อง หรือไฟล์สำรองเสียหาย แนะนำให้กด <strong>เซฟสำรอง</strong> เป็นประจำ</li>
           <li><strong>ความเป็นส่วนตัว:</strong> หลีกเลี่ยงการกรอกข้อมูลลับ เลขบัตร หรือรหัสผ่านลงในโน้ตหรือไฟล์สำรอง</li>
-          <li><strong>บริการภายนอก (CDN):</strong> มีการโหลดฟอนต์ สไตล์ และไอคอนจากภายนอก หากเน็ตหลุดหรือบริการเปลี่ยน หน้าตาอาจเพี้ยนได้</li>
+          <li><strong>บริการภายนอก (CDN & Webhook):</strong> มีการโหลดฟอนต์/สไตล์/ไอคอนจากภายนอก และการส่งรายงานบัคจะส่งเฉพาะข้อความอาการกับข้อมูลเทคนิคเบื้องต้นไปยัง Discord Webhook</li>
           <li><strong>การอัปเดตและถอนความยินยอม:</strong> หากมีการเปลี่ยนเวอร์ชันข้อตกลง ระบบจะขอความยินยอมใหม่ และหากไม่ยอมรับจะไม่สามารถเข้าใช้งานต่อได้</li>
           <li><strong>ความรับผิดชอบ:</strong> ผู้สร้างไม่รับผิดชอบต่อความเสียหาย รายได้คลาดเคลื่อน หรือการสูญเสียข้อมูลจากการใช้งานทุกกรณี</li>
         </ul>
@@ -775,6 +775,21 @@
           </select>
         </div>
 
+        <!-- รายงานบัคหรือข้อผิดพลาด (ส่งเข้า Discord Webhook) -->
+        <div class="pt-3 mt-2 border-t border-[#E5EAE7] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-slate-800">
+              <svg class="ico-sm text-rose-500"><use href="#i-bell"/></svg>
+              <span>รายงานบัคหรือข้อผิดพลาด</span>
+            </span>
+            <span id="bugCooldownStatus" class="text-[10px] text-slate-400">พร้อมส่ง</span>
+          </div>
+          <textarea id="bugReportInput" rows="3" maxlength="900" placeholder="เล่าอาการบัคหรือหน้าที่เพี้ยนได้เลยแม่ (ไม่แนบโน้ตหรือข้อมูลลับ)" class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-3 py-2 text-xs focus:outline-none focus:border-[#00A950] resize-none"></textarea>
+          <button type="button" id="sendBugBtn" onclick="submitBugReport(this)" class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+            ส่งรายงานบัคให้แม่
+          </button>
+        </div>
+
         <!-- หมวดข้อตกลงที่ยอมรับแล้ว -->
         <div class="pt-3 mt-2 border-t border-[#E5EAE7] space-y-2">
           <div class="flex items-center justify-between gap-2">
@@ -821,6 +836,9 @@
     const CONSENT_KEY = 'shiftflow_consent_accepted';
     const CONSENT_TIME_KEY = 'shiftflow_consent_accepted_at';
     const CONSENT_VERSION = '1';
+    const BUG_COOLDOWN_KEY = 'shiftflow_bug_last_sent';
+    const BUG_COOLDOWN_MS = 60 * 1000;
+    const BUG_WEBHOOK_URL = 'https://discord.com/api/webhooks/1529782652406599730/2Km1HWwJp9jS1xHdj9cpdVIK_P21C75H4HkPONSg7gqBh7jAMPtPgfM7IoBZFwULalD6';
 
     const DEFAULT_CONFIG = { baseSalary: 15000, mealRate: 50, closeRate: 50, sso: 845, pvdRate: 0, pvdBase: 'base' };
     const TIME_PRESETS = {
@@ -930,6 +948,72 @@
       return modal && !modal.classList.contains('hidden');
     }
 
+    function getBugCooldownRemainingMs() {
+      try {
+        const last = Number(localStorage.getItem(BUG_COOLDOWN_KEY) || 0);
+        return Math.max(0, BUG_COOLDOWN_MS - (Date.now() - last));
+      } catch { return 0; }
+    }
+
+    function updateBugCooldownUI() {
+      const statusEl = document.getElementById('bugCooldownStatus');
+      const btn = document.getElementById('sendBugBtn');
+      if (!statusEl || !btn) return;
+      const rem = getBugCooldownRemainingMs();
+      if (rem > 0) {
+        const sec = Math.ceil(rem / 1000);
+        statusEl.textContent = `รออีก ${sec} วิ`;
+        btn.disabled = true;
+        btn.classList.add('opacity-60', 'cursor-not-allowed');
+      } else {
+        statusEl.textContent = 'พร้อมส่ง';
+        btn.disabled = false;
+        btn.classList.remove('opacity-60', 'cursor-not-allowed');
+      }
+    }
+
+    async function submitBugReport(btn) {
+      const input = document.getElementById('bugReportInput');
+      const note = String(input?.value || '').trim();
+      if (!note) {
+        showToast('พิมพ์อาการบัคก่อนนะแม่');
+        input?.focus();
+        return;
+      }
+      if (getBugCooldownRemainingMs() > 0) {
+        updateBugCooldownUI();
+        showToast('เพิ่งส่งไปหมาดๆ รอครบ 60 วิก่อนนะแม่');
+        return;
+      }
+
+      await runGuardedAction(btn, { key: 'bugReport', loadingText: 'กำลังส่ง...', lockMs: 700 }, async () => {
+        const activeTab = document.getElementById('sectionCalendar')?.classList.contains('hidden') ? 'overview' : 'calendar';
+        const cycle = getCycleKey(currentCycleEnd.year, currentCycleEnd.month);
+        const safeNote = note.slice(0, 900).replace(/```/g, 'ʼʼʼ');
+        const ua = String(navigator.userAgent || '').slice(0, 140);
+        const content = [
+          `🐛 **แจ้งบัค ไก่หยุด v${APP_VERSION}**`,
+          `• รอบ: \`${cycle}\` | หน้า: \`${activeTab}\` | ยอมรับข้อตกลง: \`${hasAcceptedConsent() ? 'yes' : 'no'}\``,
+          `• จอ: \`${window.innerWidth}x${window.innerHeight}\` | UA: \`${ua}\``,
+          `• อาการ: ${safeNote}`
+        ].join('\n');
+
+        const res = await fetch(BUG_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        try { localStorage.setItem(BUG_COOLDOWN_KEY, String(Date.now())); } catch {}
+        input.value = '';
+        updateBugCooldownUI();
+        showToast('ส่งรายงานบัคให้แม่แล้วค่าา');
+      }).catch(() => {
+        showToast('ส่งไม่สำเร็จอะแม่ ลองใหม่อีกทีนะ');
+      });
+    }
+
     function safeReadJSON(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
@@ -992,6 +1076,7 @@
             btn.classList.remove('btn-loading');
           }
           busyKeys.delete(key);
+          updateBugCooldownUI();
         }, lockMs);
       }
     }
@@ -1489,6 +1574,7 @@
       const atText = getConsentTimestampText();
       document.getElementById('settingsConsentBadge').textContent = hasAcceptedConsent() ? 'ยอมรับแล้ว' : 'ยังไม่ยอมรับ';
       document.getElementById('settingsConsentDate').textContent = atText ? `ยอมรับ${atText}` : 'สถานะ: ยอมรับข้อตกลงแล้ว';
+      updateBugCooldownUI();
       openModalEl('settingsModal');
     }
     function resetDefaultSettings(btn) {
