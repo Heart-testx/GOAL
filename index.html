@@ -376,7 +376,7 @@
       </div>
 
       <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar">
-        <button id="headerUpdateBtn" onclick="openUpdatePopup()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-[#007A3B] hover:bg-emerald-50 rounded-lg transition shrink-0" title="รีเฟรชโค้ดใหม่แบบตัวแม่ ข้อมูลไม่หาย">
+        <button id="headerUpdateBtn" onclick="openUpdatePopup()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-[#007A3B] hover:bg-emerald-50 rounded-lg transition shrink-0" title="เช็กเวอร์ชันจากเซิร์ฟเวอร์ & ล้างแคช">
           <svg class="ico-sm text-[#00A950]"><use href="#i-refresh"/></svg>
           <span>อัปเดต</span>
         </button>
@@ -592,7 +592,7 @@
           <h3 id="updatePopupTitle" class="text-sm font-semibold text-slate-900">อัปเดตความปัง & ล้างแคช</h3>
         </div>
         <p id="updatePopupMessage" class="text-xs text-slate-600 leading-relaxed">
-          เดี๋ยวเคลียร์แคชให้ใหม่เอี่ยม (v1.7.4) ข้อมูลกะงานกับเงินเดือนแม่ยังอยู่ครบไม่หายแน่นอนค่าา
+          กำลังเช็กเวอร์ชันล่าสุดจากเซิร์ฟเวอร์ให้แม่...
         </p>
       </div>
       <div class="px-5 py-3 bg-[#F8FAF9] border-t border-[#E5EAE7] flex justify-end gap-2">
@@ -1452,13 +1452,45 @@
       }
     }
 
-    function openUpdatePopup() {
-      document.getElementById('updatePopupTitle').textContent = 'อัปเดตความปัง & ล้างแคช';
-      document.getElementById('updatePopupMessage').textContent = `กำลังเคลียร์แคชโหลดเวอร์ชันใหม่ (v${APP_VERSION}) ให้แม่ ข้อมูลกะงานกับเงินเดือนไม่หายแน่นอนค่าา`;
-      document.getElementById('updateCancelBtn').classList.remove('hidden');
+    async function openUpdatePopup() {
+      document.getElementById('updatePopupTitle').textContent = 'กำลังเช็กเวอร์ชันล่าสุด...';
+      document.getElementById('updatePopupMessage').textContent = `เวอร์ชันในเครื่องตอนนี้: v${APP_VERSION}`;
+      document.getElementById('updateCancelBtn').classList.add('hidden');
       const confirmBtn = document.getElementById('updateConfirmBtn');
-      confirmBtn.classList.remove('hidden'); confirmBtn.disabled = false; confirmBtn.classList.remove('btn-loading'); confirmBtn.textContent = 'จัดเลย!'; confirmBtn.onclick = () => applyAppUpdate(confirmBtn);
+      confirmBtn.classList.add('hidden');
       openModalEl('updatePopupModal');
+
+      let remoteVersion = APP_VERSION;
+      let checkFailed = false;
+      try {
+        const res = await fetch(`${window.location.pathname}?check=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const html = await res.text();
+        const match = html.match(/const\s+APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
+        if (match && match[1]) remoteVersion = match[1];
+      } catch {
+        checkFailed = true;
+      }
+
+      const hasNewer = !checkFailed && remoteVersion !== APP_VERSION;
+      document.getElementById('updatePopupTitle').textContent = hasNewer
+        ? `พบเวอร์ชันใหม่ v${remoteVersion}!`
+        : checkFailed
+          ? 'เช็กเวอร์ชันไม่สำเร็จชั่วคราว'
+          : 'เป็นเวอร์ชันล่าสุดแล้วแม่';
+
+      document.getElementById('updatePopupMessage').textContent = hasNewer
+        ? `เครื่องแม่ใช้ v${APP_VERSION} อยู่ แต่บนเว็บมี v${remoteVersion} แล้ว กดอัปเดตได้เลย (ข้อมูลกะงานไม่หาย)`
+        : checkFailed
+          ? `เช็กจากเซิร์ฟเวอร์ไม่ได้ตอนนี้ (เครื่องใช้ v${APP_VERSION}) แต่กดล้างแคช & รีโหลดเองได้ถ้าหน้าจอเพี้ยน`
+          : `ตอนนี้เครื่องแม่เป็นเวอร์ชันล่าสุด (v${APP_VERSION}) อยู่แล้วค่าา ไม่จำเป็นต้องอัปเดตซ้ำ (กดล้างแคชได้ถ้าหน้าจอเพี้ยน)`;
+
+      document.getElementById('updateCancelBtn').classList.remove('hidden');
+      confirmBtn.classList.remove('hidden');
+      confirmBtn.disabled = false;
+      confirmBtn.classList.remove('btn-loading');
+      confirmBtn.textContent = hasNewer ? 'อัปเดตเลย!' : 'ล้างแคช & รีโหลด';
+      confirmBtn.onclick = () => applyAppUpdate(confirmBtn);
     }
 
     function closeUpdatePopup() { closeModalEl('updatePopupModal'); }
