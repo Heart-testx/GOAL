@@ -9,13 +9,13 @@
   <meta name="theme-color" content="#00A950" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="ShiftFlow" />
-  <meta name="application-name" content="ShiftFlow" />
+  <meta name="apple-mobile-web-app-title" content="ไก่หยุด" />
+  <meta name="application-name" content="ไก่หยุด" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2300C853'/%3E%3Cstop offset='100%25' stop-color='%23007A3B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='124' fill='url(%23bg)'/%3E%3Crect x='24' y='24' width='464' height='464' rx='102' fill='none' stroke='%23FFFFFF' stroke-opacity='0.35' stroke-width='6'/%3E%3Ccircle cx='356' cy='156' r='22' fill='%23FFFFFF'/%3E%3Cpath d='M148 182 C148 152 174 134 214 134 C252 134 276 150 276 176 C276 198 258 210 222 216 L196 220 C176 223 166 230 166 242 C166 256 182 266 212 266 C240 266 260 256 272 242 L302 268 C282 292 250 304 210 304 C158 304 126 280 126 244 C126 214 148 196 188 190 L216 186 C232 183 238 178 238 170 C238 160 226 154 208 154 C186 154 172 164 166 186 Z' fill='%23FFFFFF'/%3E%3Cpath d='M132 346 H380' stroke='%23FFFFFF' stroke-width='10' stroke-linecap='round' stroke-opacity='0.75'/%3E%3Ctext x='150' y='393' fill='%23FFFFFF' font-family='sans-serif' font-size='30' font-weight='700' letter-spacing='3'%3EOT · OP%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2300C853'/%3E%3Cstop offset='100%25' stop-color='%23007A3B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='124' fill='url(%23bg)'/%3E%3Cpath d='M148 182 C148 152 174 134 214 134 C252 134 276 150 276 176 C276 198 258 210 222 216 L196 220 C176 223 166 230 166 242 C166 256 182 266 212 266 C240 266 260 256 272 242 L302 268 C282 292 250 304 210 304 C158 304 126 280 126 244 C126 214 148 196 188 190 L216 186 C232 183 238 178 238 170 C238 160 226 154 208 154 C186 154 172 164 166 186 Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
 
-  <title>ShiftFlow — บันทึกกะงาน & เงินเดือน</title>
+  <title>ไก่หยุด — บันทึกกะงาน & เงินเดือน</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
@@ -117,7 +117,7 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 shrink-0">
         <span class="w-2.5 h-2.5 rounded-full bg-[#00A950] shadow-[0_0_10px_rgba(0,169,80,0.45)]"></span>
-        <span class="text-sm font-bold tracking-tight text-slate-900">ShiftFlow</span>
+        <span class="text-sm font-bold tracking-tight text-slate-900">ไก่หยุด</span>
         <span id="versionTag" class="text-[11px] text-slate-400 font-normal num-tab"></span>
       </div>
 
@@ -321,7 +321,7 @@
           <h3 id="updatePopupTitle" class="text-sm font-semibold text-slate-900">อัปเดตโค้ด & ล้างแคชหน้าเว็บ</h3>
         </div>
         <p id="updatePopupMessage" class="text-xs text-slate-600 leading-relaxed">
-          ระบบจะล้างแคชหน้าเว็บและโหลดเวอร์ชันล่าสุด (v1.3.0) โดยที่ข้อมูลกะงานและเงินเดือนที่คุณบันทึกไว้จะไม่หายครับ
+          ระบบจะล้างแคชหน้าเว็บและโหลดเวอร์ชันล่าสุด (v1.3.1) โดยที่ข้อมูลกะงานและเงินเดือนที่คุณบันทึกไว้จะไม่หายครับ
         </p>
       </div>
       <div class="px-5 py-3 bg-[#F8FAF9] border-t border-[#E5EAE7] flex justify-end gap-2">
@@ -528,7 +528,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.3.0';
+    const APP_VERSION = '1.3.1';
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
     const ACTIVE_TAB_KEY = 'shiftflow_active_tab';
 
@@ -640,11 +640,11 @@
     }
 
     function backupDataJSON() {
-      const payload = { app: 'ShiftFlow', version: APP_VERSION, exportedAt: new Date().toISOString(), config, shifts, actualPayslips };
+      const payload = { app: 'ไก่หยุด', version: APP_VERSION, exportedAt: new Date().toISOString(), config, shifts, actualPayslips };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `shiftflow-backup-${formatKey(new Date())}.json`; a.click();
+      a.href = url; a.download = `kaiyud-backup-${formatKey(new Date())}.json`; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('สำรองข้อมูล .json แล้ว');
     }
@@ -659,7 +659,7 @@
         try {
           const parsed = JSON.parse(reader.result);
           if (!parsed || typeof parsed !== 'object' || !parsed.shifts || typeof parsed.shifts !== 'object') {
-            showInfoPopup('ไฟล์ไม่ถูกต้อง', 'กรุณาเลือกไฟล์สำรองข้อมูล (.json) ที่ส่งออกจาก ShiftFlow ครับ'); return;
+            showInfoPopup('ไฟล์ไม่ถูกต้อง', 'กรุณาเลือกไฟล์สำรองข้อมูล (.json) ที่ส่งออกจากแอปครับ'); return;
           }
           config = { ...DEFAULT_CONFIG, ...(parsed.config && typeof parsed.config === 'object' ? parsed.config : {}) };
           shifts = parsed.shifts;
@@ -891,7 +891,7 @@
       document.getElementById('missingDaysCount').textContent = `${missingDays} วัน`;
 
       latestSummaryText = [
-        `ShiftFlow รอบ ${cycleText}`,
+        `ไก่หยุด รอบ ${cycleText}`,
         `ทำงาน ${workDays} วัน | กะปิด ${closeShifts} กะ | ลาป่วย ${sickDays} วัน | OT ${otHoursTotal} ชม.`,
         `ค่าอาหาร ${formatMoney(mealTotal)} | ค่าปิดร้าน ${formatMoney(closeTotal)} | ค่า OT ${formatMoney(otPayTotal)}`,
         `สุทธิประมาณการ ${formatMoney(netPay)}`
@@ -1035,7 +1035,7 @@
       let csv = '\uFEFFวันที่,ประเภทกะ,เวลา,ค่าอาหาร,ค่าปิดร้าน,ชั่วโมง OT,ตัวคูณ OT,หมายเหตุ\n';
       dates.forEach(d => { const key = formatKey(d), e = shifts[key]; if (e) csv += [key, e.type, e.time, e.meal ? config.mealRate : 0, e.closeBonus ? config.closeRate : 0, e.otHours || 0, e.otRate || 1.5, csvCell(e.note || '')].join(',') + '\n'; });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = url; a.download = `shift-summary-${currentCycleEnd.year}-${currentCycleEnd.month + 1}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+      a.href = url; a.download = `kaiyud-summary-${currentCycleEnd.year}-${currentCycleEnd.month + 1}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('ส่งออกไฟล์ CSV แล้ว');
     }
 
