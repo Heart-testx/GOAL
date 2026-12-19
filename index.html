@@ -13,7 +13,7 @@
   <meta name="application-name" content="ไก่หยุด" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2300C853'/%3E%3Cstop offset='100%25' stop-color='%23007A3B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='124' fill='url(%23bg)'/%3E%3Crect x='24' y='24' width='464' height='464' rx='102' fill='none' stroke='%23FFFFFF' stroke-opacity='0.35' stroke-width='6'/%3E%3Ccircle cx='356' cy='156' r='22' fill='%23FFFFFF'/%3E%3Cpath d='M148 182 C148 152 174 134 214 134 C252 134 276 150 276 176 C276 198 258 210 222 216 L196 220 C176 223 166 230 166 242 C166 256 182 266 212 266 C240 266 260 256 272 242 L302 268 C282 292 250 304 210 304 C158 304 126 280 126 244 C126 214 148 196 188 190 L216 186 C232 183 238 178 238 170 C238 160 226 154 208 154 C186 154 172 164 166 186 Z' fill='%23FFFFFF'/%3E%3Cpath d='M132 346 H380' stroke='%23FFFFFF' stroke-width='10' stroke-linecap='round' stroke-opacity='0.75'/%3E%3Ctext x='150' y='393' fill='%23FFFFFF' font-family='sans-serif' font-size='30' font-weight='700' letter-spacing='3'%3EOT · OP%3C/text%3E%3C/svg%3E" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2300C853'/%3E%3Cstop offset='100%25' stop-color='%23007A3B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='124' fill='url(%23bg)'/%3E%3Cpath d='M148 182 C148 152 174 134 214 134 C252 134 276 150 276 176 C276 198 258 210 222 216 L196 220 C176 223 166 230 166 242 C166 256 182 266 212 266 C240 266 260 256 272 242 L302 268 C282 292 250 304 210 304 C158 304 126 280 126 244 C126 214 148 196 188 190 L216 186 C232 183 238 178 238 170 C238 160 226 154 208 154 C186 154 172 164 166 186 Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2300C853'/%3E%3Cstop offset='100%25' stop-color='%23007A3B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='124' fill='url(%23bg)'/%3E%3Cpath d='M148 182 C148 152 174 134 214 134 C252 134 276 150 276 176 C276 198 258 210 222 216 L196 220 C176 223 166 230 166 242 C166 256 182 266 212 266 C240 266 260 256 272 242 L302 268 C282 292 250 304 210 304 C158 304 126 280 126 244 C126 214 148 196 188 190 L216 186 C232 183 238 178 238 170 C238 160 226 154 208 154 C186 154 172 164 166 186 Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
 
   <title>ไก่หยุด — ตัวแม่คุมกะ & รายรับ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -202,7 +202,7 @@
 <body class="min-h-screen antialiased pb-24 sm:pb-12 bg-[#F3F6F4] ambient-bg text-slate-900">
   <div id="scrollProgress"></div>
 
-  <!-- First-time Consent Gate -->
+  <!-- Consent Gate (triggers on first visit and on every APP_VERSION update) -->
   <div id="consentModal" role="dialog" aria-modal="true" aria-labelledby="consentTitle" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md">
     <div class="modal-sheet bg-white rounded-3xl w-full max-w-md shadow-2xl border border-[#E5EAE7] animate-pop overflow-hidden">
       <div class="px-6 py-5 bg-gradient-to-r from-[#00A950] to-[#007A3B] text-white flex items-center gap-3">
@@ -211,7 +211,7 @@
         </span>
         <div>
           <h2 id="consentTitle" class="text-sm font-bold tracking-tight">ข้อตกลงและคำชี้แจงก่อนใช้งาน</h2>
-          <p id="consentSubtitle" class="text-[11px] text-emerald-50/90">ขึ้นเฉพาะตอนเปิดใช้งานครั้งแรกเท่านั้นแม่</p>
+          <p id="consentSubtitle" class="text-[11px] text-emerald-50/90">ขึ้นเฉพาะตอนเปิดใช้งานครั้งแรกหรือเมื่ออัปเดตเวอร์ชันเท่านั้นแม่</p>
         </div>
       </div>
 
@@ -227,7 +227,7 @@
           <li><strong>การจัดเก็บข้อมูล:</strong> ข้อมูลอยู่บนเบราว์เซอร์เครื่องนี้ (<code>localStorage</code>) อาจหายได้หากล้างแคช เปลี่ยนเครื่อง หรือไฟล์สำรองเสียหาย แนะนำให้กด <strong>เซฟสำรอง</strong> เป็นประจำ</li>
           <li><strong>ความเป็นส่วนตัว:</strong> หลีกเลี่ยงการกรอกข้อมูลลับ เลขบัตร หรือรหัสผ่านลงในโน้ตหรือไฟล์สำรอง</li>
           <li><strong>บริการภายนอก (CDN & Webhook):</strong> มีการโหลดฟอนต์/สไตล์/ไอคอนจากภายนอก และการส่งรายงานบัคจะส่งเฉพาะข้อความอาการกับข้อมูลเทคนิคเบื้องต้นไปยัง Discord Webhook</li>
-          <li><strong>การอัปเดตและถอนความยินยอม:</strong> หากมีการเปลี่ยนเวอร์ชันข้อตกลง ระบบจะขอความยินยอมใหม่ และหากไม่ยอมรับจะไม่สามารถเข้าใช้งานต่อได้</li>
+          <li><strong>การอัปเดตเวอร์ชัน:</strong> ทุกครั้งที่เวอร์ชันแอปเปลี่ยน ระบบจะขอความยินยอมใหม่อัตโนมัติ (ปัดแอปทิ้งในเวอร์ชันเดิมจะไม่กวนซ้ำ)</li>
           <li><strong>ความรับผิดชอบ:</strong> ผู้สร้างไม่รับผิดชอบต่อความเสียหาย รายได้คลาดเคลื่อน หรือการสูญเสียข้อมูลจากการใช้งานทุกกรณี</li>
         </ul>
 
@@ -828,7 +828,7 @@
               <li>ข้อมูลเก็บในเครื่องนี้ (<code>localStorage</code>) แนะนำให้กดเซฟสำรองเป็นระยะ</li>
               <li>หลีกเลี่ยงการกรอกข้อมูลลับ เลขบัตร หรือรหัสผ่าน</li>
               <li>โหลดฟอนต์/สไตล์/ไอคอนจาก CDN ภายนอก หากเน็ตหลุดหน้าตาอาจเพี้ยน</li>
-              <li>เปลี่ยนเวอร์ชันข้อตกลงเมื่อใดจะขอความยินยอมใหม่ และไม่ยอมรับจะเข้าใช้งานไม่ได้</li>
+              <li>เปลี่ยนเวอร์ชันแอปเมื่อใดจะขอความยินยอมใหม่ และไม่ยอมรับจะเข้าใช้งานไม่ได้</li>
               <li>ผู้สร้างไม่รับผิดชอบต่อความเสียหายหรือข้อมูลสูญหายทุกกรณี</li>
             </ul>
             <div class="pt-1.5 mt-1.5 border-t border-[#E5EAE7] flex items-center justify-between gap-2 text-[10px] text-slate-500">
@@ -853,6 +853,7 @@
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
     const ACTIVE_TAB_KEY = 'shiftflow_active_tab';
     const CONSENT_KEY = 'shiftflow_consent_accepted';
+    const CONSENT_APP_VERSION_KEY = 'shiftflow_consent_accepted_app_version';
     const CONSENT_TIME_KEY = 'shiftflow_consent_accepted_at';
     const CONSENT_VERSION = '1';
     const BUG_COOLDOWN_KEY = 'shiftflow_bug_last_sent';
@@ -898,60 +899,13 @@
     const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
     const THAI_DAYS = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
 
-    // สร้าง apple-touch-icon แบบ PNG บน Canvas ให้ iPhone โดยไม่ต้องมีไฟล์รูปแยก
-    (function generateAppleTouchIcon() {
-      try {
-        const size = 512;
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        if (!ctx || typeof ctx.roundRect !== 'function') return;
-
-        const bg = ctx.createLinearGradient(0, 0, size, size);
-        bg.addColorStop(0, '#00C853');
-        bg.addColorStop(1, '#007A3B');
-        ctx.fillStyle = bg;
-        ctx.beginPath();
-        ctx.roundRect(0, 0, size, size, 124);
-        ctx.fill();
-
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
-        ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.roundRect(24, 24, 464, 464, 102);
-        ctx.stroke();
-
-        ctx.fillStyle = '#FFFFFF';
-        ctx.beginPath();
-        ctx.arc(356, 156, 22, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (typeof Path2D !== 'undefined') {
-          const sPath = new Path2D('M148 182 C148 152 174 134 214 134 C252 134 276 150 276 176 C276 198 258 210 222 216 L196 220 C176 223 166 230 166 242 C166 256 182 266 212 266 C240 266 260 256 272 242 L302 268 C282 292 250 304 210 304 C158 304 126 280 126 244 C126 214 148 196 188 190 L216 186 C232 183 238 178 238 170 C238 160 226 154 208 154 C186 154 172 164 166 186 Z');
-          ctx.fill(sPath);
-        }
-
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
-        ctx.lineWidth = 10;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(132, 346);
-        ctx.lineTo(380, 346);
-        ctx.stroke();
-
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '700 30px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('OT · OP', 256, 393);
-
-        const iconLink = document.getElementById('appleTouchIcon');
-        if (iconLink) iconLink.href = canvas.toDataURL('image/png');
-      } catch {}
-    })();
-
     function hasAcceptedConsent() {
-      try { return localStorage.getItem(CONSENT_KEY) === CONSENT_VERSION; } catch { return false; }
+      try {
+        return (
+          localStorage.getItem(CONSENT_KEY) === CONSENT_VERSION &&
+          localStorage.getItem(CONSENT_APP_VERSION_KEY) === APP_VERSION
+        );
+      } catch { return false; }
     }
 
     function getConsentTimestampText() {
@@ -968,7 +922,12 @@
       if (hasAcceptedConsent()) return;
       const modal = document.getElementById('consentModal');
       if (!modal) return;
-      document.getElementById('consentSubtitle').textContent = 'ขึ้นเฉพาะตอนเปิดใช้งานครั้งแรกเท่านั้นแม่';
+      let prevAppVer = '';
+      try { prevAppVer = localStorage.getItem(CONSENT_APP_VERSION_KEY) || ''; } catch {}
+      document.getElementById('consentSubtitle').textContent = prevAppVer
+        ? `อัปเดตเป็น v${APP_VERSION} แล้ว กดยอมรับใหม่ก่อนลุยแม่`
+        : 'ขึ้นเฉพาะตอนเปิดใช้งานครั้งแรกหรือเมื่ออัปเดตเวอร์ชันเท่านั้นแม่';
+      document.getElementById('consentCheckbox').checked = false;
       document.getElementById('consentCheckboxWrap').classList.remove('hidden');
       document.getElementById('consentAcceptedNotice').classList.add('hidden');
       document.getElementById('consentAcceptBtn').classList.remove('hidden');
@@ -982,7 +941,7 @@
     function openConsentReview() {
       const modal = document.getElementById('consentModal');
       if (!modal) return;
-      document.getElementById('consentSubtitle').textContent = 'ข้อตกลงที่บันทึกการยอมรับไว้แล้ว';
+      document.getElementById('consentSubtitle').textContent = `ข้อตกลงที่บันทึกการยอมรับไว้แล้ว (v${APP_VERSION})`;
       document.getElementById('consentCheckboxWrap').classList.add('hidden');
       document.getElementById('consentAcceptedNotice').classList.remove('hidden');
       const atText = getConsentTimestampText();
@@ -1014,6 +973,7 @@
       if (!cb || !cb.checked) return;
       try {
         localStorage.setItem(CONSENT_KEY, CONSENT_VERSION);
+        localStorage.setItem(CONSENT_APP_VERSION_KEY, APP_VERSION);
         localStorage.setItem(CONSENT_TIME_KEY, new Date().toISOString());
       } catch {}
       const modal = document.getElementById('consentModal');
@@ -1302,12 +1262,16 @@
     function backupDataJSON(btn) {
       runGuardedAction(btn, { key: 'backup', loadingText: 'กำลังเซฟ...', lockMs: 850 }, () => {
         let consentAcceptedAt = '';
-        try { consentAcceptedAt = localStorage.getItem(CONSENT_TIME_KEY) || ''; } catch {}
+        let consentAppVersion = '';
+        try {
+          consentAcceptedAt = localStorage.getItem(CONSENT_TIME_KEY) || '';
+          consentAppVersion = localStorage.getItem(CONSENT_APP_VERSION_KEY) || '';
+        } catch {}
         const payload = {
           app: 'ไก่หยุด',
           version: APP_VERSION,
           exportedAt: new Date().toISOString(),
-          consent: hasAcceptedConsent() ? { version: CONSENT_VERSION, acceptedAt: consentAcceptedAt } : null,
+          consent: hasAcceptedConsent() ? { version: CONSENT_VERSION, appVersion: consentAppVersion, acceptedAt: consentAcceptedAt } : null,
           config,
           shifts,
           actualPayslips
@@ -1342,13 +1306,12 @@
             shifts = parsed.shifts;
             actualPayslips = parsed.actualPayslips && typeof parsed.actualPayslips === 'object' ? parsed.actualPayslips : {};
             safeWriteJSON('shiftflow_config', config); safeWriteJSON('shiftflow_data', shifts); safeWriteJSON('shiftflow_actuals', actualPayslips);
-            if (parsed.consent && parsed.consent.version === CONSENT_VERSION) {
-              try {
-                localStorage.setItem(CONSENT_KEY, CONSENT_VERSION);
-                if (parsed.consent.acceptedAt) localStorage.setItem(CONSENT_TIME_KEY, String(parsed.consent.acceptedAt));
-              } catch {}
+            if (parsed.consent && parsed.consent.acceptedAt) {
+              try { localStorage.setItem(CONSENT_TIME_KEY, String(parsed.consent.acceptedAt)); } catch {}
             }
-            render(); showInfoPopup('ดึงไฟล์คืนสำเร็จ!', `โหลดข้อมูลจาก "${file.name}" เรียบร้อยจึ้งมากแม่`);
+            render();
+            showInfoPopup('ดึงไฟล์คืนสำเร็จ!', `โหลดข้อมูลจาก "${file.name}" เรียบร้อยจึ้งมากแม่`);
+            initConsentGate();
           } catch { showInfoPopup('อ่านไฟล์ไม่ได้อะ', 'ไฟล์น่าจะพังหรือไม่ใช่ JSON นะแม่'); }
           finally { resolve(); }
         };
