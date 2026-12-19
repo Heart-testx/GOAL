@@ -501,6 +501,7 @@
             <div class="flex flex-wrap items-center gap-4 text-slate-500 num-tab">
               <span class="inline-flex items-center gap-1.5"><svg class="ico-sm text-rose-500"><use href="#i-shield"/></svg>ประกันสังคม <strong class="text-rose-600 font-semibold" id="ssoDisplay">-฿845</strong></span>
               <span>กองทุนสำรองฯ <strong class="text-rose-600 font-semibold" id="pvdDisplay">-฿0</strong></span>
+              <span id="otherDeductionWrap" class="hidden">หักขาดงาน/อื่น ๆ <strong class="text-rose-600 font-semibold" id="otherDeductionDisplay">-฿0</strong></span>
               <span id="unpaidDeductionWrap" class="hidden">หยุดไม่รับเงิน <strong class="text-rose-600 font-semibold" id="unpaidDeductionDisplay">-฿0</strong></span>
             </div>
 
@@ -628,7 +629,7 @@
             <option value="holiday_ex">กะวันหยุดพิเศษ (Ex)</option>
             <option value="sick">ป่วยขอพัก (มีตังค์ / อดค่าข้าว)</option>
             <option value="personal">ลากิจ (มีตังค์ / อดค่าข้าว)</option>
-            <option value="unpaid">หยุดไม่รับเงินเดือน (หักรายวัน)</option>
+            <option value="unpaid">หยุดไม่รับเงินเดือน (ตั้งค่าหักได้)</option>
             <option value="off">ไก่หยุด (OFF)</option>
           </select>
         </div>
@@ -708,7 +709,7 @@
             </button>
             <button type="button" data-type="unpaid" onclick="selectShiftType('unpaid')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
               <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-red-600"><use href="#i-minus-circle"/></svg>หยุดไม่รับเงิน</div>
-              <div class="text-[11px] text-rose-600 mt-0.5 pl-5">หักฐานรายวัน (÷30)</div>
+              <div class="text-[11px] text-rose-600 mt-0.5 pl-5">ตั้งค่าหักได้ในเรต</div>
             </button>
             <button type="button" data-type="off" onclick="selectShiftType('off')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
               <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-slate-500"><use href="#i-feather"/></svg>ไก่หยุด (OFF)</div>
@@ -793,6 +794,12 @@
             <input type="number" id="setSSO" min="0" class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-3 py-2.5 num-tab">
           </div>
           <div>
+            <label class="block font-medium text-slate-700 mb-1">หักขาดงาน/อื่น ๆ/รอบ</label>
+            <input type="number" id="setOtherDeduction" min="0" step="0.01" placeholder="เช่น 7.29" class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-3 py-2.5 num-tab">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
             <label class="block font-medium text-slate-700 mb-1">กองทุนสำรองฯ (3–15%)</label>
             <select id="setPVDRate" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 bg-white text-slate-900 num-tab">
               <option value="0">ไม่หัก (0%)</option>
@@ -803,14 +810,18 @@
               <option value="15">15%</option>
             </select>
           </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">ฐานคำนวณกองทุนสำรองฯ</label>
+            <select id="setPVDBase" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 bg-white text-slate-900">
+              <option value="base">จากฐานเงินเดือน</option>
+              <option value="gross">จากรวมรายรับ</option>
+            </select>
+          </div>
         </div>
-        <div>
-          <label class="block font-medium text-slate-700 mb-1">ฐานคำนวณกองทุนสำรองฯ</label>
-          <select id="setPVDBase" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 bg-white text-slate-900">
-            <option value="base">จากฐานเงินเดือนอย่างเดียว</option>
-            <option value="gross">จากรวมรายรับ (ฐาน + ค่าข้าว + ปิดร้าน + OT)</option>
-          </select>
-        </div>
+        <label class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-[#E5EAE7] bg-[#F8FAF9] cursor-pointer">
+          <span class="text-xs text-slate-800">หักฐานเงินเดือนเมื่อเลือก "หยุดไม่รับเงิน"</span>
+          <input type="checkbox" id="setDeductUnpaidFromBase" class="w-4 h-4 accent-[#00A950] rounded">
+        </label>
 
         <div class="pt-3 mt-2 border-t border-[#E5EAE7] space-y-2">
           <div class="flex items-center justify-between gap-2">
@@ -865,7 +876,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.7.4';
+    const APP_VERSION = '1.7.5';
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
     const ACTIVE_TAB_KEY = 'shiftflow_active_tab';
     const CONSENT_KEY = 'shiftflow_consent_accepted';
@@ -879,7 +890,16 @@
     const BUG_HOUR_MS = 60 * 60 * 1000;
     const BUG_WEBHOOK_URL = 'https://discord.com/api/webhooks/1529782652406599730/2Km1HWwJp9jS1xHdj9cpdVIK_P21C75H4HkPONSg7gqBh7jAMPtPgfM7IoBZFwULalD6';
 
-    const DEFAULT_CONFIG = { baseSalary: 15000, mealRate: 50, closeRate: 50, sso: 845, pvdRate: 0, pvdBase: 'base' };
+    const DEFAULT_CONFIG = {
+      baseSalary: 15000,
+      mealRate: 50,
+      closeRate: 50,
+      sso: 845,
+      pvdRate: 0,
+      pvdBase: 'base',
+      otherDeduction: 0,
+      deductUnpaidFromBase: true
+    };
     const NON_WORK_TYPES = new Set(['off', 'sick', 'personal', 'unpaid']);
     const TIME_PRESETS = {
       morning: ['08:00 - 17:00', '09:00 - 18:00'],
@@ -1588,7 +1608,7 @@
           if (otH > 0) { otHoursTotal += otH; otPayTotal += otH * hourlyRate * otR; otByRate[otR] = (otByRate[otR] || 0) + otH; }
           const meta = SHIFT_META[entry.type] || SHIFT_META.off;
           const badges = [
-            entry.type === 'unpaid' ? `<span class="text-rose-600 font-semibold num-tab">-${Math.round(dailyRate)}</span>` : '',
+            (entry.type === 'unpaid' && config.deductUnpaidFromBase !== false) ? `<span class="text-rose-600 font-semibold num-tab">-${Math.round(dailyRate)}</span>` : '',
             entry.closeBonus ? `<span class="text-violet-700 font-medium num-tab">+${config.closeRate}</span>` : '',
             otH > 0 ? `<span class="inline-flex items-center gap-0.5 text-[#007A3B] font-medium num-tab"><svg class="ico-sm"><use href="#i-zap"/></svg>${otH}h</span>` : '',
             entry.note ? `<span class="text-slate-500">มีโน้ต</span>` : ''
@@ -1629,11 +1649,13 @@
       }
 
       const mealTotal = mealDays * config.mealRate, closeTotal = closeShifts * config.closeRate;
+      const otherDeduction = Math.max(0, Number(config.otherDeduction) || 0);
       const unpaidDeduction = unpaidDays * dailyRate;
+      const unpaidApplied = config.deductUnpaidFromBase === false ? 0 : unpaidDeduction;
       const grossPay = config.baseSalary + mealTotal + closeTotal + otPayTotal;
       const pvdRate = Number(config.pvdRate) || 0;
       const pvdDeduction = ((config.pvdBase === 'gross' ? grossPay : config.baseSalary) * pvdRate) / 100;
-      const totalDeductions = config.sso + pvdDeduction + unpaidDeduction;
+      const totalDeductions = config.sso + pvdDeduction + otherDeduction + unpaidApplied;
       const netPay = grossPay - totalDeductions;
       latestNetPay = netPay;
 
@@ -1654,10 +1676,19 @@
       document.getElementById('otTotalDisplay').textContent = formatMoney(otPayTotal);
       document.getElementById('ssoDisplay').textContent = `-${formatMoney(config.sso)}`;
       document.getElementById('pvdDisplay').textContent = pvdRate > 0 ? `-${formatMoney(pvdDeduction)} (${pvdRate}%)` : '-฿0';
+
+      const otherWrap = document.getElementById('otherDeductionWrap');
+      if (otherWrap) {
+        otherWrap.classList.toggle('hidden', otherDeduction === 0);
+        document.getElementById('otherDeductionDisplay').textContent = `-${formatMoney(otherDeduction)}`;
+      }
+
       const unpaidWrap = document.getElementById('unpaidDeductionWrap');
       if (unpaidWrap) {
         unpaidWrap.classList.toggle('hidden', unpaidDays === 0);
-        document.getElementById('unpaidDeductionDisplay').textContent = `-${formatMoney(unpaidDeduction)} (${unpaidDays} วัน)`;
+        document.getElementById('unpaidDeductionDisplay').textContent = config.deductUnpaidFromBase === false
+          ? `เตือน ${unpaidDays} วัน (${formatMoney(unpaidDeduction)})`
+          : `-${formatMoney(unpaidDeduction)} (${unpaidDays} วัน)`;
       }
 
       const netStr = netPay.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1677,7 +1708,7 @@
       latestSummaryText = [
         `ไก่หยุด รอบ ${cycleText}`,
         `ลุยงาน ${workDays} วัน | ปิดร้าน ${closeShifts} กะ | หยุดปกติ ${offDays} วัน | หยุดพิเศษ Ex ${exDays} วัน | ป่วย ${sickDays} วัน | ลากิจ ${personalDays} วัน | หยุดไม่รับเงิน ${unpaidDays} วัน | OT ${otHoursTotal} ชม.`,
-        `ค่าข้าว ${formatMoney(mealTotal)} | ค่าปิดร้าน ${formatMoney(closeTotal)} | ค่า OT ${formatMoney(otPayTotal)}${unpaidDeduction > 0 ? ` | หักหยุดไม่รับเงิน -${formatMoney(unpaidDeduction)}` : ''}`,
+        `ค่าข้าว ${formatMoney(mealTotal)} | ค่าปิดร้าน ${formatMoney(closeTotal)} | ค่า OT ${formatMoney(otPayTotal)}${otherDeduction > 0 ? ` | หักขาดงาน/อื่น ๆ -${formatMoney(otherDeduction)}` : ''}${unpaidApplied > 0 ? ` | หักหยุดไม่รับเงิน -${formatMoney(unpaidApplied)}` : ''}`,
         `สุทธิตัวแม่ประมาณการ ${formatMoney(netPay)}`
       ].join('\n');
 
@@ -1746,10 +1777,17 @@
 
       if (currentShiftType === 'unpaid') {
         const deduct = getDailyRate();
-        box.className = 'px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between text-xs num-tab';
-        label.textContent = 'วันนี้หักฐานรายวัน';
-        value.className = 'font-semibold text-rose-700';
-        value.textContent = `-฿${deduct.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        if (config.deductUnpaidFromBase === false) {
+          box.className = 'px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between text-xs num-tab';
+          label.textContent = 'โหมดปัจจุบันไม่หักฐาน (เตือนเฉยๆ)';
+          value.className = 'font-semibold text-amber-800';
+          value.textContent = `~฿${deduct.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        } else {
+          box.className = 'px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between text-xs num-tab';
+          label.textContent = 'วันนี้หักฐานรายวัน';
+          value.className = 'font-semibold text-rose-700';
+          value.textContent = `-฿${deduct.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
         return;
       }
 
@@ -1842,9 +1880,14 @@
     function closeShiftModal() { closeModalEl('shiftModal'); }
 
     function openSettings() {
-      document.getElementById('setBaseSalary').value = config.baseSalary; document.getElementById('setMealRate').value = config.mealRate;
-      document.getElementById('setCloseRate').value = config.closeRate; document.getElementById('setSSO').value = config.sso;
-      document.getElementById('setPVDRate').value = String(config.pvdRate ?? 0); document.getElementById('setPVDBase').value = config.pvdBase || 'base';
+      document.getElementById('setBaseSalary').value = config.baseSalary;
+      document.getElementById('setMealRate').value = config.mealRate;
+      document.getElementById('setCloseRate').value = config.closeRate;
+      document.getElementById('setSSO').value = config.sso;
+      document.getElementById('setOtherDeduction').value = config.otherDeduction ?? 0;
+      document.getElementById('setPVDRate').value = String(config.pvdRate ?? 0);
+      document.getElementById('setPVDBase').value = config.pvdBase || 'base';
+      document.getElementById('setDeductUnpaidFromBase').checked = config.deductUnpaidFromBase !== false;
       const atText = getConsentTimestampText();
       document.getElementById('settingsConsentBadge').textContent = hasAcceptedConsent() ? 'ยอมรับแล้ว' : 'ยังไม่ยอมรับ';
       document.getElementById('settingsConsentDate').textContent = atText ? `ยอมรับ${atText}` : 'สถานะ: ยอมรับข้อตกลงแล้ว';
@@ -1859,7 +1902,16 @@
     function saveSettings(btn) {
       runGuardedAction(btn, { key: 'saveSettings', loadingText: 'กำลังเซฟ...', lockMs: 500 }, () => {
         const rawPVD = Number(document.getElementById('setPVDRate').value);
-        config = { baseSalary: Math.max(0, Number(document.getElementById('setBaseSalary').value) || 15000), mealRate: Math.max(0, Number(document.getElementById('setMealRate').value) || 0), closeRate: Math.max(0, Number(document.getElementById('setCloseRate').value) || 0), sso: Math.max(0, Number(document.getElementById('setSSO').value) || 0), pvdRate: rawPVD === 0 ? 0 : Math.min(15, Math.max(3, rawPVD)), pvdBase: document.getElementById('setPVDBase').value === 'gross' ? 'gross' : 'base' };
+        config = {
+          baseSalary: Math.max(0, Number(document.getElementById('setBaseSalary').value) || 15000),
+          mealRate: Math.max(0, Number(document.getElementById('setMealRate').value) || 0),
+          closeRate: Math.max(0, Number(document.getElementById('setCloseRate').value) || 0),
+          sso: Math.max(0, Number(document.getElementById('setSSO').value) || 0),
+          otherDeduction: Math.max(0, Number(document.getElementById('setOtherDeduction').value) || 0),
+          pvdRate: rawPVD === 0 ? 0 : Math.min(15, Math.max(3, rawPVD)),
+          pvdBase: document.getElementById('setPVDBase').value === 'gross' ? 'gross' : 'base',
+          deductUnpaidFromBase: !!document.getElementById('setDeductUnpaidFromBase').checked
+        };
         safeWriteJSON('shiftflow_config', config); closeSettings(); render(); showToast('เซฟเรตใหม่ปังๆ แล้วแม่');
       });
     }
@@ -1874,7 +1926,7 @@
         dates.forEach(d => {
           const key = formatKey(d), e = shifts[key];
           if (e) {
-            const unpaidDeduct = e.type === 'unpaid' ? dailyRate.toFixed(2) : 0;
+            const unpaidDeduct = (e.type === 'unpaid' && config.deductUnpaidFromBase !== false) ? dailyRate.toFixed(2) : 0;
             csv += [key, e.type, e.time, e.meal ? config.mealRate : 0, e.closeBonus ? config.closeRate : 0, e.otHours || 0, e.otRate || 1.5, unpaidDeduct, csvCell(e.note || '')].join(',') + '\n';
             rows++;
           }
