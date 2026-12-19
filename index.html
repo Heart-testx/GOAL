@@ -18,7 +18,7 @@
   <title>ไก่หยุด — ตัวแม่คุมกะ & รายรับ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -34,14 +34,16 @@
   <style>
     :root {
       --k-green: #00A950;
+      --k-green-bright: #00C853;
       --k-green-dark: #007A3B;
       --k-bg: #F3F6F4;
       --k-surface: #FFFFFF;
-      --k-text: #111827;
-      --k-muted: #6B7280;
-      --k-border: #E5EAE7;
+      --k-text: #0F172A;
+      --k-muted: #64748B;
+      --k-border: #E2EAE5;
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
+
     html, body {
       background-color: var(--k-bg);
       color: var(--k-text);
@@ -50,17 +52,16 @@
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       scroll-behavior: smooth;
     }
+
+    /* Ambient Mesh Gradient */
     .ambient-bg {
       background-image:
-        radial-gradient(circle at 12% 0%, rgba(0, 169, 80, 0.14), transparent 44%),
-        radial-gradient(circle at 92% 6%, rgba(16, 185, 129, 0.1), transparent 38%);
-      background-size: 140% 140%;
-      animation: ambientDrift 14s ease-in-out infinite alternate;
+        radial-gradient(ellipse 65% 45% at 8% -5%, rgba(0, 169, 80, 0.16), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 94% 8%, rgba(16, 185, 129, 0.12), transparent 55%),
+        radial-gradient(ellipse 45% 45% at 50% 100%, rgba(0, 122, 59, 0.06), transparent 65%);
+      background-attachment: fixed;
     }
-    @keyframes ambientDrift {
-      0% { background-position: 0% 0%; }
-      100% { background-position: 100% 18%; }
-    }
+
     .num-tab { font-variant-numeric: tabular-nums; }
 
     #scrollProgress {
@@ -68,23 +69,24 @@
       top: 0; left: 0;
       height: 3px;
       width: 0%;
-      z-index: 40;
+      z-index: 60;
       background: linear-gradient(90deg, #00C853, #34D399, #007A3B);
+      box-shadow: 0 0 10px rgba(0, 169, 80, 0.45);
       transition: width 0.12s linear;
     }
 
     button, [role="button"], .day-cell, input, select, textarea { touch-action: manipulation; }
     button, [role="button"], .day-cell {
       min-height: 36px;
-      transition: transform 0.22s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+      transition: transform 0.24s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.28s ease, opacity 0.2s ease;
     }
     button:focus-visible, [role="button"]:focus-visible, .day-cell:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 2px solid rgba(0, 169, 80, 0.75);
+      outline: 2px solid rgba(0, 169, 80, 0.7);
       outline-offset: 2px;
     }
     button:active:not(:disabled), .day-cell:active { transform: scale(0.96); }
 
-    .btn-loading { opacity: 0.72; cursor: wait !important; pointer-events: none; }
+    .btn-loading { opacity: 0.75; cursor: wait !important; pointer-events: none; }
     .btn-spinner {
       display: inline-block;
       width: 12px;
@@ -97,97 +99,123 @@
     }
     @keyframes spinLoader { to { transform: rotate(360deg); } }
 
-    .ico { width: 15px; height: 15px; flex-shrink: 0; stroke-width: 2; }
-    .ico-sm { width: 13px; height: 13px; flex-shrink: 0; stroke-width: 2.1; }
-    .ico-lg { width: 18px; height: 18px; flex-shrink: 0; stroke-width: 2; }
+    .ico { width: 16px; height: 16px; flex-shrink: 0; stroke-width: 2; }
+    .ico-sm { width: 13.5px; height: 13.5px; flex-shrink: 0; stroke-width: 2.1; }
+    .ico-lg { width: 20px; height: 20px; flex-shrink: 0; stroke-width: 2; }
 
-    #globalLoadingVeil { transition: opacity 0.2s ease; }
-
-    .day-cell { position: relative; overflow: hidden; }
-    .day-cell:hover {
-      background-color: #F2FBF6;
-      transform: translateY(-2px);
-      box-shadow: inset 0 0 0 1px rgba(0, 169, 80, 0.28), 0 10px 20px -14px rgba(0, 122, 59, 0.35);
-      z-index: 2;
-    }
-    .day-cell:hover .cell-ico { transform: scale(1.18) rotate(-4deg); }
-    .cell-ico { transition: transform 0.25s var(--ease-spring); }
-    .day-cell::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0, 169, 80, 0.14), transparent 60%);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-    }
-    .day-cell:hover::after { opacity: 1; }
-
+    /* Elevated Glass Hero */
     .k-hero-card {
-      background: linear-gradient(135deg, #00B556 0%, #008F44 55%, #006630 100%);
-      box-shadow: 0 20px 42px -18px rgba(0, 122, 59, 0.58);
+      background:
+        radial-gradient(circle at 88% 18%, rgba(52, 211, 153, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 12% 95%, rgba(0, 77, 36, 0.55) 0%, transparent 55%),
+        linear-gradient(135deg, #00B956 0%, #008F44 52%, #005C2B 100%);
+      box-shadow: 0 24px 48px -20px rgba(0, 122, 59, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
       position: relative;
       overflow: hidden;
     }
     .k-hero-card::before {
       content: "";
       position: absolute;
-      top: -40%; left: -65%;
-      width: 52%; height: 180%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+      top: -50%; left: -70%;
+      width: 48%; height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.16), transparent);
       transform: rotate(22deg);
-      animation: heroSheen 6.5s ease-in-out infinite;
+      animation: heroSheen 7.5s ease-in-out infinite;
       pointer-events: none;
     }
     @keyframes heroSheen {
-      0%, 72% { left: -65%; opacity: 0; }
-      82% { opacity: 1; }
-      100% { left: 135%; opacity: 0; }
+      0%, 74% { left: -70%; opacity: 0; }
+      84% { opacity: 1; }
+      100% { left: 140%; opacity: 0; }
     }
 
+    /* Bento Surface */
     .k-surface-card {
-      background-color: var(--k-surface);
-      border: 1px solid var(--k-border);
-      box-shadow: 0 8px 28px -14px rgba(17, 24, 39, 0.1);
-      animation: cardEnter 0.42s var(--ease-spring) both;
+      background-color: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(226, 234, 229, 0.9);
+      box-shadow: 0 12px 36px -18px rgba(15, 23, 42, 0.12), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      animation: cardEnter 0.44s var(--ease-spring) both;
     }
+
+    /* Floating Stat Tile */
     .stat-tile {
-      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease, border-color 0.25s ease;
+      background: #FFFFFF;
+      border: 1px solid var(--k-border);
+      box-shadow: 0 4px 14px -8px rgba(15, 23, 42, 0.08);
+      transition: transform 0.26s var(--ease-spring), box-shadow 0.26s ease, border-color 0.26s ease;
     }
     .stat-tile:hover {
-      transform: translateY(-3px);
-      border-color: rgba(0, 169, 80, 0.35);
-      box-shadow: 0 12px 24px -16px rgba(0, 122, 59, 0.25);
+      transform: translateY(-4px);
+      border-color: rgba(0, 169, 80, 0.4);
+      box-shadow: 0 16px 28px -18px rgba(0, 122, 59, 0.28);
     }
-    .stat-tile:hover .tile-badge { transform: scale(1.1) rotate(5deg); }
-    .tile-badge { transition: transform 0.25s var(--ease-spring); }
+    .stat-tile:hover .tile-badge { transform: scale(1.12) rotate(-5deg); }
+    .tile-badge { transition: transform 0.26s var(--ease-spring); }
+
+    /* Floating Calendar Day Cell */
+    .day-cell {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid #E6EDE9;
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px -4px rgba(15, 23, 42, 0.06);
+    }
+    .day-cell:hover {
+      background-color: #F4FCF7;
+      border-color: rgba(0, 169, 80, 0.42);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 24px -16px rgba(0, 122, 59, 0.35);
+      z-index: 2;
+    }
+    .day-cell:hover .cell-ico { transform: scale(1.18) rotate(-4deg); }
+    .cell-ico { transition: transform 0.24s var(--ease-spring); }
+    .day-cell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0, 169, 80, 0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .day-cell:hover::after { opacity: 1; }
+
+    /* Floating Bottom Dock (Mobile) */
+    .floating-dock {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(0, 169, 80, 0.08);
+    }
 
     .live-dot { animation: pulseRing 2.2s ease-out infinite; }
     @keyframes pulseRing {
       0% { box-shadow: 0 0 0 0 rgba(0, 169, 80, 0.55); }
-      70% { box-shadow: 0 0 0 8px rgba(0, 169, 80, 0); }
+      70% { box-shadow: 0 0 0 9px rgba(0, 169, 80, 0); }
       100% { box-shadow: 0 0 0 0 rgba(0, 169, 80, 0); }
     }
 
     .modal-backdrop {
-      background-color: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(8px);
+      background-color: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(10px);
       animation: fadeBackdrop 0.18s ease-out both;
     }
     .modal-sheet { max-height: calc(100dvh - 2rem); display: flex; flex-direction: column; }
     .modal-body-scroll { overflow-y: auto; overscroll-behavior: contain; }
     @keyframes fadeBackdrop { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes cardEnter { from { opacity: 0; transform: translateY(12px) scale(0.988); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes cellStagger { from { opacity: 0; transform: translateY(8px) scale(0.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes cardEnter { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes cellStagger { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .animate-cell { animation: cellStagger 0.3s var(--ease-spring) both; }
-    @keyframes popIn { from { opacity: 0; transform: scale(0.94) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-    .animate-pop { animation: popIn 0.25s var(--ease-spring) both; }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.93) translateY(16px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .animate-pop { animation: popIn 0.26s var(--ease-spring) both; }
     @keyframes toastIn { from { opacity: 0; transform: translateY(14px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .animate-toast { animation: toastIn 0.25s var(--ease-spring) both; }
     @keyframes undoBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
     .undo-bar { transform-origin: left center; animation: undoBar 5s linear forwards; }
-    @keyframes numPop { 0% { transform: translateY(3px) scale(0.98); opacity: 0.72; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
-    .num-pop { animation: numPop 0.28s var(--ease-spring) both; }
+    @keyframes numPop { 0% { transform: translateY(4px) scale(0.97); opacity: 0.7; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+    .num-pop { animation: numPop 0.3s var(--ease-spring) both; }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -201,19 +229,19 @@
     }
   </style>
 </head>
-<body class="min-h-screen antialiased pb-24 sm:pb-12 bg-[#F3F6F4] ambient-bg text-slate-900">
+<body class="min-h-screen antialiased pb-28 sm:pb-12 bg-[#F3F6F4] ambient-bg text-slate-900">
   <div id="scrollProgress"></div>
 
   <!-- Consent Gate -->
-  <div id="consentModal" role="dialog" aria-modal="true" aria-labelledby="consentTitle" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md">
-    <div class="modal-sheet bg-white rounded-3xl w-full max-w-md shadow-2xl border border-[#E5EAE7] animate-pop overflow-hidden">
-      <div class="px-6 py-5 bg-gradient-to-r from-[#00A950] to-[#007A3B] text-white flex items-center gap-3">
-        <span class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
+  <div id="consentModal" role="dialog" aria-modal="true" aria-labelledby="consentTitle" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-md">
+    <div class="modal-sheet bg-white rounded-[28px] w-full max-w-md shadow-2xl border border-white/60 animate-pop overflow-hidden">
+      <div class="px-6 py-5 bg-gradient-to-br from-[#00B956] to-[#006B33] text-white flex items-center gap-3.5">
+        <span class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
           <svg class="ico-lg"><use href="#i-shield"/></svg>
         </span>
         <div>
           <h2 id="consentTitle" class="text-sm font-bold tracking-tight">ข้อตกลงและคำชี้แจงก่อนใช้งาน</h2>
-          <p id="consentSubtitle" class="text-[11px] text-emerald-50/90">ขึ้นเฉพาะตอนเปิดใช้งานครั้งแรกหรือเมื่ออัปเดตเวอร์ชันเท่านั้นแม่</p>
+          <p id="consentSubtitle" class="text-[11px] text-emerald-50/90 mt-0.5">ขึ้นเฉพาะตอนเปิดใช้งานครั้งแรกหรือเมื่ออัปเดตเวอร์ชันเท่านั้นแม่</p>
         </div>
       </div>
 
@@ -233,7 +261,7 @@
           <li><strong>ความรับผิดชอบ:</strong> ผู้สร้างไม่รับผิดชอบต่อความเสียหาย รายได้คลาดเคลื่อน หรือการสูญเสียข้อมูลจากการใช้งานทุกกรณี</li>
         </ul>
 
-        <label id="consentCheckboxWrap" class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F8FAF9] border border-[#E5EAE7] cursor-pointer select-none mt-2">
+        <label id="consentCheckboxWrap" class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F4F8F6] border border-[#DCE7E0] cursor-pointer select-none mt-2">
           <input id="consentCheckbox" type="checkbox" onchange="toggleConsentSubmit()" class="mt-0.5 w-4 h-4 accent-[#00A950] rounded shrink-0" />
           <span class="text-xs font-medium text-slate-800">
             ฉันอ่านและยอมรับเงื่อนไขทั้งหมดแล้วว่าเว็บนี้ใช้ส่วนตัว ไม่ได้สร้างรายได้ อาจมีบัคหรือข้อมูลคลาดเคลื่อน และฉันต้องสำรอง/ตรวจสอบข้อมูลเอง
@@ -246,10 +274,10 @@
       </div>
 
       <div class="px-6 py-4 bg-[#F8FAF9] border-t border-[#E5EAE7] flex justify-end">
-        <button id="consentAcceptBtn" type="button" disabled onclick="acceptConsent()" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] disabled:opacity-45 disabled:cursor-not-allowed transition shadow-sm">
+        <button id="consentAcceptBtn" type="button" disabled onclick="acceptConsent()" class="w-full py-3 px-4 rounded-2xl text-xs font-bold text-white bg-[#00A950] hover:bg-[#008F44] disabled:opacity-45 disabled:cursor-not-allowed transition shadow-md shadow-emerald-600/20">
           ตกลงและเข้าใช้งานไก่หยุด
         </button>
-        <button id="consentCloseViewBtn" type="button" onclick="closeConsentReview()" class="hidden w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition">
+        <button id="consentCloseViewBtn" type="button" onclick="closeConsentReview()" class="hidden w-full py-3 px-4 rounded-2xl text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition">
           ปิดหน้าต่าง
         </button>
       </div>
@@ -332,6 +360,7 @@
     </symbol>
   </svg>
 
+  <!-- Global Loading Veil -->
   <div id="globalLoadingVeil" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-900/35 backdrop-blur-sm" role="status" aria-live="polite">
     <div class="bg-white rounded-2xl px-5 py-4 shadow-2xl border border-[#E5EAE7] flex items-center gap-3 text-xs font-semibold text-slate-800 animate-pop">
       <span class="btn-spinner text-[#00A950]"></span>
@@ -341,13 +370,14 @@
 
   <input type="file" id="restoreFileInput" accept=".json,application/json" onchange="handleRestoreFile(event)" class="hidden" />
 
+  <!-- Top Banners -->
   <div id="updateBanner" class="hidden bg-[#007A3B] text-white border-b border-emerald-700/30 animate-pop">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3 text-xs">
       <div class="flex items-center gap-2">
         <svg class="ico-sm text-emerald-200"><use href="#i-sparkles"/></svg>
         <span>มีของใหม่มาเสิร์ฟ <strong id="newVersionLabel" class="font-semibold text-white"></strong> — ข้อมูลแม่ไม่หายแน่นอน</span>
       </div>
-      <button onclick="openUpdatePopup()" class="shrink-0 px-2.5 py-1 rounded-md bg-white text-[#007A3B] font-semibold hover:bg-emerald-50 transition">
+      <button onclick="openUpdatePopup()" class="shrink-0 px-3 py-1 rounded-full bg-white text-[#007A3B] font-bold hover:bg-emerald-50 transition">
         จัดเลยแม่
       </button>
     </div>
@@ -359,266 +389,300 @@
         <svg class="ico-sm text-amber-600"><use href="#i-bell"/></svg>
         <span id="cutoffAlertText">ใกล้ถึงวันตัดยอด 20 แล้วแม่ เช็กกะด่วนก่อนโดนหัก!</span>
       </div>
-      <button onclick="dismissCutoffAlert()" class="text-[11px] font-semibold text-amber-800 hover:text-amber-950 underline shrink-0">
+      <button onclick="dismissCutoffAlert()" class="text-[11px] font-bold text-amber-800 hover:text-amber-950 underline shrink-0">
         รับทราบค่าา
       </button>
     </div>
   </div>
 
-  <header class="bg-white/90 backdrop-blur-xl border-b border-[#E5EAE7] sticky top-0 z-20">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 shrink-0">
-        <span class="w-6 h-6 rounded-lg bg-emerald-50 border border-emerald-200/80 text-[#00A950] flex items-center justify-center live-dot">
-          <svg class="ico-sm"><use href="#i-flame"/></svg>
-        </span>
-        <span class="text-sm font-bold tracking-tight text-slate-900">ไก่หยุด</span>
-        <span id="versionTag" class="text-[11px] text-slate-400 font-normal num-tab"></span>
+  <!-- Sleek Glass Header -->
+  <header class="bg-white/80 backdrop-blur-2xl border-b border-[#E2EAE5]/80 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#00C853] to-[#007A3B] text-white flex items-center justify-center shadow-md shadow-emerald-600/25 live-dot">
+          <svg class="ico"><use href="#i-flame"/></svg>
+        </div>
+        <div class="flex flex-col leading-none">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900">ไก่หยุด</span>
+            <span id="versionTag" class="px-1.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/70 text-[10px] font-semibold text-[#007A3B] num-tab"></span>
+          </div>
+          <span class="text-[10px] text-slate-400 font-medium mt-0.5 hidden sm:block">ตัวแม่คุมกะ & ประเมินรายรับ</span>
+        </div>
       </div>
 
-      <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar">
-        <button id="headerUpdateBtn" onclick="openUpdatePopup()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-[#007A3B] hover:bg-emerald-50 rounded-lg transition shrink-0" title="เช็กเวอร์ชันจากเซิร์ฟเวอร์ & ล้างแคช">
-          <svg class="ico-sm text-[#00A950]"><use href="#i-refresh"/></svg>
-          <span>อัปเดต</span>
-        </button>
-        <button id="backupBtn" onclick="backupDataJSON(this)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition shrink-0" title="เซฟไฟล์สำรองเก็บไว้">
-          <svg class="ico-sm"><use href="#i-download"/></svg>
-          <span>เซฟสำรอง</span>
-        </button>
-        <button id="restoreBtn" onclick="triggerRestoreFile(this)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition shrink-0" title="ดึงไฟล์เก่ากลับมา">
-          <svg class="ico-sm"><use href="#i-upload"/></svg>
-          <span>ดึงไฟล์</span>
-        </button>
-        <button id="csvBtn" onclick="exportCSV(this)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-lg transition shrink-0">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+        <div class="flex items-center gap-0.5 p-1 rounded-2xl bg-slate-100/80 border border-slate-200/60">
+          <button id="headerUpdateBtn" onclick="openUpdatePopup()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-[#007A3B] hover:bg-white rounded-xl transition shrink-0" title="เช็กเวอร์ชัน & ล้างแคช">
+            <svg class="ico-sm text-[#00A950]"><use href="#i-refresh"/></svg>
+            <span class="hidden md:inline">อัปเดต</span>
+          </button>
+          <button id="backupBtn" onclick="backupDataJSON(this)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white rounded-xl transition shrink-0" title="เซฟไฟล์สำรองเก็บไว้">
+            <svg class="ico-sm"><use href="#i-download"/></svg>
+            <span class="hidden sm:inline">สำรอง</span>
+          </button>
+          <button id="restoreBtn" onclick="triggerRestoreFile(this)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white rounded-xl transition shrink-0" title="ดึงไฟล์เก่ากลับมา">
+            <svg class="ico-sm"><use href="#i-upload"/></svg>
+            <span class="hidden sm:inline">ดึงไฟล์</span>
+          </button>
+        </div>
+        <button id="csvBtn" onclick="exportCSV(this)" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#00A950] to-[#008A41] hover:from-[#009948] hover:to-[#007A3B] rounded-2xl transition shadow-md shadow-emerald-600/20 shrink-0">
           <svg class="ico-sm"><use href="#i-sheet"/></svg>
-          <span>CSV ปังๆ</span>
+          <span>CSV</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 space-y-4">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
 
+    <!-- Cycle Selector & Desktop Segmented Control -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="flex items-center gap-2">
-        <button onclick="changeCycle(-1)" class="w-9 h-9 rounded-xl border border-[#E5EAE7] bg-white hover:bg-emerald-50 text-slate-700 flex items-center justify-center transition shadow-sm" title="รอบก่อนหน้า (ปุ่ม [)">‹</button>
-        <button onclick="changeCycle(1)" class="w-9 h-9 rounded-xl border border-[#E5EAE7] bg-white hover:bg-emerald-50 text-slate-700 flex items-center justify-center transition shadow-sm" title="รอบถัดไป (ปุ่ม ])">›</button>
-        <h2 class="text-sm sm:text-base font-semibold tracking-tight text-slate-900 ml-1 num-tab" id="cycleTitle">รอบตัดยอด</h2>
-        <button onclick="goTodayCycle()" class="px-2.5 py-1 text-[11px] font-semibold text-[#007A3B] hover:bg-emerald-50 rounded-lg transition">วันนี้เลยแม่</button>
+      <div class="inline-flex items-center gap-1.5 p-1.5 rounded-2xl bg-white/90 border border-[#E2EAE5] shadow-sm self-start sm:self-auto">
+        <button onclick="changeCycle(-1)" class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-[#007A3B] flex items-center justify-center transition font-bold" title="รอบก่อนหน้า (ปุ่ม [)">‹</button>
+        <div class="px-2.5 text-center">
+          <h2 class="text-xs sm:text-sm font-bold tracking-tight text-slate-900 num-tab" id="cycleTitle">รอบตัดยอด</h2>
+        </div>
+        <button onclick="changeCycle(1)" class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-[#007A3B] flex items-center justify-center transition font-bold" title="รอบถัดไป (ปุ่ม ])">›</button>
+        <div class="h-4 w-px bg-slate-200 mx-0.5"></div>
+        <button onclick="goTodayCycle()" class="px-3 py-1.5 text-[11px] font-bold text-[#007A3B] bg-emerald-50/80 hover:bg-emerald-100 rounded-xl transition">วันนี้</button>
       </div>
 
-      <div class="hidden sm:inline-flex p-1 rounded-xl bg-white border border-[#E5EAE7] self-start sm:self-auto shadow-sm" role="tablist">
-        <button id="tabOverview" role="tab" aria-selected="true" onclick="switchCategory('overview')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#00A950] text-white transition">
+      <div class="hidden sm:inline-flex p-1.5 rounded-2xl bg-white/90 border border-[#E2EAE5] shadow-sm self-start sm:self-auto" role="tablist">
+        <button id="tabOverview" role="tab" aria-selected="true" onclick="switchCategory('overview')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#00A950] text-white shadow-sm shadow-emerald-600/20 transition">
           <svg class="ico-sm"><use href="#i-wallet"/></svg>
-          <span>ภาพรวม & รายรับจึ้งๆ</span>
+          <span>ภาพรวม & รายรับ</span>
         </button>
-        <button id="tabCalendar" role="tab" aria-selected="false" onclick="switchCategory('calendar')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+        <button id="tabCalendar" role="tab" aria-selected="false" onclick="switchCategory('calendar')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
           <svg class="ico-sm"><use href="#i-calendar"/></svg>
           <span>ปฏิทินคุมกะ</span>
         </button>
       </div>
     </div>
 
+    <!-- SECTION: OVERVIEW (BENTO DASHBOARD) -->
     <section id="sectionOverview" class="space-y-4">
-      <div class="k-surface-card rounded-3xl overflow-hidden">
-        <div class="k-hero-card p-5 sm:p-7 text-white">
-          <div class="pointer-events-none absolute -top-20 -right-16 w-60 h-60 rounded-full bg-white/15 blur-2xl"></div>
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 relative">
+      <!-- Hero Net Pay Card -->
+      <div class="k-hero-card rounded-[28px] p-6 sm:p-8 text-white">
+        <div class="pointer-events-none absolute -top-24 -right-16 w-72 h-72 rounded-full bg-white/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-16 w-60 h-60 rounded-full bg-emerald-950/30 blur-2xl"></div>
+
+        <div class="relative flex flex-col gap-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
             <div>
-              <div class="flex items-center gap-2 text-xs text-emerald-50/95">
-                <svg class="ico-sm text-emerald-100"><use href="#i-sparkles"/></svg>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[11px] font-medium text-emerald-50">
+                <svg class="ico-sm text-emerald-200"><use href="#i-sparkles"/></svg>
                 <span>รายรับสุทธิตัวแม่ (ประมาณการ)</span>
-                <span>•</span>
-                <span id="cycleBadge" class="font-medium text-white num-tab"></span>
+                <span class="opacity-60">•</span>
+                <span id="cycleBadge" class="font-bold text-white num-tab"></span>
               </div>
-              <div class="flex items-baseline gap-1.5 mt-1.5 num-tab">
-                <span class="text-xl sm:text-2xl font-light text-emerald-100">฿</span>
-                <span class="text-4xl sm:text-5xl font-bold tracking-tight text-white" id="netPayDisplay">0.00</span>
+              <div class="flex items-baseline gap-2 mt-3 num-tab">
+                <span class="text-2xl sm:text-3xl font-light text-emerald-100/90">฿</span>
+                <span class="text-5xl sm:text-6xl font-extrabold tracking-tight text-white drop-shadow-sm" id="netPayDisplay">0.00</span>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 text-xs num-tab">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-white"><svg class="ico-sm"><use href="#i-sun"/></svg>ลุยงาน <strong class="font-semibold" id="workDaysCount">0 วัน</strong></span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-white"><svg class="ico-sm"><use href="#i-moon"/></svg>ปิดร้าน <strong class="font-semibold" id="closeShiftCount">0 กะ</strong></span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-white"><svg class="ico-sm"><use href="#i-zap"/></svg>OT <strong class="font-semibold" id="otHoursCount">0 ชม.</strong></span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/15 text-emerald-50"><svg class="ico-sm"><use href="#i-feather"/></svg>หยุดปกติ <strong class="font-semibold" id="offDaysCount">0 วัน</strong></span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-300/25 text-amber-100"><svg class="ico-sm"><use href="#i-star"/></svg>หยุดพิเศษ Ex <strong class="font-semibold" id="exDaysCount">0 วัน</strong></span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/15 text-emerald-50"><svg class="ico-sm"><use href="#i-heart"/></svg>ป่วย <strong class="font-semibold" id="sickDaysCount">0 วัน</strong></span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/15 text-emerald-50"><svg class="ico-sm"><use href="#i-briefcase"/></svg>ลากิจ <strong class="font-semibold" id="personalDaysCount">0 วัน</strong></span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/35 text-white"><svg class="ico-sm"><use href="#i-minus-circle"/></svg>ไม่รับเงิน <strong class="font-semibold" id="unpaidDaysCount">0 วัน</strong></span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/15 text-emerald-50"><svg class="ico-sm"><use href="#i-calendar"/></svg>ว่าง <strong class="font-semibold" id="missingDaysCount">0 วัน</strong></span>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="switchCategory('calendar')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-[#007A3B] text-xs font-bold hover:bg-emerald-50 transition shadow-lg shadow-emerald-950/20">
+                <svg class="ico-sm"><use href="#i-calendar"/></svg>
+                <span>ไปลงกะในปฏิทิน →</span>
+              </button>
+              <button id="copySummaryBtn" onclick="copyCycleSummary(this)" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-semibold transition">
+                <svg class="ico-sm"><use href="#i-copy"/></svg>
+                <span>ก๊อปสรุป</span>
+              </button>
             </div>
           </div>
+
+          <!-- Clean Bento Pill Strip -->
+          <div class="pt-4 border-t border-white/15 flex flex-wrap items-center gap-2 text-xs num-tab">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-sm text-white"><svg class="ico-sm text-amber-200"><use href="#i-sun"/></svg>ลุยงาน <strong class="font-bold" id="workDaysCount">0 วัน</strong></span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-sm text-white"><svg class="ico-sm text-violet-200"><use href="#i-moon"/></svg>ปิดร้าน <strong class="font-bold" id="closeShiftCount">0 กะ</strong></span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-sm text-white"><svg class="ico-sm text-emerald-200"><use href="#i-zap"/></svg>OT <strong class="font-bold" id="otHoursCount">0 ชม.</strong></span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/20 text-emerald-50"><svg class="ico-sm"><use href="#i-feather"/></svg>หยุด <strong class="font-bold" id="offDaysCount">0 วัน</strong></span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-300/25 text-amber-50"><svg class="ico-sm"><use href="#i-star"/></svg>Ex <strong class="font-bold" id="exDaysCount">0 วัน</strong></span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/20 text-emerald-50"><svg class="ico-sm"><use href="#i-heart"/></svg>ป่วย <strong class="font-bold" id="sickDaysCount">0 วัน</strong></span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/20 text-emerald-50"><svg class="ico-sm"><use href="#i-briefcase"/></svg>ลากิจ <strong class="font-bold" id="personalDaysCount">0 วัน</strong></span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/40 text-white"><svg class="ico-sm"><use href="#i-minus-circle"/></svg>ไม่รับเงิน <strong class="font-bold" id="unpaidDaysCount">0 วัน</strong></span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/20 text-emerald-50/90"><svg class="ico-sm"><use href="#i-calendar"/></svg>ว่าง <strong class="font-bold" id="missingDaysCount">0 วัน</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Bento Metric Tiles -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-xs">
+        <div class="stat-tile rounded-[22px] p-4 sm:p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500 text-[11px] font-medium">ฐานเงินเดือน</span>
+            <span class="tile-badge w-8 h-8 rounded-2xl bg-emerald-50 text-[#00A950] flex items-center justify-center border border-emerald-100"><svg class="ico"><use href="#i-wallet"/></svg></span>
+          </div>
+          <div class="text-lg sm:text-xl font-extrabold text-slate-900 mt-2 num-tab" id="baseSalaryDisplay">฿15,000</div>
+          <div class="text-[11px] text-slate-400 mt-0.5 num-tab" id="hourlyRateHint">62.50 ฿/ชม.</div>
         </div>
 
-        <div class="p-5 sm:p-7 space-y-6">
-          <div class="space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 num-tab">
-              <span id="cycleCompletionText">ลงกะแล้ว 0 / 31 วัน</span>
-              <span id="deductionSummaryText">โดนหักรวม ฿0</span>
+        <div class="stat-tile rounded-[22px] p-4 sm:p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500 text-[11px] font-medium">ค่าข้าวนัวๆ</span>
+            <span class="tile-badge w-8 h-8 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100"><svg class="ico"><use href="#i-bowl"/></svg></span>
+          </div>
+          <div class="text-lg sm:text-xl font-extrabold text-slate-900 mt-2 num-tab" id="mealTotalDisplay">฿0</div>
+          <div class="text-[11px] text-slate-400 mt-0.5 num-tab" id="mealHint">0 วัน × 50฿</div>
+        </div>
+
+        <div class="stat-tile rounded-[22px] p-4 sm:p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500 text-[11px] font-medium">ค่าปิดร้าน (OP)</span>
+            <span class="tile-badge w-8 h-8 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center border border-violet-100"><svg class="ico"><use href="#i-moon"/></svg></span>
+          </div>
+          <div class="text-lg sm:text-xl font-extrabold text-violet-700 mt-2 num-tab" id="closeBonusDisplay">฿0</div>
+          <div class="text-[11px] text-slate-400 mt-0.5 num-tab" id="closeHint">0 กะ × 50฿</div>
+        </div>
+
+        <div class="stat-tile rounded-[22px] p-4 sm:p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500 text-[11px] font-medium">ค่า OT ตัวตึง</span>
+            <span class="tile-badge w-8 h-8 rounded-2xl bg-emerald-50 text-[#007A3B] flex items-center justify-center border border-emerald-200/60"><svg class="ico"><use href="#i-zap"/></svg></span>
+          </div>
+          <div class="text-lg sm:text-xl font-extrabold text-[#007A3B] mt-2 num-tab" id="otTotalDisplay">฿0</div>
+          <div class="text-[11px] text-slate-400 mt-0.5 num-tab" id="otBreakdownHint">ยังไม่มี OT</div>
+        </div>
+      </div>
+
+      <!-- Bottom Split Bento: Progress & Deductions vs Actual Payslip -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
+        <div class="lg:col-span-7 k-surface-card rounded-[24px] p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs num-tab">
+              <span class="font-bold text-slate-800" id="cycleCompletionText">ลงกะแล้ว 0 / 31 วัน</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600 font-semibold text-[11px]" id="deductionSummaryText">โดนหักรวม ฿0</span>
             </div>
-            <div class="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden flex p-0.5">
+            <div class="h-3 w-full rounded-full bg-slate-100 overflow-hidden flex p-0.5">
               <div id="barNet" class="bg-gradient-to-r from-[#00A950] to-emerald-400 rounded-l-full transition-all duration-500" style="width: 85%"></div>
               <div id="barDeduct" class="bg-rose-400 rounded-r-full transition-all duration-500" style="width: 15%"></div>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            <div class="stat-tile bg-[#F8FAF9] border border-[#E5EAE7] rounded-2xl p-4">
-              <div class="flex items-center justify-between">
-                <span class="text-slate-500 text-[11px]">ฐานเงินเดือน</span>
-                <span class="tile-badge w-7 h-7 rounded-xl bg-emerald-50 text-[#00A950] flex items-center justify-center"><svg class="ico"><use href="#i-wallet"/></svg></span>
-              </div>
-              <div class="text-base font-bold text-slate-900 mt-1.5 num-tab" id="baseSalaryDisplay">฿15,000</div>
-              <div class="text-[11px] text-slate-400 mt-0.5 num-tab" id="hourlyRateHint">62.50 ฿/ชม.</div>
-            </div>
-            <div class="stat-tile bg-[#F8FAF9] border border-[#E5EAE7] rounded-2xl p-4">
-              <div class="flex items-center justify-between">
-                <span class="text-slate-500 text-[11px]">ค่าข้าวนัวๆ</span>
-                <span class="tile-badge w-7 h-7 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><svg class="ico"><use href="#i-bowl"/></svg></span>
-              </div>
-              <div class="text-base font-bold text-slate-900 mt-1.5 num-tab" id="mealTotalDisplay">฿0</div>
-              <div class="text-[11px] text-slate-400 mt-0.5 num-tab" id="mealHint">0 วัน × 50฿</div>
-            </div>
-            <div class="stat-tile bg-[#F8FAF9] border border-[#E5EAE7] rounded-2xl p-4">
-              <div class="flex items-center justify-between">
-                <span class="text-slate-500 text-[11px]">ค่าปิดร้าน (OP)</span>
-                <span class="tile-badge w-7 h-7 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center"><svg class="ico"><use href="#i-moon"/></svg></span>
-              </div>
-              <div class="text-base font-bold text-violet-700 mt-1.5 num-tab" id="closeBonusDisplay">฿0</div>
-              <div class="text-[11px] text-slate-400 mt-0.5 num-tab" id="closeHint">0 กะ × 50฿</div>
-            </div>
-            <div class="stat-tile bg-[#F8FAF9] border border-[#E5EAE7] rounded-2xl p-4">
-              <div class="flex items-center justify-between">
-                <span class="text-slate-500 text-[11px]">ค่า OT ตัวตึง</span>
-                <span class="tile-badge w-7 h-7 rounded-xl bg-teal-50 text-[#007A3B] flex items-center justify-center"><svg class="ico"><use href="#i-zap"/></svg></span>
-              </div>
-              <div class="text-base font-bold text-[#007A3B] mt-1.5 num-tab" id="otTotalDisplay">฿0</div>
-              <div class="text-[11px] text-slate-400 mt-0.5 num-tab" id="otBreakdownHint">ไม่มี OT</div>
-            </div>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 border-t border-[#E5EAE7] text-xs text-slate-500 num-tab">
+            <span class="inline-flex items-center gap-1.5"><svg class="ico-sm text-rose-500"><use href="#i-shield"/></svg>ประกันสังคม <strong class="text-rose-600 font-bold" id="ssoDisplay">-฿845</strong></span>
+            <span>กองทุนสำรองฯ <strong class="text-rose-600 font-bold" id="pvdDisplay">-฿0</strong></span>
+            <span id="otherDeductionWrap" class="hidden">หักขาดงาน/อื่น ๆ <strong class="text-rose-600 font-bold" id="otherDeductionDisplay">-฿0</strong></span>
+            <span id="unpaidDeductionWrap" class="hidden">หยุดไม่รับเงิน <strong class="text-rose-600 font-bold" id="unpaidDeductionDisplay">-฿0</strong></span>
           </div>
+        </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#E5EAE7] text-xs">
-            <div class="flex flex-wrap items-center gap-4 text-slate-500 num-tab">
-              <span class="inline-flex items-center gap-1.5"><svg class="ico-sm text-rose-500"><use href="#i-shield"/></svg>ประกันสังคม <strong class="text-rose-600 font-semibold" id="ssoDisplay">-฿845</strong></span>
-              <span>กองทุนสำรองฯ <strong class="text-rose-600 font-semibold" id="pvdDisplay">-฿0</strong></span>
-              <span id="otherDeductionWrap" class="hidden">หักขาดงาน/อื่น ๆ <strong class="text-rose-600 font-semibold" id="otherDeductionDisplay">-฿0</strong></span>
-              <span id="unpaidDeductionWrap" class="hidden">หยุดไม่รับเงิน <strong class="text-rose-600 font-semibold" id="unpaidDeductionDisplay">-฿0</strong></span>
+        <div class="lg:col-span-5 k-surface-card rounded-[24px] p-5 flex flex-col justify-between gap-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-bold text-slate-900">เช็กเทียบสลิปเข้าจริง</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">กรอกยอดเงินเข้าเพื่อเทียบส่วนต่างอัตโนมัติ</p>
             </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-slate-500">สลิปเข้าจริง:</span>
-              <input type="number" id="actualPayslipInput" min="0" step="0.01" oninput="updatePayslipDiff()" placeholder="กรอกยอดเข้าจริง" class="w-32 rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-900 bg-white focus:outline-none focus:border-[#00A950] num-tab">
-              <span id="payslipDiffDisplay" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500 text-[11px] num-tab">รอแม่กรอก</span>
-            </div>
+            <span id="payslipDiffDisplay" class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-500 text-[11px] font-semibold num-tab">รอแม่กรอก</span>
           </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <button onclick="openSettings()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-medium transition">
-                <svg class="ico-sm"><use href="#i-sliders"/></svg>
-                <span>ตั้งเรตเงินเดือน</span>
-              </button>
-              <button id="copySummaryBtn" onclick="copyCycleSummary(this)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-medium transition">
-                <svg class="ico-sm"><use href="#i-copy"/></svg>
-                <span>ก๊อปสรุปส่งกลุ่ม</span>
-              </button>
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-semibold">฿</span>
+              <input type="number" id="actualPayslipInput" min="0" step="0.01" oninput="updatePayslipDiff()" placeholder="กรอกยอดเข้าจริง" class="w-full rounded-2xl border border-slate-200 pl-7 pr-3.5 py-2.5 text-xs font-semibold text-slate-900 bg-[#F8FAF9] focus:bg-white focus:outline-none focus:border-[#00A950] num-tab transition">
             </div>
-            <button onclick="switchCategory('calendar')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#00A950] text-white text-xs font-semibold hover:bg-[#008F44] transition shadow-md shadow-emerald-600/25">
-              <svg class="ico-sm"><use href="#i-calendar"/></svg>
-              <span>ไปลุยปฏิทินกะงาน →</span>
+            <button onclick="openSettings()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-200 text-slate-700 hover:text-[#007A3B] text-xs font-semibold transition shrink-0">
+              <svg class="ico-sm"><use href="#i-sliders"/></svg>
+              <span>ตั้งเรต</span>
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="sectionCalendar" class="hidden k-surface-card rounded-3xl overflow-hidden">
-      <div class="px-4 sm:px-5 py-3.5 border-b border-[#E5EAE7] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F9FBFA]">
+    <!-- SECTION: CALENDAR (FLOATING CARDS GRID) -->
+    <section id="sectionCalendar" class="hidden k-surface-card rounded-[28px] overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-[#E5EAE7] flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-[#F9FCFA]">
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openQuickFillModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl transition shadow-sm">
+          <button onclick="openQuickFillModal()" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#00A950] hover:bg-[#008F44] rounded-2xl transition shadow-md shadow-emerald-600/20">
             <svg class="ico-sm"><use href="#i-sparkles"/></svg>
             <span>รัวกะด่วน</span>
           </button>
-          <button id="copyPrevBtn" onclick="copyPreviousCycle(this)" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition">
+          <button id="copyPrevBtn" onclick="copyPreviousCycle(this)" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-2xl transition">
             <svg class="ico-sm"><use href="#i-copy"/></svg>
             <span>ก๊อปรอบก่อนมาแปะ</span>
           </button>
-          <button id="filterMissingBtn" onclick="toggleMissingFilter()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition">
+          <button id="filterMissingBtn" onclick="toggleMissingFilter()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-2xl transition">
             <svg class="ico-sm"><use href="#i-filter"/></svg>
             <span>ส่องวันยังว่าง</span>
           </button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
-          <span class="inline-flex items-center gap-1"><svg class="ico-sm text-amber-500"><use href="#i-sun"/></svg>เช้า</span>
-          <span class="inline-flex items-center gap-1"><svg class="ico-sm text-sky-500"><use href="#i-clock"/></svg>กลาง</span>
-          <span class="inline-flex items-center gap-1"><svg class="ico-sm text-violet-500"><use href="#i-moon"/></svg>ปิด (+50)</span>
-          <span class="inline-flex items-center gap-1"><svg class="ico-sm text-amber-600"><use href="#i-star"/></svg>หยุดพิเศษ Ex</span>
-          <span class="inline-flex items-center gap-1"><svg class="ico-sm text-rose-500"><use href="#i-heart"/></svg>ป่วย</span>
-          <span class="inline-flex items-center gap-1"><svg class="ico-sm text-indigo-500"><use href="#i-briefcase"/></svg>ลากิจ</span>
-          <span class="inline-flex items-center gap-1"><svg class="ico-sm text-red-600"><use href="#i-minus-circle"/></svg>ไม่รับเงิน</span>
-          <span class="inline-flex items-center gap-1"><svg class="ico-sm text-slate-500"><use href="#i-feather"/></svg>ไก่หยุด</span>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-medium text-slate-600">
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>เช้า</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400"></span>กลาง</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-violet-500"></span>ปิด (+50)</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-600"></span>Ex</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>ป่วย</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-indigo-500"></span>ลากิจ</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-600"></span>ไม่รับเงิน</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-400"></span>ไก่หยุด</span>
         </div>
       </div>
 
-      <div id="calendarWeekdayHeader" class="hidden lg:grid grid-cols-7 border-b border-[#E5EAE7] bg-[#F3F6F4] text-center text-[11px] font-semibold text-slate-500">
-        <div class="py-2.5 text-rose-600">อา.</div>
-        <div class="py-2.5">จ.</div>
-        <div class="py-2.5">อ.</div>
-        <div class="py-2.5">พ.</div>
-        <div class="py-2.5">พฤ.</div>
-        <div class="py-2.5">ศ.</div>
-        <div class="py-2.5 text-emerald-700">ส.</div>
+      <div id="calendarWeekdayHeader" class="hidden lg:grid grid-cols-7 gap-2 px-4 pt-3 pb-1.5 bg-[#F4F8F6] text-center text-[11px] font-bold text-slate-500">
+        <div class="py-1.5 text-rose-500">อา.</div>
+        <div class="py-1.5">จ.</div>
+        <div class="py-1.5">อ.</div>
+        <div class="py-1.5">พ.</div>
+        <div class="py-1.5">พฤ.</div>
+        <div class="py-1.5">ศ.</div>
+        <div class="py-1.5 text-[#007A3B]">ส.</div>
       </div>
 
-      <div id="calendarGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 divide-y divide-x divide-[#E5EAE7]"></div>
+      <div id="calendarGrid" class="p-3 sm:p-4 bg-[#F4F8F6] grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-2"></div>
     </section>
   </main>
 
-  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-xl border-t border-[#E5EAE7] px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] grid grid-cols-4 gap-1 shadow-[0_-6px_20px_-10px_rgba(17,24,39,0.12)]">
-    <button id="mNavOverview" onclick="switchCategory('overview')" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-semibold text-[#007A3B] bg-emerald-50"><svg class="ico-sm"><use href="#i-wallet"/></svg><span>ภาพรวม</span></button>
-    <button id="mNavCalendar" onclick="switchCategory('calendar')" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-medium text-slate-500"><svg class="ico-sm"><use href="#i-calendar"/></svg><span>ปฏิทิน</span></button>
-    <button onclick="openQuickFillModal()" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-semibold text-[#00A950]"><svg class="ico-sm"><use href="#i-sparkles"/></svg><span>รัวกะ</span></button>
-    <button onclick="openSettings()" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-medium text-slate-500"><svg class="ico-sm"><use href="#i-sliders"/></svg><span>ตั้งเรต</span></button>
-  </nav>
+  <!-- Floating Glass Mobile Dock -->
+  <div class="sm:hidden fixed bottom-3 inset-x-4 z-30 pb-[env(safe-area-inset-bottom)]">
+    <nav class="floating-dock rounded-[26px] p-1.5 grid grid-cols-4 gap-1">
+      <button id="mNavOverview" onclick="switchCategory('overview')" class="flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-bold text-white bg-[#00A950] shadow-md shadow-emerald-600/25"><svg class="ico-sm"><use href="#i-wallet"/></svg><span>ภาพรวม</span></button>
+      <button id="mNavCalendar" onclick="switchCategory('calendar')" class="flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500"><svg class="ico-sm"><use href="#i-calendar"/></svg><span>ปฏิทิน</span></button>
+      <button onclick="openQuickFillModal()" class="flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-bold text-[#00A950]"><svg class="ico-sm"><use href="#i-sparkles"/></svg><span>รัวกะ</span></button>
+      <button onclick="openSettings()" class="flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500"><svg class="ico-sm"><use href="#i-sliders"/></svg><span>ตั้งเรต</span></button>
+    </nav>
+  </div>
 
-  <div id="toastContainer" class="fixed bottom-20 sm:bottom-6 right-4 z-50 flex flex-col gap-2 max-w-sm" aria-live="polite"></div>
+  <div id="toastContainer" class="fixed bottom-24 sm:bottom-6 right-4 z-50 flex flex-col gap-2 max-w-sm" aria-live="polite"></div>
 
   <!-- Modals -->
   <div id="updatePopupModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeUpdatePopup()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="modal-sheet bg-white rounded-2xl w-full max-w-sm shadow-2xl border border-[#E5EAE7] animate-pop overflow-hidden">
-      <div class="modal-body-scroll p-5 space-y-2.5">
-        <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-lg bg-emerald-50 text-[#00A950] flex items-center justify-center"><svg class="ico-sm"><use href="#i-refresh"/></svg></span>
-          <h3 id="updatePopupTitle" class="text-sm font-semibold text-slate-900">อัปเดตความปัง & ล้างแคช</h3>
+    <div class="modal-sheet bg-white rounded-[26px] w-full max-w-sm shadow-2xl border border-[#E5EAE7] animate-pop overflow-hidden">
+      <div class="modal-body-scroll p-6 space-y-2.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-emerald-50 text-[#00A950] flex items-center justify-center"><svg class="ico"><use href="#i-refresh"/></svg></span>
+          <h3 id="updatePopupTitle" class="text-sm font-bold text-slate-900">อัปเดตความปัง & ล้างแคช</h3>
         </div>
         <p id="updatePopupMessage" class="text-xs text-slate-600 leading-relaxed">
           กำลังเช็กเวอร์ชันล่าสุดจากเซิร์ฟเวอร์ให้แม่...
         </p>
       </div>
-      <div class="px-5 py-3 bg-[#F8FAF9] border-t border-[#E5EAE7] flex justify-end gap-2">
-        <button id="updateCancelBtn" onclick="closeUpdatePopup()" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition">ไว้ก่อนแม่</button>
-        <button id="updateConfirmBtn" onclick="applyAppUpdate(this)" class="px-4 py-2 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl transition">จัดเลย!</button>
+      <div class="px-5 py-3.5 bg-[#F8FAF9] border-t border-[#E5EAE7] flex justify-end gap-2">
+        <button id="updateCancelBtn" onclick="closeUpdatePopup()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition">ไว้ก่อนแม่</button>
+        <button id="updateConfirmBtn" onclick="applyAppUpdate(this)" class="px-4 py-2 text-xs font-bold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl transition shadow-sm">จัดเลย!</button>
       </div>
     </div>
   </div>
 
   <div id="quickFillModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeQuickFillModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="modal-sheet bg-white rounded-2xl w-full max-w-md shadow-2xl border border-[#E5EAE7] animate-pop overflow-hidden">
+    <div class="modal-sheet bg-white rounded-[28px] w-full max-w-md shadow-2xl border border-[#E5EAE7] animate-pop overflow-hidden">
       <div class="px-5 py-4 border-b border-[#E5EAE7] flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-xl bg-emerald-50 text-[#00A950] flex items-center justify-center"><svg class="ico"><use href="#i-sparkles"/></svg></span>
+          <span class="w-9 h-9 rounded-2xl bg-emerald-50 text-[#00A950] flex items-center justify-center"><svg class="ico"><use href="#i-sparkles"/></svg></span>
           <div>
-            <h3 class="text-sm font-semibold text-slate-900">รัวกะด่วนแบบตัวแม่</h3>
+            <h3 class="text-sm font-bold text-slate-900">รัวกะด่วนแบบตัวแม่</h3>
             <p class="text-[11px] text-slate-500">จิ้มวันในสัปดาห์หรือช่วงวัน แล้วลงทีเดียวจบๆ</p>
           </div>
         </div>
-        <button onclick="closeQuickFillModal()" class="px-2.5 py-1 text-slate-400 hover:text-slate-800 rounded-lg hover:bg-slate-100" aria-label="ปิด">✕</button>
+        <button onclick="closeQuickFillModal()" class="px-2.5 py-1 text-slate-400 hover:text-slate-800 rounded-xl hover:bg-slate-100" aria-label="ปิด">✕</button>
       </div>
       <div class="modal-body-scroll p-5 space-y-4 text-xs">
         <div>
-          <label class="block font-medium text-slate-700 mb-1.5">เลือกกะที่จะฟาด</label>
-          <select id="qfType" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 bg-white text-slate-900 focus:outline-none focus:border-[#00A950]">
+          <label class="block font-semibold text-slate-700 mb-1.5">เลือกกะที่จะฟาด</label>
+          <select id="qfType" class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 bg-[#F8FAF9] focus:bg-white text-slate-900 focus:outline-none focus:border-[#00A950]">
             <option value="morning">กะเช้าสดใส (08:00 - 17:00)</option>
             <option value="morning_9">กะเช้าสายชิล (09:00 - 18:00)</option>
             <option value="mid_10">กะกลางกรุบ (10:00 - 19:00)</option>
@@ -634,25 +698,25 @@
           </select>
         </div>
         <div>
-          <label class="block font-medium text-slate-700 mb-1.5">จิ้มวันในสัปดาห์ (ในรอบนี้)</label>
+          <label class="block font-semibold text-slate-700 mb-1.5">จิ้มวันในสัปดาห์ (ในรอบนี้)</label>
           <div class="grid grid-cols-7 gap-1.5 text-center" id="qfWeekdays">
-            <button type="button" data-day="0" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-medium">อา</button>
-            <button type="button" data-day="1" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-medium">จ</button>
-            <button type="button" data-day="2" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-medium">อ</button>
-            <button type="button" data-day="3" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-medium">พ</button>
-            <button type="button" data-day="4" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-medium">พฤ</button>
-            <button type="button" data-day="5" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-medium">ศ</button>
-            <button type="button" data-day="6" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-medium">ส</button>
+            <button type="button" data-day="0" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-semibold">อา</button>
+            <button type="button" data-day="1" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-semibold">จ</button>
+            <button type="button" data-day="2" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-semibold">อ</button>
+            <button type="button" data-day="3" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-semibold">พ</button>
+            <button type="button" data-day="4" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-semibold">พฤ</button>
+            <button type="button" data-day="5" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-semibold">ศ</button>
+            <button type="button" data-day="6" onclick="toggleWeekdayBtn(this)" class="qf-wd py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-semibold">ส</button>
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-[#E5EAE7]">
           <div>
             <label class="block text-[11px] text-slate-500 mb-1">หรือเริ่มช่วงวันที่</label>
-            <input type="date" id="qfStartDate" class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-2.5 py-2 text-xs num-tab">
+            <input type="date" id="qfStartDate" class="w-full rounded-2xl border border-slate-200 bg-[#F8FAF9] text-slate-900 px-3 py-2 text-xs num-tab">
           </div>
           <div>
             <label class="block text-[11px] text-slate-500 mb-1">ถึงวันที่</label>
-            <input type="date" id="qfEndDate" class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-2.5 py-2 text-xs num-tab">
+            <input type="date" id="qfEndDate" class="w-full rounded-2xl border border-slate-200 bg-[#F8FAF9] text-slate-900 px-3 py-2 text-xs num-tab">
           </div>
         </div>
         <label class="flex items-center gap-2.5 text-slate-700 cursor-pointer py-1">
@@ -660,84 +724,84 @@
           <span>ทับวันเก่าที่เคยลงไว้ด้วยเลยแม่</span>
         </label>
       </div>
-      <div class="px-5 py-3 bg-[#F8FAF9] border-t border-[#E5EAE7] flex justify-end gap-2">
-        <button onclick="closeQuickFillModal()" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-xl">ยกเลิก</button>
-        <button id="qfSubmitBtn" onclick="applyQuickFill(this)" class="px-4 py-2 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl">ฟาดกะเลย!</button>
+      <div class="px-5 py-3.5 bg-[#F8FAF9] border-t border-[#E5EAE7] flex justify-end gap-2">
+        <button onclick="closeQuickFillModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">ยกเลิก</button>
+        <button id="qfSubmitBtn" onclick="applyQuickFill(this)" class="px-5 py-2 text-xs font-bold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl shadow-sm">ฟาดกะเลย!</button>
       </div>
     </div>
   </div>
 
   <div id="shiftModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeShiftModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="modal-sheet bg-white rounded-2xl w-full max-w-md shadow-2xl border border-[#E5EAE7] animate-pop overflow-hidden">
+    <div class="modal-sheet bg-white rounded-[28px] w-full max-w-md shadow-2xl border border-[#E5EAE7] animate-pop overflow-hidden">
       <div class="px-5 py-4 border-b border-[#E5EAE7] flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-xl bg-emerald-50 text-[#00A950] flex items-center justify-center"><svg class="ico"><use href="#i-calendar"/></svg></span>
+          <span class="w-9 h-9 rounded-2xl bg-emerald-50 text-[#00A950] flex items-center justify-center"><svg class="ico"><use href="#i-calendar"/></svg></span>
           <div>
-            <h3 class="text-sm font-semibold text-slate-900 num-tab" id="modalDateTitle">ลงกะวันไหนดีแม่</h3>
+            <h3 class="text-sm font-bold text-slate-900 num-tab" id="modalDateTitle">ลงกะวันไหนดีแม่</h3>
             <p class="text-[11px] text-slate-500">จิ้มเลือกกะแล้วเซฟให้ฉ่ำ</p>
           </div>
         </div>
-        <button onclick="closeShiftModal()" class="px-2.5 py-1 text-slate-400 hover:text-slate-800 rounded-lg hover:bg-slate-100" aria-label="ปิด">✕</button>
+        <button onclick="closeShiftModal()" class="px-2.5 py-1 text-slate-400 hover:text-slate-800 rounded-xl hover:bg-slate-100" aria-label="ปิด">✕</button>
       </div>
       <div class="modal-body-scroll p-5 space-y-4">
         <div>
-          <label class="block text-xs font-medium text-slate-700 mb-2">ฟีลกะวันนี้</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-2">ฟีลกะวันนี้</label>
           <div class="grid grid-cols-2 gap-2" id="shiftTypeButtons">
-            <button type="button" data-type="morning" onclick="selectShiftType('morning')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-amber-500"><use href="#i-sun"/></svg>เช้าสดใส</div>
+            <button type="button" data-type="morning" onclick="selectShiftType('morning')" class="shift-btn py-2.5 px-3 rounded-2xl border text-left transition">
+              <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900"><svg class="ico-sm text-amber-500"><use href="#i-sun"/></svg>เช้าสดใส</div>
               <div class="text-[11px] text-slate-500 mt-0.5 pl-5 num-tab">08:00 / 09:00</div>
             </button>
-            <button type="button" data-type="mid" onclick="selectShiftType('mid')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-sky-500"><use href="#i-clock"/></svg>กลางกรุบ</div>
+            <button type="button" data-type="mid" onclick="selectShiftType('mid')" class="shift-btn py-2.5 px-3 rounded-2xl border text-left transition">
+              <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900"><svg class="ico-sm text-sky-500"><use href="#i-clock"/></svg>กลางกรุบ</div>
               <div class="text-[11px] text-slate-500 mt-0.5 pl-5 num-tab">10:00 - 13:00</div>
             </button>
-            <button type="button" data-type="close" onclick="selectShiftType('close')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-violet-500"><use href="#i-moon"/></svg>ปิดฉ่ำ (+50฿)</div>
+            <button type="button" data-type="close" onclick="selectShiftType('close')" class="shift-btn py-2.5 px-3 rounded-2xl border text-left transition">
+              <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900"><svg class="ico-sm text-violet-500"><use href="#i-moon"/></svg>ปิดฉ่ำ (+50฿)</div>
               <div class="text-[11px] text-slate-500 mt-0.5 pl-5 num-tab">16:00 - 01:00</div>
             </button>
-            <button type="button" data-type="holiday_ex" onclick="selectShiftType('holiday_ex')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-amber-600"><use href="#i-star"/></svg>หยุดพิเศษ Ex</div>
+            <button type="button" data-type="holiday_ex" onclick="selectShiftType('holiday_ex')" class="shift-btn py-2.5 px-3 rounded-2xl border text-left transition">
+              <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900"><svg class="ico-sm text-amber-600"><use href="#i-star"/></svg>หยุดพิเศษ Ex</div>
               <div class="text-[11px] text-amber-700 mt-0.5 pl-5">วันหยุดนักขัตฤกษ์</div>
             </button>
-            <button type="button" data-type="sick" onclick="selectShiftType('sick')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-rose-500"><use href="#i-heart"/></svg>ป่วยขอพัก</div>
+            <button type="button" data-type="sick" onclick="selectShiftType('sick')" class="shift-btn py-2.5 px-3 rounded-2xl border text-left transition">
+              <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900"><svg class="ico-sm text-rose-500"><use href="#i-heart"/></svg>ป่วยขอพัก</div>
               <div class="text-[11px] text-slate-500 mt-0.5 pl-5">มีตังค์ / อดค่าข้าว</div>
             </button>
-            <button type="button" data-type="personal" onclick="selectShiftType('personal')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-indigo-500"><use href="#i-briefcase"/></svg>ลากิจ</div>
+            <button type="button" data-type="personal" onclick="selectShiftType('personal')" class="shift-btn py-2.5 px-3 rounded-2xl border text-left transition">
+              <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900"><svg class="ico-sm text-indigo-500"><use href="#i-briefcase"/></svg>ลากิจ</div>
               <div class="text-[11px] text-slate-500 mt-0.5 pl-5">มีตังค์ / อดค่าข้าว</div>
             </button>
-            <button type="button" data-type="unpaid" onclick="selectShiftType('unpaid')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-red-600"><use href="#i-minus-circle"/></svg>หยุดไม่รับเงิน</div>
+            <button type="button" data-type="unpaid" onclick="selectShiftType('unpaid')" class="shift-btn py-2.5 px-3 rounded-2xl border text-left transition">
+              <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900"><svg class="ico-sm text-red-600"><use href="#i-minus-circle"/></svg>หยุดไม่รับเงิน</div>
               <div class="text-[11px] text-rose-600 mt-0.5 pl-5">ตั้งค่าหักได้ในเรต</div>
             </button>
-            <button type="button" data-type="off" onclick="selectShiftType('off')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-slate-500"><use href="#i-feather"/></svg>ไก่หยุด (OFF)</div>
+            <button type="button" data-type="off" onclick="selectShiftType('off')" class="shift-btn py-2.5 px-3 rounded-2xl border text-left transition">
+              <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900"><svg class="ico-sm text-slate-500"><use href="#i-feather"/></svg>ไก่หยุด (OFF)</div>
             </button>
           </div>
         </div>
         <div id="timeSection">
-          <label class="block text-xs font-medium text-slate-700 mb-1.5">เวลาเข้า-ออก</label>
-          <select id="timeSlotSelect" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs bg-white text-slate-900 focus:outline-none focus:border-[#00A950] num-tab"></select>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">เวลาเข้า-ออก</label>
+          <select id="timeSlotSelect" class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 text-xs bg-[#F8FAF9] focus:bg-white text-slate-900 focus:outline-none focus:border-[#00A950] num-tab"></select>
         </div>
         <div id="allowanceSection" class="space-y-2">
-          <label class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-[#E5EAE7] bg-[#F8FAF9] cursor-pointer">
-            <span class="inline-flex items-center gap-2 text-xs text-slate-800 num-tab"><svg class="ico-sm text-amber-600"><use href="#i-bowl"/></svg>ค่าข้าวนัวๆ (+<span id="modalMealRate">50</span>฿)</span>
+          <label class="flex items-center justify-between px-4 py-3 rounded-2xl border border-[#E5EAE7] bg-[#F8FAF9] cursor-pointer">
+            <span class="inline-flex items-center gap-2 text-xs font-medium text-slate-800 num-tab"><svg class="ico-sm text-amber-600"><use href="#i-bowl"/></svg>ค่าข้าวนัวๆ (+<span id="modalMealRate">50</span>฿)</span>
             <input type="checkbox" id="mealToggle" onchange="updateModalLiveImpact()" class="w-4 h-4 accent-[#00A950] rounded">
           </label>
-          <label class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-[#E5EAE7] bg-[#F8FAF9] cursor-pointer">
-            <span class="inline-flex items-center gap-2 text-xs text-slate-800 num-tab"><svg class="ico-sm text-violet-600"><use href="#i-moon"/></svg>ค่าปิดร้าน / OP (+<span id="modalCloseRate">50</span>฿)</span>
+          <label class="flex items-center justify-between px-4 py-3 rounded-2xl border border-[#E5EAE7] bg-[#F8FAF9] cursor-pointer">
+            <span class="inline-flex items-center gap-2 text-xs font-medium text-slate-800 num-tab"><svg class="ico-sm text-violet-600"><use href="#i-moon"/></svg>ค่าปิดร้าน / OP (+<span id="modalCloseRate">50</span>฿)</span>
             <input type="checkbox" id="closeBonusToggle" onchange="updateModalLiveImpact()" class="w-4 h-4 accent-[#00A950] rounded">
           </label>
         </div>
         <div id="otSection" class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">OT กี่ชม.แม่</label>
-            <input type="number" id="otHoursInput" min="0" step="0.5" value="0" oninput="updateModalLiveImpact()" class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-3 py-2.5 text-xs focus:outline-none focus:border-[#00A950] num-tab">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">OT กี่ชม.แม่</label>
+            <input type="number" id="otHoursInput" min="0" step="0.5" value="0" oninput="updateModalLiveImpact()" class="w-full rounded-2xl border border-slate-200 bg-[#F8FAF9] focus:bg-white text-slate-900 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#00A950] num-tab">
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">เรตคูณ OT</label>
-            <select id="otRateSelect" onchange="updateModalLiveImpact()" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs bg-white text-slate-900 focus:outline-none focus:border-[#00A950] num-tab">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">เรตคูณ OT</label>
+            <select id="otRateSelect" onchange="updateModalLiveImpact()" class="w-full rounded-2xl border border-slate-200 px-3 py-2.5 text-xs bg-[#F8FAF9] focus:bg-white text-slate-900 focus:outline-none focus:border-[#00A950] num-tab">
               <option value="1.5">1.5x (93.75฿/ชม.)</option>
               <option value="1">1.0x (62.50฿/ชม.)</option>
               <option value="2">2.0x (125฿/ชม.)</option>
@@ -746,62 +810,62 @@
           </div>
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-700 mb-1">เม้าท์มอย / โน้ต</label>
-          <input type="text" id="noteInput" class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-3 py-2.5 text-xs focus:outline-none focus:border-[#00A950]" placeholder="ใส่ก็ได้ไม่ใส่ก็ได้แม่">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">เม้าท์มอย / โน้ต</label>
+          <input type="text" id="noteInput" class="w-full rounded-2xl border border-slate-200 bg-[#F8FAF9] focus:bg-white text-slate-900 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#00A950]" placeholder="ใส่ก็ได้ไม่ใส่ก็ได้แม่">
         </div>
-        <div id="modalImpactBox" class="px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs num-tab">
-          <span class="inline-flex items-center gap-1.5 text-slate-700"><svg class="ico-sm text-[#00A950]"><use href="#i-zap"/></svg><span id="modalImpactLabel">วันนี้บวกเพิ่มให้แม่</span></span>
-          <span id="modalLiveImpact" class="font-semibold text-[#007A3B]">+฿0.00</span>
+        <div id="modalImpactBox" class="px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs num-tab">
+          <span class="inline-flex items-center gap-1.5 text-slate-700 font-medium"><svg class="ico-sm text-[#00A950]"><use href="#i-zap"/></svg><span id="modalImpactLabel">วันนี้บวกเพิ่มให้แม่</span></span>
+          <span id="modalLiveImpact" class="font-bold text-[#007A3B]">+฿0.00</span>
         </div>
       </div>
-      <div class="px-5 py-3 bg-[#F8FAF9] border-t border-[#E5EAE7] flex items-center justify-between gap-2">
-        <button type="button" id="deleteBtn" onclick="deleteShift(this)" class="px-3.5 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-xl transition hidden">ลบทิ้ง</button>
+      <div class="px-5 py-3.5 bg-[#F8FAF9] border-t border-[#E5EAE7] flex items-center justify-between gap-2">
+        <button type="button" id="deleteBtn" onclick="deleteShift(this)" class="px-3.5 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 rounded-xl transition hidden">ลบทิ้ง</button>
         <div class="flex items-center gap-2 ml-auto">
-          <button type="button" onclick="closeShiftModal()" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition">พับเก็บ</button>
-          <button type="button" id="saveShiftBtn" onclick="saveShift(this)" class="px-4 py-2 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl transition">เซฟฉ่ำๆ</button>
+          <button type="button" onclick="closeShiftModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition">พับเก็บ</button>
+          <button type="button" id="saveShiftBtn" onclick="saveShift(this)" class="px-5 py-2 text-xs font-bold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl transition shadow-sm">เซฟฉ่ำๆ</button>
         </div>
       </div>
     </div>
   </div>
 
   <div id="settingsModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeSettings()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="modal-sheet bg-white rounded-2xl w-full max-w-sm shadow-2xl border border-[#E5EAE7] animate-pop overflow-hidden">
+    <div class="modal-sheet bg-white rounded-[28px] w-full max-w-sm shadow-2xl border border-[#E5EAE7] animate-pop overflow-hidden">
       <div class="px-5 py-4 border-b border-[#E5EAE7] flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-xl bg-emerald-50 text-[#00A950] flex items-center justify-center"><svg class="ico"><use href="#i-sliders"/></svg></span>
-          <h3 class="text-sm font-semibold text-slate-900">ตั้งเรตเงินเดือนตัวแม่</h3>
+          <span class="w-9 h-9 rounded-2xl bg-emerald-50 text-[#00A950] flex items-center justify-center"><svg class="ico"><use href="#i-sliders"/></svg></span>
+          <h3 class="text-sm font-bold text-slate-900">ตั้งเรตเงินเดือนตัวแม่</h3>
         </div>
-        <button onclick="closeSettings()" class="px-2.5 py-1 text-slate-400 hover:text-slate-800 rounded-lg hover:bg-slate-100" aria-label="ปิด">✕</button>
+        <button onclick="closeSettings()" class="px-2.5 py-1 text-slate-400 hover:text-slate-800 rounded-xl hover:bg-slate-100" aria-label="ปิด">✕</button>
       </div>
       <div class="modal-body-scroll p-5 space-y-3 text-xs">
         <div>
-          <label class="block font-medium text-slate-700 mb-1">ฐานเงินเดือน (บาท)</label>
-          <input type="number" id="setBaseSalary" min="0" class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-3 py-2.5 num-tab">
+          <label class="block font-semibold text-slate-700 mb-1">ฐานเงินเดือน (บาท)</label>
+          <input type="number" id="setBaseSalary" min="0" class="w-full rounded-2xl border border-slate-200 bg-[#F8FAF9] focus:bg-white text-slate-900 px-3.5 py-2.5 num-tab">
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block font-medium text-slate-700 mb-1">ค่าข้าว/วัน</label>
-            <input type="number" id="setMealRate" min="0" class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-3 py-2.5 num-tab">
+            <label class="block font-semibold text-slate-700 mb-1">ค่าข้าว/วัน</label>
+            <input type="number" id="setMealRate" min="0" class="w-full rounded-2xl border border-slate-200 bg-[#F8FAF9] focus:bg-white text-slate-900 px-3.5 py-2.5 num-tab">
           </div>
           <div>
-            <label class="block font-medium text-slate-700 mb-1">ค่าปิดร้าน/กะ</label>
-            <input type="number" id="setCloseRate" min="0" class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-3 py-2.5 num-tab">
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block font-medium text-slate-700 mb-1">หักประกันสังคม</label>
-            <input type="number" id="setSSO" min="0" class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-3 py-2.5 num-tab">
-          </div>
-          <div>
-            <label class="block font-medium text-slate-700 mb-1">หักขาดงาน/อื่น ๆ/รอบ</label>
-            <input type="number" id="setOtherDeduction" min="0" step="0.01" placeholder="เช่น 7.29" class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-3 py-2.5 num-tab">
+            <label class="block font-semibold text-slate-700 mb-1">ค่าปิดร้าน/กะ</label>
+            <input type="number" id="setCloseRate" min="0" class="w-full rounded-2xl border border-slate-200 bg-[#F8FAF9] focus:bg-white text-slate-900 px-3.5 py-2.5 num-tab">
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block font-medium text-slate-700 mb-1">กองทุนสำรองฯ (3–15%)</label>
-            <select id="setPVDRate" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 bg-white text-slate-900 num-tab">
+            <label class="block font-semibold text-slate-700 mb-1">หักประกันสังคม</label>
+            <input type="number" id="setSSO" min="0" class="w-full rounded-2xl border border-slate-200 bg-[#F8FAF9] focus:bg-white text-slate-900 px-3.5 py-2.5 num-tab">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">หักขาดงาน/อื่น ๆ/รอบ</label>
+            <input type="number" id="setOtherDeduction" min="0" step="0.01" placeholder="เช่น 7.29" class="w-full rounded-2xl border border-slate-200 bg-[#F8FAF9] focus:bg-white text-slate-900 px-3.5 py-2.5 num-tab">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">กองทุนสำรองฯ (3–15%)</label>
+            <select id="setPVDRate" class="w-full rounded-2xl border border-slate-200 px-3 py-2.5 bg-[#F8FAF9] focus:bg-white text-slate-900 num-tab">
               <option value="0">ไม่หัก (0%)</option>
               <option value="3">3%</option><option value="4">4%</option><option value="5">5%</option>
               <option value="6">6%</option><option value="7">7%</option><option value="8">8%</option>
@@ -811,72 +875,63 @@
             </select>
           </div>
           <div>
-            <label class="block font-medium text-slate-700 mb-1">ฐานคำนวณกองทุนสำรองฯ</label>
-            <select id="setPVDBase" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 bg-white text-slate-900">
+            <label class="block font-semibold text-slate-700 mb-1">ฐานคำนวณกองทุนสำรองฯ</label>
+            <select id="setPVDBase" class="w-full rounded-2xl border border-slate-200 px-3 py-2.5 bg-[#F8FAF9] focus:bg-white text-slate-900">
               <option value="base">จากฐานเงินเดือน</option>
               <option value="gross">จากรวมรายรับ</option>
             </select>
           </div>
         </div>
-        <label class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-[#E5EAE7] bg-[#F8FAF9] cursor-pointer">
-          <span class="text-xs text-slate-800">หักฐานเงินเดือนเมื่อเลือก "หยุดไม่รับเงิน"</span>
+        <label class="flex items-center justify-between px-4 py-3 rounded-2xl border border-[#E5EAE7] bg-[#F8FAF9] cursor-pointer">
+          <span class="text-xs font-medium text-slate-800">หักฐานเงินเดือนเมื่อเลือก "หยุดไม่รับเงิน"</span>
           <input type="checkbox" id="setDeductUnpaidFromBase" class="w-4 h-4 accent-[#00A950] rounded">
         </label>
 
         <div class="pt-3 mt-2 border-t border-[#E5EAE7] space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 font-semibold text-slate-800">
+            <span class="inline-flex items-center gap-1.5 font-bold text-slate-800">
               <svg class="ico-sm text-rose-500"><use href="#i-bell"/></svg>
               <span>รายงานบัคหรือข้อผิดพลาด</span>
             </span>
             <span id="bugCooldownStatus" class="text-[10px] text-slate-400 num-tab">ส่งได้อีก 3/ชม.</span>
           </div>
-          <textarea id="bugReportInput" rows="3" maxlength="900" placeholder="เล่าอาการบัคหรือหน้าที่เพี้ยนได้เลยแม่ (ไม่แนบโน้ตหรือข้อมูลลับ)" class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-3 py-2 text-xs focus:outline-none focus:border-[#00A950] resize-none"></textarea>
-          <button type="button" id="sendBugBtn" onclick="submitBugReport(this)" class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+          <textarea id="bugReportInput" rows="3" maxlength="900" placeholder="เล่าอาการบัคหรือหน้าที่เพี้ยนได้เลยแม่ (ไม่แนบโน้ตหรือข้อมูลลับ)" class="w-full rounded-2xl border border-slate-200 bg-[#F8FAF9] focus:bg-white text-slate-900 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#00A950] resize-none"></textarea>
+          <button type="button" id="sendBugBtn" onclick="submitBugReport(this)" class="w-full py-2.5 px-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
             ส่งรายงานบัคให้แม่
           </button>
         </div>
 
         <div class="pt-3 mt-2 border-t border-[#E5EAE7] space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 font-semibold text-slate-800">
+            <span class="inline-flex items-center gap-1.5 font-bold text-slate-800">
               <svg class="ico-sm text-[#00A950]"><use href="#i-shield"/></svg>
               <span>ข้อตกลงการใช้งานที่ยอมรับแล้ว</span>
             </span>
-            <span id="settingsConsentBadge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-semibold">ยอมรับแล้ว</span>
+            <span id="settingsConsentBadge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">ยอมรับแล้ว</span>
           </div>
-          <div class="rounded-xl bg-[#F8FAF9] border border-[#E5EAE7] p-3 space-y-1.5 text-[11px] text-slate-600 leading-relaxed">
+          <div class="rounded-2xl bg-[#F8FAF9] border border-[#E5EAE7] p-3.5 space-y-1.5 text-[11px] text-slate-600 leading-relaxed">
             <p class="text-slate-700 font-medium">
               เว็บนี้สร้างเพื่อใช้ส่วนตัวสำหรับคุมกะและประเมินรายรับเบื้องต้น <strong>ไม่ได้สร้างเพื่อหารายได้หรือประกอบธุรกิจ</strong> และไม่ใช่ระบบบัญชี/HR อย่างเป็นทางการ
             </p>
-            <ul class="list-disc pl-4 space-y-1">
-              <li>อาจมีบัค การปัดเศษ หรือสูตรคำนวณไม่ตรงกับสลิปจริง</li>
-              <li>ไม่รวมภาษีเงินได้ การหักสาย/ขาดงาน โบนัส หรือเรต OT เฉพาะสาขา</li>
-              <li>ข้อมูลเก็บในเครื่องนี้ (<code>localStorage</code>) แนะนำให้กดเซฟสำรองเป็นระยะ</li>
-              <li>หลีกเลี่ยงการกรอกข้อมูลลับ เลขบัตร หรือรหัสผ่าน</li>
-              <li>โหลดฟอนต์/สไตล์/ไอคอนจาก CDN ภายนอก หากเน็ตหลุดหน้าตาอาจเพี้ยน</li>
-              <li>เปลี่ยนเวอร์ชันแอปเมื่อใดจะขอความยินยอมใหม่ และไม่ยอมรับจะเข้าใช้งานไม่ได้</li>
-              <li>ผู้สร้างไม่รับผิดชอบต่อความเสียหายหรือข้อมูลสูญหายทุกกรณี</li>
-            </ul>
             <div class="pt-1.5 mt-1.5 border-t border-[#E5EAE7] flex items-center justify-between gap-2 text-[10px] text-slate-500">
               <span id="settingsConsentDate">สถานะ: ยอมรับข้อตกลงแล้ว</span>
-              <button type="button" onclick="openConsentReview()" class="text-[#007A3B] font-semibold hover:underline shrink-0">เปิดดูแบบเต็ม</button>
+              <button type="button" onclick="openConsentReview()" class="text-[#007A3B] font-bold hover:underline shrink-0">เปิดดูแบบเต็ม</button>
             </div>
           </div>
         </div>
       </div>
-      <div class="px-5 py-3 bg-[#F8FAF9] border-t border-[#E5EAE7] flex items-center justify-between gap-2">
-        <button type="button" id="resetSettingsBtn" onclick="resetDefaultSettings(this)" class="px-3 py-2 text-xs font-medium text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition">คืนค่าเรตเริ่มต้น</button>
+      <div class="px-5 py-3.5 bg-[#F8FAF9] border-t border-[#E5EAE7] flex items-center justify-between gap-2">
+        <button type="button" id="resetSettingsBtn" onclick="resetDefaultSettings(this)" class="px-3 py-2 text-xs font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition">คืนค่าเริ่มต้น</button>
         <div class="flex gap-2">
-          <button onclick="closeSettings()" class="px-3.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-xl">ยกเลิก</button>
-          <button id="saveSettingsBtn" onclick="saveSettings(this)" class="px-4 py-2 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl">เซฟเรต</button>
+          <button onclick="closeSettings()" class="px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">ยกเลิก</button>
+          <button id="saveSettingsBtn" onclick="saveSettings(this)" class="px-4 py-2 text-xs font-bold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl shadow-sm">เซฟเรต</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const APP_VERSION = '1.7.5';
+    const APP_VERSION = '1.8.0';
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
     const ACTIVE_TAB_KEY = 'shiftflow_active_tab';
     const CONSENT_KEY = 'shiftflow_consent_accepted';
@@ -926,14 +981,14 @@
       off: { type: 'off', time: 'ไก่หยุด', meal: false, closeBonus: false }
     };
     const SHIFT_META = {
-      morning: { label: 'เช้าสดใส', icon: 'i-sun', chip: 'bg-amber-50 text-amber-800 border-amber-200' },
-      mid: { label: 'กลางกรุบ', icon: 'i-clock', chip: 'bg-sky-50 text-sky-800 border-sky-200' },
-      close: { label: 'ปิดฉ่ำ', icon: 'i-moon', chip: 'bg-violet-50 text-violet-800 border-violet-200' },
-      holiday_ex: { label: 'หยุดพิเศษ Ex', icon: 'i-star', chip: 'bg-amber-100/80 text-amber-900 border-amber-300' },
-      sick: { label: 'ป่วยขอพัก', icon: 'i-heart', chip: 'bg-rose-50 text-rose-800 border-rose-200' },
-      personal: { label: 'ลากิจ', icon: 'i-briefcase', chip: 'bg-indigo-50 text-indigo-800 border-indigo-200' },
-      unpaid: { label: 'ไม่รับเงิน', icon: 'i-minus-circle', chip: 'bg-red-50 text-red-700 border-red-200' },
-      off: { label: 'ไก่หยุด', icon: 'i-feather', chip: 'bg-slate-100 text-slate-600 border-slate-200' }
+      morning: { label: 'เช้าสดใส', icon: 'i-sun', chip: 'bg-amber-50 text-amber-800 border-amber-200', strip: 'bg-amber-400' },
+      mid: { label: 'กลางกรุบ', icon: 'i-clock', chip: 'bg-sky-50 text-sky-800 border-sky-200', strip: 'bg-sky-400' },
+      close: { label: 'ปิดฉ่ำ', icon: 'i-moon', chip: 'bg-violet-50 text-violet-800 border-violet-200', strip: 'bg-violet-500' },
+      holiday_ex: { label: 'หยุดพิเศษ Ex', icon: 'i-star', chip: 'bg-amber-100/80 text-amber-900 border-amber-300', strip: 'bg-amber-600' },
+      sick: { label: 'ป่วยขอพัก', icon: 'i-heart', chip: 'bg-rose-50 text-rose-800 border-rose-200', strip: 'bg-rose-500' },
+      personal: { label: 'ลากิจ', icon: 'i-briefcase', chip: 'bg-indigo-50 text-indigo-800 border-indigo-200', strip: 'bg-indigo-500' },
+      unpaid: { label: 'ไม่รับเงิน', icon: 'i-minus-circle', chip: 'bg-red-50 text-red-700 border-red-200', strip: 'bg-red-600' },
+      off: { label: 'ไก่หยุด', icon: 'i-feather', chip: 'bg-slate-100 text-slate-600 border-slate-200', strip: 'bg-slate-300' }
     };
     const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
     const THAI_DAYS = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
@@ -949,10 +1004,7 @@
     function pushUndoSnapshot(reason, prevShifts) {
       undoSnapshot = { reason, shifts: cloneShifts(prevShifts) };
       if (undoTimer) clearTimeout(undoTimer);
-      undoTimer = setTimeout(() => {
-        undoSnapshot = null;
-        undoTimer = null;
-      }, 5000);
+      undoTimer = setTimeout(() => { undoSnapshot = null; undoTimer = null; }, 5000);
     }
 
     function applyUndo() {
@@ -971,14 +1023,14 @@
       const container = document.getElementById('toastContainer');
       container.querySelectorAll('.undo-toast').forEach(el => el.remove());
       const el = document.createElement('div');
-      el.className = 'undo-toast pointer-events-auto animate-toast relative overflow-hidden rounded-xl bg-slate-900 text-xs text-white shadow-2xl border border-white/10';
+      el.className = 'undo-toast pointer-events-auto animate-toast relative overflow-hidden rounded-2xl bg-slate-900 text-xs text-white shadow-2xl border border-white/10';
       el.innerHTML = `
-        <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+        <div class="px-4 py-3 flex items-center justify-between gap-3">
           <div class="flex items-center gap-2 min-w-0">
             <svg class="ico-sm text-emerald-400 shrink-0"><use href="#i-sparkles"/></svg>
-            <span class="truncate">${message}</span>
+            <span class="truncate font-medium">${message}</span>
           </div>
-          <button type="button" onclick="applyUndo()" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">
+          <button type="button" onclick="applyUndo()" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">
             <svg class="ico-sm"><use href="#i-undo"/></svg>
             <span>ย้อนกลับ</span>
           </button>
@@ -1020,7 +1072,7 @@
       let prevAppVer = '';
       try { prevAppVer = localStorage.getItem(CONSENT_APP_VERSION_KEY) || ''; } catch {}
       document.getElementById('consentSubtitle').textContent = prevAppVer
-        ? `อัปเดตเป็น v${APP_VERSION} แล้ว กดยอมรับใหม่ก่อนลุยแม่`
+        ? `อัปเดตโฉมใหม่ v${APP_VERSION} แล้ว กดยอมรับใหม่ก่อนลุยแม่`
         : 'ขึ้นเฉพาะตอนเปิดใช้งานครั้งแรกหรือเมื่ออัปเดตเวอร์ชันเท่านั้นแม่';
       document.getElementById('consentCheckbox').checked = false;
       document.getElementById('consentCheckboxWrap').classList.remove('hidden');
@@ -1075,7 +1127,7 @@
       if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
       const anyOpen = ['updatePopupModal', 'quickFillModal', 'shiftModal', 'settingsModal'].some(mid => !document.getElementById(mid).classList.contains('hidden'));
       if (!anyOpen) document.body.classList.remove('overflow-hidden');
-      showToast('ยินดีต้อนรับแม่ เข้าใช้งานได้เต็มระบบ');
+      showToast('ยินดีต้อนรับสู่โฉมใหม่แม่ เข้าใช้งานได้เลย!');
     }
 
     function isConsentLocked() {
@@ -1114,47 +1166,27 @@
       if (!statusEl || !btn) return;
       const rem = getBugCooldownRemainingMs();
       const recent = getRecentBugTimestamps();
-
       if (rem > 0) {
         const sec = Math.ceil(rem / 1000);
         statusEl.textContent = `รออีก ${sec} วิ (${recent.length}/${BUG_MAX_PER_HOUR}/ชม.)`;
-        btn.disabled = true;
-        btn.classList.add('opacity-60', 'cursor-not-allowed');
-        return;
+        btn.disabled = true; btn.classList.add('opacity-60', 'cursor-not-allowed'); return;
       }
-
       if (recent.length >= BUG_MAX_PER_HOUR) {
         const oldest = Math.min(...recent);
         const waitMin = Math.max(1, Math.ceil((oldest + BUG_HOUR_MS - Date.now()) / 60000));
         statusEl.textContent = `ครบ 3/ชม. แล้ว (รอ ~${waitMin} นาที)`;
-        btn.disabled = true;
-        btn.classList.add('opacity-60', 'cursor-not-allowed');
-        return;
+        btn.disabled = true; btn.classList.add('opacity-60', 'cursor-not-allowed'); return;
       }
-
       statusEl.textContent = `ส่งได้อีก ${BUG_MAX_PER_HOUR - recent.length}/ชม.`;
-      btn.disabled = false;
-      btn.classList.remove('opacity-60', 'cursor-not-allowed');
+      btn.disabled = false; btn.classList.remove('opacity-60', 'cursor-not-allowed');
     }
 
     async function submitBugReport(btn) {
       const input = document.getElementById('bugReportInput');
       const note = String(input?.value || '').trim();
-      if (!note) {
-        showToast('พิมพ์อาการบัคก่อนนะแม่');
-        input?.focus();
-        return;
-      }
-      if (getBugCooldownRemainingMs() > 0) {
-        updateBugCooldownUI();
-        showToast('เพิ่งส่งไปหมาดๆ รอครบ 60 วิก่อนนะแม่');
-        return;
-      }
-      if (getRecentBugTimestamps().length >= BUG_MAX_PER_HOUR) {
-        updateBugCooldownUI();
-        showToast('ครบ 3 ครั้งต่อชั่วโมงแล้วนะแม่');
-        return;
-      }
+      if (!note) { showToast('พิมพ์อาการบัคก่อนนะแม่'); input?.focus(); return; }
+      if (getBugCooldownRemainingMs() > 0) { updateBugCooldownUI(); showToast('เพิ่งส่งไปหมาดๆ รอครบ 60 วิก่อนนะแม่'); return; }
+      if (getRecentBugTimestamps().length >= BUG_MAX_PER_HOUR) { updateBugCooldownUI(); showToast('ครบ 3 ครั้งต่อชั่วโมงแล้วนะแม่'); return; }
 
       await runGuardedAction(btn, { key: 'bugReport', loadingText: 'กำลังส่ง...', lockMs: 700 }, async () => {
         const activeTab = document.getElementById('sectionCalendar')?.classList.contains('hidden') ? 'overview' : 'calendar';
@@ -1181,9 +1213,7 @@
         input.value = '';
         updateBugCooldownUI();
         showToast('ส่งรายงานบัคให้แม่แล้วค่าา');
-      }).catch(() => {
-        showToast('ส่งไม่สำเร็จอะแม่ ลองใหม่อีกทีนะ');
-      });
+      }).catch(() => { showToast('ส่งไม่สำเร็จอะแม่ ลองใหม่อีกทีนะ'); });
     }
 
     function safeReadJSON(key, fallback) {
@@ -1286,10 +1316,7 @@
       const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
       if (e.key === 'Escape') {
         const consentModal = document.getElementById('consentModal');
-        if (consentModal && !consentModal.classList.contains('hidden') && hasAcceptedConsent()) {
-          closeConsentReview();
-          return;
-        }
+        if (consentModal && !consentModal.classList.contains('hidden') && hasAcceptedConsent()) { closeConsentReview(); return; }
         closeShiftModal(); closeQuickFillModal(); closeSettings(); closeUpdatePopup(); return;
       }
       if (!isTyping && e.key === '[') changeCycle(-1);
@@ -1305,7 +1332,7 @@
     function showToast(message) {
       const container = document.getElementById('toastContainer');
       const el = document.createElement('div');
-      el.className = 'pointer-events-none animate-toast px-3.5 py-2.5 rounded-xl bg-slate-900 text-xs text-white shadow-xl flex items-center gap-2';
+      el.className = 'pointer-events-none animate-toast px-4 py-3 rounded-2xl bg-slate-900 text-xs font-medium text-white shadow-2xl border border-white/10 flex items-center gap-2';
       el.innerHTML = `<svg class="ico-sm text-emerald-400"><use href="#i-sparkles"/></svg><span>${message}</span>`;
       container.appendChild(el);
       setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; el.style.transition = 'all 0.24s ease'; setTimeout(() => el.remove(), 260); }, 2300);
@@ -1355,27 +1382,19 @@
       onlyMissingDays = !onlyMissingDays;
       const btn = document.getElementById('filterMissingBtn');
       btn.className = onlyMissingDays
-        ? 'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-amber-900 bg-amber-100 border border-amber-300 rounded-xl transition'
-        : 'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition';
+        ? 'inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-amber-900 bg-amber-100 border border-amber-300 rounded-2xl transition'
+        : 'inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-2xl transition';
       render();
     }
 
     function backupDataJSON(btn) {
       runGuardedAction(btn, { key: 'backup', loadingText: 'กำลังเซฟ...', lockMs: 850 }, () => {
-        let consentAcceptedAt = '';
-        let consentAppVersion = '';
-        try {
-          consentAcceptedAt = localStorage.getItem(CONSENT_TIME_KEY) || '';
-          consentAppVersion = localStorage.getItem(CONSENT_APP_VERSION_KEY) || '';
-        } catch {}
+        let consentAcceptedAt = ''; let consentAppVersion = '';
+        try { consentAcceptedAt = localStorage.getItem(CONSENT_TIME_KEY) || ''; consentAppVersion = localStorage.getItem(CONSENT_APP_VERSION_KEY) || ''; } catch {}
         const payload = {
-          app: 'ไก่หยุด',
-          version: APP_VERSION,
-          exportedAt: new Date().toISOString(),
+          app: 'ไก่หยุด', version: APP_VERSION, exportedAt: new Date().toISOString(),
           consent: hasAcceptedConsent() ? { version: CONSENT_VERSION, appVersion: consentAppVersion, acceptedAt: consentAcceptedAt } : null,
-          config,
-          shifts,
-          actualPayslips
+          config, shifts, actualPayslips
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob), a = document.createElement('a');
@@ -1407,9 +1426,7 @@
             shifts = parsed.shifts;
             actualPayslips = parsed.actualPayslips && typeof parsed.actualPayslips === 'object' ? parsed.actualPayslips : {};
             safeWriteJSON('shiftflow_config', config); safeWriteJSON('shiftflow_data', shifts); safeWriteJSON('shiftflow_actuals', actualPayslips);
-            if (parsed.consent && parsed.consent.acceptedAt) {
-              try { localStorage.setItem(CONSENT_TIME_KEY, String(parsed.consent.acceptedAt)); } catch {}
-            }
+            if (parsed.consent && parsed.consent.acceptedAt) { try { localStorage.setItem(CONSENT_TIME_KEY, String(parsed.consent.acceptedAt)); } catch {} }
             render();
             showInfoPopup('ดึงไฟล์คืนสำเร็จ!', `โหลดข้อมูลจาก "${file.name}" เรียบร้อยจึ้งมากแม่`);
             initConsentGate();
@@ -1434,18 +1451,16 @@
       const isOverview = tab === 'overview';
       const secOv = document.getElementById('sectionOverview'), secCal = document.getElementById('sectionCalendar');
       secOv.classList.toggle('hidden', !isOverview); secCal.classList.toggle('hidden', isOverview);
-      const card = (isOverview ? secOv : secCal).querySelector('.k-surface-card');
-      if (card) { card.style.animation = 'none'; void card.offsetWidth; card.style.animation = ''; }
       const tabOv = document.getElementById('tabOverview'), tabCal = document.getElementById('tabCalendar');
       if (tabOv && tabCal) {
         tabOv.setAttribute('aria-selected', String(isOverview)); tabCal.setAttribute('aria-selected', String(!isOverview));
-        tabOv.className = isOverview ? 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#00A950] text-white transition' : 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
-        tabCal.className = !isOverview ? 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#00A950] text-white transition' : 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
+        tabOv.className = isOverview ? 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#00A950] text-white shadow-sm shadow-emerald-600/20 transition' : 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        tabCal.className = !isOverview ? 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#00A950] text-white shadow-sm shadow-emerald-600/20 transition' : 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
       }
       const mOv = document.getElementById('mNavOverview'), mCal = document.getElementById('mNavCalendar');
       if (mOv && mCal) {
-        mOv.className = isOverview ? 'flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-semibold text-[#007A3B] bg-emerald-50' : 'flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-medium text-slate-500';
-        mCal.className = !isOverview ? 'flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-semibold text-[#007A3B] bg-emerald-50' : 'flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-medium text-slate-500';
+        mOv.className = isOverview ? 'flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-bold text-white bg-[#00A950] shadow-md shadow-emerald-600/25' : 'flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500';
+        mCal.className = !isOverview ? 'flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-bold text-white bg-[#00A950] shadow-md shadow-emerald-600/25' : 'flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500';
       }
       try { localStorage.setItem(ACTIVE_TAB_KEY, tab); } catch {}
       if (!isOverview) render();
@@ -1457,18 +1472,12 @@
       document.getElementById('versionTag').textContent = `v${APP_VERSION}`;
       const banner = document.getElementById('updateBanner');
       if (banner) banner.classList.add('hidden');
-
       let seenVersion = null;
       try { seenVersion = localStorage.getItem(SEEN_VERSION_KEY); } catch {}
-
-      if (!seenVersion) {
-        try { localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION); } catch {}
-        return;
-      }
-
+      if (!seenVersion) { try { localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION); } catch {} return; }
       if (seenVersion !== APP_VERSION) {
         try { localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION); } catch {}
-        setTimeout(() => showToast(`อัปเดตเป็น v${APP_VERSION} เรียบร้อยแล้วแม่`), 400);
+        setTimeout(() => showToast(`อัปเดตโฉมใหม่ v${APP_VERSION} แล้วแม่`), 400);
       }
     }
 
@@ -1480,35 +1489,24 @@
       confirmBtn.classList.add('hidden');
       openModalEl('updatePopupModal');
 
-      let remoteVersion = APP_VERSION;
-      let checkFailed = false;
+      let remoteVersion = APP_VERSION; let checkFailed = false;
       try {
         const res = await fetch(`${window.location.pathname}?check=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const html = await res.text();
         const match = html.match(/const\s+APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
         if (match && match[1]) remoteVersion = match[1];
-      } catch {
-        checkFailed = true;
-      }
+      } catch { checkFailed = true; }
 
       const hasNewer = !checkFailed && remoteVersion !== APP_VERSION;
-      document.getElementById('updatePopupTitle').textContent = hasNewer
-        ? `พบเวอร์ชันใหม่ v${remoteVersion}!`
-        : checkFailed
-          ? 'เช็กเวอร์ชันไม่สำเร็จชั่วคราว'
-          : 'เป็นเวอร์ชันล่าสุดแล้วแม่';
-
+      document.getElementById('updatePopupTitle').textContent = hasNewer ? `พบเวอร์ชันใหม่ v${remoteVersion}!` : checkFailed ? 'เช็กเวอร์ชันไม่สำเร็จชั่วคราว' : 'เป็นเวอร์ชันล่าสุดแล้วแม่';
       document.getElementById('updatePopupMessage').textContent = hasNewer
         ? `เครื่องแม่ใช้ v${APP_VERSION} อยู่ แต่บนเว็บมี v${remoteVersion} แล้ว กดอัปเดตได้เลย (ข้อมูลกะงานไม่หาย)`
         : checkFailed
           ? `เช็กจากเซิร์ฟเวอร์ไม่ได้ตอนนี้ (เครื่องใช้ v${APP_VERSION}) แต่กดล้างแคช & รีโหลดเองได้ถ้าหน้าจอเพี้ยน`
-          : `ตอนนี้เครื่องแม่เป็นเวอร์ชันล่าสุด (v${APP_VERSION}) อยู่แล้วค่าา ไม่จำเป็นต้องอัปเดตซ้ำ (กดล้างแคชได้ถ้าหน้าจอเพี้ยน)`;
-
+          : `ตอนนี้เครื่องแม่เป็นเวอร์ชันล่าสุด (v${APP_VERSION}) อยู่แล้วค่าา`;
       document.getElementById('updateCancelBtn').classList.remove('hidden');
-      confirmBtn.classList.remove('hidden');
-      confirmBtn.disabled = false;
-      confirmBtn.classList.remove('btn-loading');
+      confirmBtn.classList.remove('hidden'); confirmBtn.disabled = false; confirmBtn.classList.remove('btn-loading');
       confirmBtn.textContent = hasNewer ? 'อัปเดตเลย!' : 'ล้างแคช & รีโหลด';
       confirmBtn.onclick = () => applyAppUpdate(confirmBtn);
     }
@@ -1522,8 +1520,7 @@
 
     function checkCutoffAlert() {
       const today = new Date(), dayOfMonth = today.getDate(), banner = document.getElementById('cutoffAlertBanner');
-      let dismissed = false;
-      try { dismissed = !!localStorage.getItem(getCutoffDismissKey(today)); } catch {}
+      let dismissed = false; try { dismissed = !!localStorage.getItem(getCutoffDismissKey(today)); } catch {}
       if (dayOfMonth >= 18 && dayOfMonth <= 20 && !dismissed) {
         const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month), todayStr = formatKey(today);
         const unfilled = dates.filter(d => formatKey(d) <= todayStr && !shifts[formatKey(d)]).length;
@@ -1582,7 +1579,11 @@
       grid.innerHTML = '';
       if (weekdayHeader) weekdayHeader.classList.toggle('lg:grid', !onlyMissingDays);
       if (!onlyMissingDays) {
-        for (let i = 0; i < first.getDay(); i++) { const blank = document.createElement('div'); blank.className = 'hidden lg:block bg-[#F9FBFA] min-h-[104px]'; grid.appendChild(blank); }
+        for (let i = 0; i < first.getDay(); i++) {
+          const blank = document.createElement('div');
+          blank.className = 'hidden lg:block rounded-[18px] bg-slate-200/25 border border-dashed border-slate-300/40 min-h-[112px]';
+          grid.appendChild(blank);
+        }
       }
 
       const todayKey = formatKey(new Date()), dailyRate = getDailyRate(), hourlyRate = getHourlyRate(), otByRate = {};
@@ -1593,7 +1594,8 @@
         if (!entry) missingDays++;
         if (onlyMissingDays && entry) return;
 
-        let bodyHtml = `<div class="inline-flex items-center gap-1 text-[11px] text-slate-400 mt-4"><svg class="ico-sm"><use href="#i-calendar"/></svg>รอแม่จิ้มกะ</div>`;
+        let stripColor = 'bg-transparent';
+        let bodyHtml = `<div class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 mt-4"><svg class="ico-sm opacity-70"><use href="#i-calendar"/></svg>รอจิ้มกะ</div>`;
         if (entry) {
           if (entry.type === 'sick') sickDays++;
           else if (entry.type === 'personal') personalDays++;
@@ -1607,19 +1609,20 @@
           const otH = Math.max(0, Number(entry.otHours) || 0), otR = Number(entry.otRate) || 1.5;
           if (otH > 0) { otHoursTotal += otH; otPayTotal += otH * hourlyRate * otR; otByRate[otR] = (otByRate[otR] || 0) + otH; }
           const meta = SHIFT_META[entry.type] || SHIFT_META.off;
+          stripColor = meta.strip;
           const badges = [
-            (entry.type === 'unpaid' && config.deductUnpaidFromBase !== false) ? `<span class="text-rose-600 font-semibold num-tab">-${Math.round(dailyRate)}</span>` : '',
-            entry.closeBonus ? `<span class="text-violet-700 font-medium num-tab">+${config.closeRate}</span>` : '',
-            otH > 0 ? `<span class="inline-flex items-center gap-0.5 text-[#007A3B] font-medium num-tab"><svg class="ico-sm"><use href="#i-zap"/></svg>${otH}h</span>` : '',
-            entry.note ? `<span class="text-slate-500">มีโน้ต</span>` : ''
+            (entry.type === 'unpaid' && config.deductUnpaidFromBase !== false) ? `<span class="text-rose-600 font-bold num-tab">-${Math.round(dailyRate)}</span>` : '',
+            entry.closeBonus ? `<span class="text-violet-700 font-bold num-tab">+${config.closeRate}</span>` : '',
+            otH > 0 ? `<span class="inline-flex items-center gap-0.5 text-[#007A3B] font-bold num-tab"><svg class="ico-sm"><use href="#i-zap"/></svg>${otH}h</span>` : '',
+            entry.note ? `<span class="text-slate-500 font-medium">โน้ต</span>` : ''
           ].filter(Boolean).join(' · ');
           const isNonWork = NON_WORK_TYPES.has(entry.type);
           bodyHtml = `
-            <div class="mt-2.5 space-y-1">
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-medium ${meta.chip}">
+            <div class="mt-2 space-y-1">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[11px] font-bold ${meta.chip}">
                 <svg class="cell-ico ico-sm"><use href="#${meta.icon}"/></svg>${meta.label}
               </span>
-              <div class="text-[10px] text-slate-500 tracking-tight num-tab">${isNonWork ? '' : (entry.time || '')}</div>
+              <div class="text-[10px] font-medium text-slate-500 tracking-tight num-tab">${isNonWork ? '' : (entry.time || '')}</div>
               ${badges ? `<div class="inline-flex items-center gap-1 text-[10px] pt-0.5">${badges}</div>` : ''}
             </div>
           `;
@@ -1629,15 +1632,16 @@
         cell.type = 'button'; cell.onclick = () => openShiftModal(key, date);
         cell.onpointermove = (e) => { const r = cell.getBoundingClientRect(); cell.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`); cell.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`); };
         if (entry && entry.note) cell.title = entry.note;
-        cell.style.animationDelay = `${Math.min(staggerIdx * 16, 320)}ms`; staggerIdx++;
-        cell.className = `day-cell animate-cell text-left p-3.5 min-h-[104px] flex flex-col justify-between bg-white ${isToday ? 'ring-2 ring-inset ring-[#00A950] bg-emerald-50/40' : ''} ${isCutoff ? 'bg-emerald-50/25' : ''}`;
+        cell.style.animationDelay = `${Math.min(staggerIdx * 14, 280)}ms`; staggerIdx++;
+        cell.className = `day-cell animate-cell text-left p-3 min-h-[112px] flex flex-col justify-between ${isToday ? 'ring-2 ring-[#00A950] border-[#00A950] bg-emerald-50/60 shadow-md shadow-emerald-600/15' : ''} ${isCutoff && !isToday ? 'border-emerald-300 bg-emerald-50/30' : ''}`;
         cell.innerHTML = `
-          <div class="flex items-center justify-between w-full">
+          <div class="absolute top-0 inset-x-0 h-1 ${stripColor}"></div>
+          <div class="flex items-center justify-between w-full pt-0.5">
             <div class="flex items-baseline gap-1 num-tab">
-              <span class="text-sm font-semibold ${isToday ? 'text-[#007A3B]' : 'text-slate-900'}">${date.getDate()}</span>
-              <span class="text-[10px] text-slate-400">${THAI_MONTHS[date.getMonth()]}</span>
+              <span class="text-sm font-extrabold ${isToday ? 'text-[#007A3B]' : 'text-slate-900'}">${date.getDate()}</span>
+              <span class="text-[10px] font-medium text-slate-400">${THAI_MONTHS[date.getMonth()]}</span>
             </div>
-            <span class="text-[10px] ${isCutoff ? 'text-[#007A3B] font-semibold' : 'text-slate-400 lg:hidden'}">${isCutoff ? 'ตัดยอด' : THAI_DAYS[date.getDay()]}</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded-md ${isCutoff ? 'bg-emerald-100 text-[#007A3B] font-bold' : isToday ? 'bg-[#00A950] text-white font-bold' : 'text-slate-400 lg:hidden'}">${isToday ? 'วันนี้' : isCutoff ? 'ตัดยอด' : THAI_DAYS[date.getDay()]}</span>
           </div>
           <div class="w-full">${bodyHtml}</div>
         `;
@@ -1645,7 +1649,7 @@
       });
 
       if (!dates.some(d => !onlyMissingDays || !shifts[formatKey(d)])) {
-        grid.innerHTML = `<div class="col-span-full py-10 text-center text-xs text-slate-500">ครบทุกวันแล้วแม่ เก่งตัวแม่สุดๆ</div>`;
+        grid.innerHTML = `<div class="col-span-full py-12 text-center text-xs font-semibold text-slate-500">ครบทุกวันแล้วแม่ เก่งตัวแม่สุดๆ 🎉</div>`;
       }
 
       const mealTotal = mealDays * config.mealRate, closeTotal = closeShifts * config.closeRate;
@@ -1678,10 +1682,7 @@
       document.getElementById('pvdDisplay').textContent = pvdRate > 0 ? `-${formatMoney(pvdDeduction)} (${pvdRate}%)` : '-฿0';
 
       const otherWrap = document.getElementById('otherDeductionWrap');
-      if (otherWrap) {
-        otherWrap.classList.toggle('hidden', otherDeduction === 0);
-        document.getElementById('otherDeductionDisplay').textContent = `-${formatMoney(otherDeduction)}`;
-      }
+      if (otherWrap) { otherWrap.classList.toggle('hidden', otherDeduction === 0); document.getElementById('otherDeductionDisplay').textContent = `-${formatMoney(otherDeduction)}`; }
 
       const unpaidWrap = document.getElementById('unpaidDeductionWrap');
       if (unpaidWrap) {
@@ -1719,25 +1720,25 @@
 
     function updatePayslipDiff() {
       const cKey = getCycleKey(currentCycleEnd.year, currentCycleEnd.month), rawVal = document.getElementById('actualPayslipInput').value, disp = document.getElementById('payslipDiffDisplay');
-      if (rawVal === '') { delete actualPayslips[cKey]; safeWriteJSON('shiftflow_actuals', actualPayslips); disp.className = 'px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500 text-[11px] num-tab'; disp.textContent = 'รอแม่กรอก'; return; }
+      if (rawVal === '') { delete actualPayslips[cKey]; safeWriteJSON('shiftflow_actuals', actualPayslips); disp.className = 'px-2.5 py-1 rounded-xl bg-slate-100 text-slate-500 text-[11px] font-semibold num-tab'; disp.textContent = 'รอแม่กรอก'; return; }
       const actualNum = parseFloat(rawVal); if (!Number.isFinite(actualNum) || actualNum < 0) return;
       actualPayslips[cKey] = actualNum; safeWriteJSON('shiftflow_actuals', actualPayslips);
       const diff = actualNum - latestNetPay, absDiff = Math.abs(diff).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      if (Math.abs(diff) < 0.01) { disp.className = 'px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-semibold text-[11px] num-tab'; disp.textContent = 'เป๊ะเว่อร์'; }
-      else if (diff > 0) { disp.className = 'px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-semibold text-[11px] num-tab'; disp.textContent = `+฿${absDiff} ปัง`; }
-      else { disp.className = 'px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-semibold text-[11px] num-tab'; disp.textContent = `-฿${absDiff} หาย`; }
+      if (Math.abs(diff) < 0.01) { disp.className = 'px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-bold text-[11px] num-tab'; disp.textContent = 'เป๊ะเว่อร์'; }
+      else if (diff > 0) { disp.className = 'px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-bold text-[11px] num-tab'; disp.textContent = `+฿${absDiff} ปัง`; }
+      else { disp.className = 'px-2.5 py-1 rounded-xl bg-rose-100 text-rose-700 font-bold text-[11px] num-tab'; disp.textContent = `-฿${absDiff} หาย`; }
     }
 
     function openQuickFillModal() {
       const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
       document.getElementById('qfStartDate').value = formatKey(dates[0]); document.getElementById('qfEndDate').value = formatKey(dates[dates.length - 1]);
-      document.querySelectorAll('.qf-wd').forEach(btn => { btn.dataset.active = '0'; btn.className = 'qf-wd py-2 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-medium'; });
+      document.querySelectorAll('.qf-wd').forEach(btn => { btn.dataset.active = '0'; btn.className = 'qf-wd py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-semibold'; });
       openModalEl('quickFillModal');
     }
     function closeQuickFillModal() { closeModalEl('quickFillModal'); }
     function toggleWeekdayBtn(btn) {
       const isActive = btn.dataset.active === '1'; btn.dataset.active = isActive ? '0' : '1';
-      btn.className = isActive ? 'qf-wd py-2 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-medium' : 'qf-wd py-2 rounded-lg border border-[#00A950] bg-[#00A950] text-white font-medium';
+      btn.className = isActive ? 'qf-wd py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-semibold' : 'qf-wd py-2 rounded-xl border border-[#00A950] bg-[#00A950] text-white font-bold shadow-sm';
     }
 
     function applyQuickFill(btn) {
@@ -1757,12 +1758,9 @@
           }
         });
         if (count > 0) {
-          pushUndoSnapshot('การรัวกะด่วน', snapshot);
-          safeWriteJSON('shiftflow_data', shifts);
-          render();
+          pushUndoSnapshot('การรัวกะด่วน', snapshot); safeWriteJSON('shiftflow_data', shifts); render();
           showUndoToast(`ฟาดกะด่วนไปแล้ว ${count} วันแม่`, 'การรัวกะด่วน');
-        }
-        else { showToast('ไม่ตรงวันไหนเลยแม่ ลองจิ้มใหม่นะ'); }
+        } else { showToast('ไม่ตรงวันไหนเลยแม่ ลองจิ้มใหม่นะ'); }
         closeQuickFillModal();
       });
     }
@@ -1771,34 +1769,25 @@
     function goTodayCycle() { currentCycleEnd = getCurrentCycleEndDate(); render(); }
 
     function updateModalLiveImpact() {
-      const box = document.getElementById('modalImpactBox');
-      const label = document.getElementById('modalImpactLabel');
-      const value = document.getElementById('modalLiveImpact');
-
+      const box = document.getElementById('modalImpactBox'), label = document.getElementById('modalImpactLabel'), value = document.getElementById('modalLiveImpact');
       if (currentShiftType === 'unpaid') {
         const deduct = getDailyRate();
         if (config.deductUnpaidFromBase === false) {
-          box.className = 'px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between text-xs num-tab';
+          box.className = 'px-4 py-3 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between text-xs num-tab';
           label.textContent = 'โหมดปัจจุบันไม่หักฐาน (เตือนเฉยๆ)';
-          value.className = 'font-semibold text-amber-800';
+          value.className = 'font-bold text-amber-800';
           value.textContent = `~฿${deduct.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
         } else {
-          box.className = 'px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between text-xs num-tab';
+          box.className = 'px-4 py-3 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-between text-xs num-tab';
           label.textContent = 'วันนี้หักฐานรายวัน';
-          value.className = 'font-semibold text-rose-700';
+          value.className = 'font-bold text-rose-700';
           value.textContent = `-฿${deduct.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
         }
         return;
       }
-
-      box.className = 'px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs num-tab';
-      label.textContent = 'วันนี้บวกเพิ่มให้แม่';
-      value.className = 'font-semibold text-[#007A3B]';
-
-      if (NON_WORK_TYPES.has(currentShiftType)) {
-        value.textContent = '฿0.00';
-        return;
-      }
+      box.className = 'px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs num-tab';
+      label.textContent = 'วันนี้บวกเพิ่มให้แม่'; value.className = 'font-bold text-[#007A3B]';
+      if (NON_WORK_TYPES.has(currentShiftType)) { value.textContent = '฿0.00'; return; }
       const meal = document.getElementById('mealToggle').checked ? config.mealRate : 0, closeB = document.getElementById('closeBonusToggle').checked ? config.closeRate : 0;
       const otH = Math.max(0, parseFloat(document.getElementById('otHoursInput').value) || 0), otR = parseFloat(document.getElementById('otRateSelect').value) || 1.5;
       const total = meal + closeB + (otH * getHourlyRate() * otR);
@@ -1833,7 +1822,7 @@
           : type === 'personal' ? 'border-indigo-500 bg-indigo-50 ring-1 ring-indigo-500'
           : type === 'unpaid' ? 'border-red-600 bg-red-50 ring-1 ring-red-600'
           : 'border-[#00A950] bg-emerald-50/70 ring-1 ring-[#00A950]';
-        btn.className = `shift-btn py-2.5 px-3 rounded-xl border text-left transition ` + (isSelected ? activeStyle : 'border-slate-200 bg-white hover:bg-slate-50');
+        btn.className = `shift-btn py-2.5 px-3 rounded-2xl border text-left transition ` + (isSelected ? activeStyle : 'border-slate-200 bg-white hover:bg-slate-50');
       });
       const select = document.getElementById('timeSlotSelect'); select.innerHTML = '';
       (TIME_PRESETS[type] || TIME_PRESETS.off).forEach(t => { const opt = document.createElement('option'); opt.value = t; opt.textContent = t; if (presetTime && presetTime === t) opt.selected = true; select.appendChild(opt); });
@@ -1858,22 +1847,15 @@
           otRate: parseFloat(document.getElementById('otRateSelect').value) || 1.5,
           note: document.getElementById('noteInput').value.trim()
         };
-        pushUndoSnapshot('การแก้กะ', snapshot);
-        safeWriteJSON('shiftflow_data', shifts);
-        closeShiftModal();
-        render();
+        pushUndoSnapshot('การแก้กะ', snapshot); safeWriteJSON('shiftflow_data', shifts); closeShiftModal(); render();
         showUndoToast('เซฟกะฉ่ำๆ แล้วแม่', 'การแก้กะ');
       });
     }
 
     function deleteShift(btn) {
       runGuardedAction(btn, { key: 'deleteShift', loadingText: 'กำลังลบ...', lockMs: 500 }, () => {
-        const snapshot = cloneShifts(shifts);
-        delete shifts[selectedDateKey];
-        pushUndoSnapshot('การลบก๊ะ', snapshot);
-        safeWriteJSON('shiftflow_data', shifts);
-        closeShiftModal();
-        render();
+        const snapshot = cloneShifts(shifts); delete shifts[selectedDateKey];
+        pushUndoSnapshot('การลบก๊ะ', snapshot); safeWriteJSON('shiftflow_data', shifts); closeShiftModal(); render();
         showUndoToast('ลบก๊ะเรียบร้อยแม่', 'การลบก๊ะ');
       });
     }
