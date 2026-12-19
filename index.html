@@ -775,14 +775,14 @@
           </select>
         </div>
 
-        <!-- รายงานบัคหรือข้อผิดพลาด (ส่งเข้า Discord Webhook) -->
+        <!-- รายงานบัคหรือข้อผิดพลาด (ส่งเข้า Discord Webhook + จำกัด 3 ครั้ง/ชม.) -->
         <div class="pt-3 mt-2 border-t border-[#E5EAE7] space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="inline-flex items-center gap-1.5 font-semibold text-slate-800">
               <svg class="ico-sm text-rose-500"><use href="#i-bell"/></svg>
               <span>รายงานบัคหรือข้อผิดพลาด</span>
             </span>
-            <span id="bugCooldownStatus" class="text-[10px] text-slate-400">พร้อมส่ง</span>
+            <span id="bugCooldownStatus" class="text-[10px] text-slate-400 num-tab">ส่งได้อีก 3/ชม.</span>
           </div>
           <textarea id="bugReportInput" rows="3" maxlength="900" placeholder="เล่าอาการบัคหรือหน้าที่เพี้ยนได้เลยแม่ (ไม่แนบโน้ตหรือข้อมูลลับ)" class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-3 py-2 text-xs focus:outline-none focus:border-[#00A950] resize-none"></textarea>
           <button type="button" id="sendBugBtn" onclick="submitBugReport(this)" class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
@@ -838,6 +838,9 @@
     const CONSENT_VERSION = '1';
     const BUG_COOLDOWN_KEY = 'shiftflow_bug_last_sent';
     const BUG_COOLDOWN_MS = 60 * 1000;
+    const BUG_HISTORY_KEY = 'shiftflow_bug_history';
+    const BUG_MAX_PER_HOUR = 3;
+    const BUG_HOUR_MS = 60 * 60 * 1000;
     const BUG_WEBHOOK_URL = 'https://discord.com/api/webhooks/1529782652406599730/2Km1HWwJp9jS1xHdj9cpdVIK_P21C75H4HkPONSg7gqBh7jAMPtPgfM7IoBZFwULalD6';
 
     const DEFAULT_CONFIG = { baseSalary: 15000, mealRate: 50, closeRate: 50, sso: 845, pvdRate: 0, pvdBase: 'base' };
@@ -955,21 +958,50 @@
       } catch { return 0; }
     }
 
+    function getRecentBugTimestamps() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(BUG_HISTORY_KEY) || '[]');
+        if (!Array.isArray(raw)) return [];
+        const cutoff = Date.now() - BUG_HOUR_MS;
+        const recent = raw.map(Number).filter(ts => Number.isFinite(ts) && ts > cutoff);
+        localStorage.setItem(BUG_HISTORY_KEY, JSON.stringify(recent));
+        return recent;
+      } catch { return []; }
+    }
+
+    function recordBugTimestamp(ts = Date.now()) {
+      const recent = getRecentBugTimestamps();
+      recent.push(ts);
+      try { localStorage.setItem(BUG_HISTORY_KEY, JSON.stringify(recent)); } catch {}
+    }
+
     function updateBugCooldownUI() {
       const statusEl = document.getElementById('bugCooldownStatus');
       const btn = document.getElementById('sendBugBtn');
       if (!statusEl || !btn) return;
       const rem = getBugCooldownRemainingMs();
+      const recent = getRecentBugTimestamps();
+
       if (rem > 0) {
         const sec = Math.ceil(rem / 1000);
-        statusEl.textContent = `รออีก ${sec} วิ`;
+        statusEl.textContent = `รออีก ${sec} วิ (${recent.length}/${BUG_MAX_PER_HOUR}/ชม.)`;
         btn.disabled = true;
         btn.classList.add('opacity-60', 'cursor-not-allowed');
-      } else {
-        statusEl.textContent = 'พร้อมส่ง';
-        btn.disabled = false;
-        btn.classList.remove('opacity-60', 'cursor-not-allowed');
+        return;
       }
+
+      if (recent.length >= BUG_MAX_PER_HOUR) {
+        const oldest = Math.min(...recent);
+        const waitMin = Math.max(1, Math.ceil((oldest + BUG_HOUR_MS - Date.now()) / 60000));
+        statusEl.textContent = `ครบ 3/ชม. แล้ว (รอ ~${waitMin} นาที)`;
+        btn.disabled = true;
+        btn.classList.add('opacity-60', 'cursor-not-allowed');
+        return;
+      }
+
+      statusEl.textContent = `ส่งได้อีก ${BUG_MAX_PER_HOUR - recent.length}/ชม.`;
+      btn.disabled = false;
+      btn.classList.remove('opacity-60', 'cursor-not-allowed');
     }
 
     async function submitBugReport(btn) {
@@ -983,6 +1015,11 @@
       if (getBugCooldownRemainingMs() > 0) {
         updateBugCooldownUI();
         showToast('เพิ่งส่งไปหมาดๆ รอครบ 60 วิก่อนนะแม่');
+        return;
+      }
+      if (getRecentBugTimestamps().length >= BUG_MAX_PER_HOUR) {
+        updateBugCooldownUI();
+        showToast('ครบ 3 ครั้งต่อชั่วโมงแล้วนะแม่');
         return;
       }
 
@@ -1005,7 +1042,9 @@
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-        try { localStorage.setItem(BUG_COOLDOWN_KEY, String(Date.now())); } catch {}
+        const now = Date.now();
+        try { localStorage.setItem(BUG_COOLDOWN_KEY, String(now)); } catch {}
+        recordBugTimestamp(now);
         input.value = '';
         updateBugCooldownUI();
         showToast('ส่งรายงานบัคให้แม่แล้วค่าา');
