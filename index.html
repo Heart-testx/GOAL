@@ -210,25 +210,28 @@
           <svg class="ico-lg"><use href="#i-shield"/></svg>
         </span>
         <div>
-          <h2 id="consentTitle" class="text-sm font-bold tracking-tight">ข้อตกลงก่อนใช้งานครั้งแรก</h2>
-          <p class="text-[11px] text-emerald-50/90">ขึ้นเฉพาะตอนเปิดใช้ครั้งแรกเท่านั้นแม่</p>
+          <h2 id="consentTitle" class="text-sm font-bold tracking-tight">ข้อตกลงและคำชี้แจงก่อนใช้งาน</h2>
+          <p class="text-[11px] text-emerald-50/90">ขึ้นเฉพาะตอนเปิดใช้งานครั้งแรกเท่านั้นแม่</p>
         </div>
       </div>
 
       <div class="modal-body-scroll p-6 space-y-3.5 text-xs text-slate-600 leading-relaxed">
         <p class="text-slate-800 font-medium">
-          เว็บ <strong class="text-[#007A3B]">ไก่หยุด</strong> นี้สร้างขึ้นเพื่อใช้คุมกะและคำนวณรายรับเบื้องต้นด้วยตัวเอง <strong>ไม่ได้จัดทำขึ้นเพื่อสร้างรายได้หรือประกอบธุรกิจ</strong>
+          เว็บ <strong class="text-[#007A3B]">ไก่หยุด</strong> สร้างขึ้นเพื่อใช้ส่วนตัวสำหรับคุมกะและประเมินรายรับเบื้องต้น <strong>ไม่ได้สร้างเพื่อหารายได้หรือประกอบธุรกิจ</strong> และไม่ใช่ระบบบัญชี/HR อย่างเป็นทางการ
         </p>
+
         <ul class="space-y-2 list-disc pl-4">
-          <li>ระบบอาจมีข้อผิดพลาด จุดบัค หรือการคำนวณที่คลาดเคลื่อนจากสลิปจริงได้</li>
-          <li>ข้อมูลถูกเก็บไว้ในเบราว์เซอร์เครื่องนี้ (<code class="text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code>) แนะนำให้กด <strong>เซฟสำรอง</strong> เป็นระยะ</li>
-          <li>ผู้ใช้งานควรตรวจสอบยอดเงินจริงกับทางร้านหรือสลิปเงินเดือนทุกครั้ง</li>
+          <li><strong>บัคและข้อผิดพลาด:</strong> อาจมีบัค การปัดเศษ สูตรคำนวณไม่ตรงกับนโยบายร้าน หรือระบบขัดข้องโดยไม่แจ้งล่วงหน้า</li>
+          <li><strong>การอ้างอิงยอดเงิน:</strong> ตัวเลขทั้งหมดเป็นเพียงค่าประมาณการ ผู้ใช้ต้องตรวจสอบยอดจริงกับสลิปหรือฝ่ายบุคคลทุกครั้ง</li>
+          <li><strong>การจัดเก็บข้อมูล:</strong> ข้อมูลอยู่บนเบราว์เซอร์เครื่องนี้ (<code>localStorage</code>) อาจหายได้หากล้างแคช เปลี่ยนเครื่อง หรือไฟล์สำรองเสียหาย แนะนำให้กด <strong>เซฟสำรอง</strong> เป็นประจำ</li>
+          <li><strong>ความเป็นส่วนตัว:</strong> หลีกเลี่ยงการกรอกข้อมูลลับ เลขบัตร หรือรหัสผ่านลงในโน้ตหรือไฟล์สำรอง</li>
+          <li><strong>ความรับผิดชอบ:</strong> ผู้สร้างไม่รับผิดชอบต่อความเสียหาย รายได้คลาดเคลื่อน หรือการสูญเสียข้อมูลจากการใช้งานทุกกรณี</li>
         </ul>
 
         <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F8FAF9] border border-[#E5EAE7] cursor-pointer select-none mt-2">
           <input id="consentCheckbox" type="checkbox" onchange="toggleConsentSubmit()" class="mt-0.5 w-4 h-4 accent-[#00A950] rounded shrink-0" />
           <span class="text-xs font-medium text-slate-800">
-            ฉันเข้าใจและยินยอมรับทราบว่าเว็บนี้ใช้ส่วนตัว ไม่ได้สร้างรายได้ และอาจมีข้อผิดพลาดหรือจุดบัคได้
+            ฉันอ่านและยอมรับเงื่อนไขทั้งหมดแล้วว่าเว็บนี้ใช้ส่วนตัว ไม่ได้สร้างรายได้ อาจมีบัคหรือข้อมูลคลาดเคลื่อน และฉันต้องสำรอง/ตรวจสอบข้อมูลเอง
           </span>
         </label>
       </div>
@@ -777,6 +780,7 @@
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
     const ACTIVE_TAB_KEY = 'shiftflow_active_tab';
     const CONSENT_KEY = 'shiftflow_consent_accepted';
+    const CONSENT_VERSION = '1';
 
     const DEFAULT_CONFIG = { baseSalary: 15000, mealRate: 50, closeRate: 50, sso: 845, pvdRate: 0, pvdBase: 'base' };
     const TIME_PRESETS = {
@@ -808,7 +812,7 @@
     const THAI_DAYS = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
 
     function hasAcceptedConsent() {
-      try { return localStorage.getItem(CONSENT_KEY) === '1'; } catch { return false; }
+      try { return localStorage.getItem(CONSENT_KEY) === CONSENT_VERSION; } catch { return false; }
     }
 
     function initConsentGate() {
@@ -831,7 +835,7 @@
     function acceptConsent() {
       const cb = document.getElementById('consentCheckbox');
       if (!cb || !cb.checked) return;
-      try { localStorage.setItem(CONSENT_KEY, '1'); } catch {}
+      try { localStorage.setItem(CONSENT_KEY, CONSENT_VERSION); } catch {}
       const modal = document.getElementById('consentModal');
       if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
       document.body.classList.remove('overflow-hidden');
