@@ -202,7 +202,7 @@
 <body class="min-h-screen antialiased pb-24 sm:pb-12 bg-[#F3F6F4] ambient-bg text-slate-900">
   <div id="scrollProgress"></div>
 
-  <!-- First-time Consent Gate (บังคับติ๊กถูกก่อนเข้าใช้งานครั้งแรก) -->
+  <!-- First-time Consent Gate (บังคับติ๊กถูกก่อนเข้าใช้งานครั้งแรก + ใช้เปิดดูซ้ำจากหน้าตั้งค่าได้) -->
   <div id="consentModal" role="dialog" aria-modal="true" aria-labelledby="consentTitle" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md">
     <div class="modal-sheet bg-white rounded-3xl w-full max-w-md shadow-2xl border border-[#E5EAE7] animate-pop overflow-hidden">
       <div class="px-6 py-5 bg-gradient-to-r from-[#00A950] to-[#007A3B] text-white flex items-center gap-3">
@@ -211,7 +211,7 @@
         </span>
         <div>
           <h2 id="consentTitle" class="text-sm font-bold tracking-tight">ข้อตกลงและคำชี้แจงก่อนใช้งาน</h2>
-          <p class="text-[11px] text-emerald-50/90">ขึ้นเฉพาะตอนเปิดใช้งานครั้งแรกเท่านั้นแม่</p>
+          <p id="consentSubtitle" class="text-[11px] text-emerald-50/90">ขึ้นเฉพาะตอนเปิดใช้งานครั้งแรกเท่านั้นแม่</p>
         </div>
       </div>
 
@@ -228,17 +228,24 @@
           <li><strong>ความรับผิดชอบ:</strong> ผู้สร้างไม่รับผิดชอบต่อความเสียหาย รายได้คลาดเคลื่อน หรือการสูญเสียข้อมูลจากการใช้งานทุกกรณี</li>
         </ul>
 
-        <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F8FAF9] border border-[#E5EAE7] cursor-pointer select-none mt-2">
+        <label id="consentCheckboxWrap" class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F8FAF9] border border-[#E5EAE7] cursor-pointer select-none mt-2">
           <input id="consentCheckbox" type="checkbox" onchange="toggleConsentSubmit()" class="mt-0.5 w-4 h-4 accent-[#00A950] rounded shrink-0" />
           <span class="text-xs font-medium text-slate-800">
             ฉันอ่านและยอมรับเงื่อนไขทั้งหมดแล้วว่าเว็บนี้ใช้ส่วนตัว ไม่ได้สร้างรายได้ อาจมีบัคหรือข้อมูลคลาดเคลื่อน และฉันต้องสำรอง/ตรวจสอบข้อมูลเอง
           </span>
         </label>
+
+        <div id="consentAcceptedNotice" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs">
+          คุณได้กดยอมรับข้อตกลงนี้ไว้แล้ว <span id="consentModalAcceptedAt" class="font-semibold"></span>
+        </div>
       </div>
 
       <div class="px-6 py-4 bg-[#F8FAF9] border-t border-[#E5EAE7] flex justify-end">
         <button id="consentAcceptBtn" type="button" disabled onclick="acceptConsent()" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] disabled:opacity-45 disabled:cursor-not-allowed transition shadow-sm">
           ตกลงและเข้าใช้งานไก่หยุด
+        </button>
+        <button id="consentCloseViewBtn" type="button" onclick="closeConsentReview()" class="hidden w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition">
+          ปิดหน้าต่าง
         </button>
       </div>
     </div>
@@ -764,6 +771,33 @@
             <option value="gross">จากรวมรายรับ (ฐาน + ค่าข้าว + ปิดร้าน + OT)</option>
           </select>
         </div>
+
+        <!-- หมวดข้อตกลงที่ยอมรับแล้ว -->
+        <div class="pt-3 mt-2 border-t border-[#E5EAE7] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-slate-800">
+              <svg class="ico-sm text-[#00A950]"><use href="#i-shield"/></svg>
+              <span>ข้อตกลงการใช้งานที่ยอมรับแล้ว</span>
+            </span>
+            <span id="settingsConsentBadge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-semibold">ยอมรับแล้ว</span>
+          </div>
+          <div class="rounded-xl bg-[#F8FAF9] border border-[#E5EAE7] p-3 space-y-1.5 text-[11px] text-slate-600 leading-relaxed">
+            <p class="text-slate-700 font-medium">
+              เว็บนี้สร้างเพื่อใช้ส่วนตัวสำหรับคุมกะและประเมินรายรับเบื้องต้น <strong>ไม่ได้สร้างเพื่อหารายได้หรือประกอบธุรกิจ</strong> และไม่ใช่ระบบบัญชี/HR อย่างเป็นทางการ
+            </p>
+            <ul class="list-disc pl-4 space-y-1">
+              <li>อาจมีบัค การปัดเศษ หรือสูตรคำนวณไม่ตรงกับสลิปจริง</li>
+              <li>ควรตรวจสอบยอดจริงกับสลิปหรือฝ่ายบุคคลทุกครั้ง</li>
+              <li>ข้อมูลเก็บในเครื่องนี้ (<code>localStorage</code>) แนะนำให้กดเซฟสำรองเป็นระยะ</li>
+              <li>หลีกเลี่ยงการกรอกข้อมูลลับ เลขบัตร หรือรหัสผ่าน</li>
+              <li>ผู้สร้างไม่รับผิดชอบต่อความเสียหายหรือข้อมูลสูญหายทุกกรณี</li>
+            </ul>
+            <div class="pt-1.5 mt-1.5 border-t border-[#E5EAE7] flex items-center justify-between gap-2 text-[10px] text-slate-500">
+              <span id="settingsConsentDate">สถานะ: ยอมรับข้อตกลงแล้ว</span>
+              <button type="button" onclick="openConsentReview()" class="text-[#007A3B] font-semibold hover:underline shrink-0">เปิดดูแบบเต็ม</button>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="px-5 py-3 bg-[#F8FAF9] border-t border-[#E5EAE7] flex items-center justify-between gap-2">
         <button type="button" id="resetSettingsBtn" onclick="resetDefaultSettings(this)" class="px-3 py-2 text-xs font-medium text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition">คืนค่าเริ่มต้น</button>
@@ -780,6 +814,7 @@
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
     const ACTIVE_TAB_KEY = 'shiftflow_active_tab';
     const CONSENT_KEY = 'shiftflow_consent_accepted';
+    const CONSENT_TIME_KEY = 'shiftflow_consent_accepted_at';
     const CONSENT_VERSION = '1';
 
     const DEFAULT_CONFIG = { baseSalary: 15000, mealRate: 50, closeRate: 50, sso: 845, pvdRate: 0, pvdBase: 'base' };
@@ -815,14 +850,52 @@
       try { return localStorage.getItem(CONSENT_KEY) === CONSENT_VERSION; } catch { return false; }
     }
 
+    function getConsentTimestampText() {
+      try {
+        const raw = localStorage.getItem(CONSENT_TIME_KEY);
+        if (!raw) return '';
+        const d = new Date(raw);
+        if (Number.isNaN(d.getTime())) return '';
+        return `เมื่อ ${d.toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' })}`;
+      } catch { return ''; }
+    }
+
     function initConsentGate() {
       if (hasAcceptedConsent()) return;
       const modal = document.getElementById('consentModal');
       if (!modal) return;
+      document.getElementById('consentSubtitle').textContent = 'ขึ้นเฉพาะตอนเปิดใช้งานครั้งแรกเท่านั้นแม่';
+      document.getElementById('consentCheckboxWrap').classList.remove('hidden');
+      document.getElementById('consentAcceptedNotice').classList.add('hidden');
+      document.getElementById('consentAcceptBtn').classList.remove('hidden');
+      document.getElementById('consentCloseViewBtn').classList.add('hidden');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.classList.add('overflow-hidden');
       toggleConsentSubmit();
+    }
+
+    function openConsentReview() {
+      const modal = document.getElementById('consentModal');
+      if (!modal) return;
+      document.getElementById('consentSubtitle').textContent = 'ข้อตกลงที่บันทึกการยอมรับไว้แล้ว';
+      document.getElementById('consentCheckboxWrap').classList.add('hidden');
+      document.getElementById('consentAcceptedNotice').classList.remove('hidden');
+      const atText = getConsentTimestampText();
+      document.getElementById('consentModalAcceptedAt').textContent = atText ? `(${atText})` : '';
+      document.getElementById('consentAcceptBtn').classList.add('hidden');
+      document.getElementById('consentCloseViewBtn').classList.remove('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeConsentReview() {
+      if (!hasAcceptedConsent()) return;
+      const modal = document.getElementById('consentModal');
+      if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+      const settingsOpen = !document.getElementById('settingsModal').classList.contains('hidden');
+      if (!settingsOpen) document.body.classList.remove('overflow-hidden');
     }
 
     function toggleConsentSubmit() {
@@ -835,7 +908,10 @@
     function acceptConsent() {
       const cb = document.getElementById('consentCheckbox');
       if (!cb || !cb.checked) return;
-      try { localStorage.setItem(CONSENT_KEY, CONSENT_VERSION); } catch {}
+      try {
+        localStorage.setItem(CONSENT_KEY, CONSENT_VERSION);
+        localStorage.setItem(CONSENT_TIME_KEY, new Date().toISOString());
+      } catch {}
       const modal = document.getElementById('consentModal');
       if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
       document.body.classList.remove('overflow-hidden');
@@ -843,6 +919,7 @@
     }
 
     function isConsentLocked() {
+      if (hasAcceptedConsent()) return false;
       const modal = document.getElementById('consentModal');
       return modal && !modal.classList.contains('hidden');
     }
@@ -944,7 +1021,14 @@
       if (isConsentLocked()) return;
       const tag = document.activeElement && document.activeElement.tagName;
       const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
-      if (e.key === 'Escape') { closeShiftModal(); closeQuickFillModal(); closeSettings(); closeUpdatePopup(); return; }
+      if (e.key === 'Escape') {
+        const consentModal = document.getElementById('consentModal');
+        if (consentModal && !consentModal.classList.contains('hidden') && hasAcceptedConsent()) {
+          closeConsentReview();
+          return;
+        }
+        closeShiftModal(); closeQuickFillModal(); closeSettings(); closeUpdatePopup(); return;
+      }
       if (!isTyping && e.key === '[') changeCycle(-1);
       if (!isTyping && e.key === ']') changeCycle(1);
     });
@@ -1380,6 +1464,9 @@
       document.getElementById('setBaseSalary').value = config.baseSalary; document.getElementById('setMealRate').value = config.mealRate;
       document.getElementById('setCloseRate').value = config.closeRate; document.getElementById('setSSO').value = config.sso;
       document.getElementById('setPVDRate').value = String(config.pvdRate ?? 0); document.getElementById('setPVDBase').value = config.pvdBase || 'base';
+      const atText = getConsentTimestampText();
+      document.getElementById('settingsConsentBadge').textContent = hasAcceptedConsent() ? 'ยอมรับแล้ว' : 'ยังไม่ยอมรับ';
+      document.getElementById('settingsConsentDate').textContent = atText ? `ยอมรับ${atText}` : 'สถานะ: ยอมรับข้อตกลงแล้ว';
       openModalEl('settingsModal');
     }
     function resetDefaultSettings(btn) {
