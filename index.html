@@ -73,9 +73,7 @@
       transition: width 0.12s linear;
     }
 
-    button, [role="button"], .day-cell, input, select {
-      touch-action: manipulation;
-    }
+    button, [role="button"], .day-cell, input, select { touch-action: manipulation; }
     button, [role="button"], .day-cell {
       min-height: 36px;
       transition: transform 0.22s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease, opacity 0.2s ease;
@@ -86,11 +84,7 @@
     }
     button:active:not(:disabled), .day-cell:active { transform: scale(0.96); }
 
-    .btn-loading {
-      opacity: 0.72;
-      cursor: wait !important;
-      pointer-events: none;
-    }
+    .btn-loading { opacity: 0.72; cursor: wait !important; pointer-events: none; }
     .btn-spinner {
       display: inline-block;
       width: 12px;
@@ -103,6 +97,10 @@
     }
     @keyframes spinLoader { to { transform: rotate(360deg); } }
 
+    .ico { width: 15px; height: 15px; flex-shrink: 0; stroke-width: 2; }
+    .ico-sm { width: 13px; height: 13px; flex-shrink: 0; stroke-width: 2.1; }
+    .ico-lg { width: 18px; height: 18px; flex-shrink: 0; stroke-width: 2; }
+
     #globalLoadingVeil { transition: opacity 0.2s ease; }
 
     .day-cell { position: relative; overflow: hidden; }
@@ -112,6 +110,8 @@
       box-shadow: inset 0 0 0 1px rgba(0, 169, 80, 0.28), 0 10px 20px -14px rgba(0, 122, 59, 0.35);
       z-index: 2;
     }
+    .day-cell:hover .cell-ico { transform: scale(1.18) rotate(-4deg); }
+    .cell-ico { transition: transform 0.25s var(--ease-spring); }
     .day-cell::after {
       content: "";
       position: absolute;
@@ -159,6 +159,8 @@
       border-color: rgba(0, 169, 80, 0.35);
       box-shadow: 0 12px 24px -16px rgba(0, 122, 59, 0.25);
     }
+    .stat-tile:hover .tile-badge { transform: scale(1.1) rotate(5deg); }
+    .tile-badge { transition: transform 0.25s var(--ease-spring); }
 
     .live-dot { animation: pulseRing 2.2s ease-out infinite; }
     @keyframes pulseRing {
@@ -172,39 +174,17 @@
       backdrop-filter: blur(8px);
       animation: fadeBackdrop 0.18s ease-out both;
     }
-    .modal-sheet {
-      max-height: calc(100dvh - 2rem);
-      display: flex;
-      flex-direction: column;
-    }
-    .modal-body-scroll {
-      overflow-y: auto;
-      overscroll-behavior: contain;
-    }
+    .modal-sheet { max-height: calc(100dvh - 2rem); display: flex; flex-direction: column; }
+    .modal-body-scroll { overflow-y: auto; overscroll-behavior: contain; }
     @keyframes fadeBackdrop { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes cardEnter {
-      from { opacity: 0; transform: translateY(12px) scale(0.988); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes cellStagger {
-      from { opacity: 0; transform: translateY(8px) scale(0.975); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    @keyframes cardEnter { from { opacity: 0; transform: translateY(12px) scale(0.988); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes cellStagger { from { opacity: 0; transform: translateY(8px) scale(0.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .animate-cell { animation: cellStagger 0.3s var(--ease-spring) both; }
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.94) translateY(14px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.94) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .animate-pop { animation: popIn 0.25s var(--ease-spring) both; }
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.94); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(14px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .animate-toast { animation: toastIn 0.25s var(--ease-spring) both; }
-    @keyframes numPop {
-      0% { transform: translateY(3px) scale(0.98); opacity: 0.72; }
-      100% { transform: translateY(0) scale(1); opacity: 1; }
-    }
+    @keyframes numPop { 0% { transform: translateY(3px) scale(0.98); opacity: 0.72; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
     .num-pop { animation: numPop 0.28s var(--ease-spring) both; }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -222,6 +202,70 @@
 <body class="min-h-screen antialiased pb-24 sm:pb-12 bg-[#F3F6F4] ambient-bg text-slate-900">
   <div id="scrollProgress"></div>
 
+  <!-- Shared SVG Icon Sprite -->
+  <svg class="hidden" aria-hidden="true">
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+    </symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/>
+    </symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>
+    </symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M7 7c0-1.5 1-2 1-3"/><path d="M12 7c0-1.5 1-2 1-3"/><path d="M17 7c0-1.5 1-2 1-3"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+    </symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+    </symbol>
+    <symbol id="i-feather" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+    </symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+    </symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
+    </symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+    </symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5Z"/>
+    </symbol>
+  </svg>
+
   <div id="globalLoadingVeil" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-900/35 backdrop-blur-sm" role="status" aria-live="polite">
     <div class="bg-white rounded-2xl px-5 py-4 shadow-2xl border border-[#E5EAE7] flex items-center gap-3 text-xs font-semibold text-slate-800 animate-pop">
       <span class="btn-spinner text-[#00A950]"></span>
@@ -234,7 +278,7 @@
   <div id="updateBanner" class="hidden bg-[#007A3B] text-white border-b border-emerald-700/30 animate-pop">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3 text-xs">
       <div class="flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-200 live-dot"></span>
+        <svg class="ico-sm text-emerald-200"><use href="#i-sparkles"/></svg>
         <span>มีของใหม่มาเสิร์ฟ <strong id="newVersionLabel" class="font-semibold text-white"></strong> — ข้อมูลแม่ไม่หายแน่นอน</span>
       </div>
       <button onclick="openUpdatePopup()" class="shrink-0 px-2.5 py-1 rounded-md bg-white text-[#007A3B] font-semibold hover:bg-emerald-50 transition">
@@ -246,7 +290,7 @@
   <div id="cutoffAlertBanner" class="hidden bg-amber-50 text-amber-900 border-b border-amber-200 animate-pop">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3 text-xs">
       <div class="flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 live-dot"></span>
+        <svg class="ico-sm text-amber-600"><use href="#i-bell"/></svg>
         <span id="cutoffAlertText">ใกล้ถึงวันตัดยอด 20 แล้วแม่ เช็กกะด่วนก่อนโดนหัก!</span>
       </div>
       <button onclick="dismissCutoffAlert()" class="text-[11px] font-semibold text-amber-800 hover:text-amber-950 underline shrink-0">
@@ -258,24 +302,29 @@
   <header class="bg-white/90 backdrop-blur-xl border-b border-[#E5EAE7] sticky top-0 z-20">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 shrink-0">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#00A950] live-dot"></span>
+        <span class="w-6 h-6 rounded-lg bg-emerald-50 border border-emerald-200/80 text-[#00A950] flex items-center justify-center live-dot">
+          <svg class="ico-sm"><use href="#i-flame"/></svg>
+        </span>
         <span class="text-sm font-bold tracking-tight text-slate-900">ไก่หยุด</span>
         <span id="versionTag" class="text-[11px] text-slate-400 font-normal num-tab"></span>
       </div>
 
       <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar">
-        <button id="headerUpdateBtn" onclick="openUpdatePopup()" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-[#007A3B] hover:bg-emerald-50 rounded-lg transition shrink-0" title="รีเฟรชโค้ดใหม่แบบตัวแม่ ข้อมูลไม่หาย">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#00A950]"></span>
+        <button id="headerUpdateBtn" onclick="openUpdatePopup()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-[#007A3B] hover:bg-emerald-50 rounded-lg transition shrink-0" title="รีเฟรชโค้ดใหม่แบบตัวแม่ ข้อมูลไม่หาย">
+          <svg class="ico-sm text-[#00A950]"><use href="#i-refresh"/></svg>
           <span>อัปเดต</span>
         </button>
-        <button id="backupBtn" onclick="backupDataJSON(this)" class="px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition shrink-0" title="เซฟไฟล์สำรองเก็บไว้">
-          เซฟสำรอง
+        <button id="backupBtn" onclick="backupDataJSON(this)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition shrink-0" title="เซฟไฟล์สำรองเก็บไว้">
+          <svg class="ico-sm"><use href="#i-download"/></svg>
+          <span>เซฟสำรอง</span>
         </button>
-        <button id="restoreBtn" onclick="triggerRestoreFile(this)" class="px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition shrink-0" title="ดึงไฟล์เก่ากลับมา">
-          ดึงไฟล์
+        <button id="restoreBtn" onclick="triggerRestoreFile(this)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition shrink-0" title="ดึงไฟล์เก่ากลับมา">
+          <svg class="ico-sm"><use href="#i-upload"/></svg>
+          <span>ดึงไฟล์</span>
         </button>
-        <button id="csvBtn" onclick="exportCSV(this)" class="px-2.5 py-1.5 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-lg transition shrink-0">
-          CSV ปังๆ
+        <button id="csvBtn" onclick="exportCSV(this)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-lg transition shrink-0">
+          <svg class="ico-sm"><use href="#i-sheet"/></svg>
+          <span>CSV ปังๆ</span>
         </button>
       </div>
     </div>
@@ -292,8 +341,14 @@
       </div>
 
       <div class="hidden sm:inline-flex p-1 rounded-xl bg-white border border-[#E5EAE7] self-start sm:self-auto shadow-sm" role="tablist">
-        <button id="tabOverview" role="tab" aria-selected="true" onclick="switchCategory('overview')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#00A950] text-white transition">ภาพรวม & รายรับจึ้งๆ</button>
-        <button id="tabCalendar" role="tab" aria-selected="false" onclick="switchCategory('calendar')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">ปฏิทินคุมกะ</button>
+        <button id="tabOverview" role="tab" aria-selected="true" onclick="switchCategory('overview')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#00A950] text-white transition">
+          <svg class="ico-sm"><use href="#i-wallet"/></svg>
+          <span>ภาพรวม & รายรับจึ้งๆ</span>
+        </button>
+        <button id="tabCalendar" role="tab" aria-selected="false" onclick="switchCategory('calendar')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+          <svg class="ico-sm"><use href="#i-calendar"/></svg>
+          <span>ปฏิทินคุมกะ</span>
+        </button>
       </div>
     </div>
 
@@ -304,6 +359,7 @@
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 relative">
             <div>
               <div class="flex items-center gap-2 text-xs text-emerald-50/95">
+                <svg class="ico-sm text-emerald-100"><use href="#i-sparkles"/></svg>
                 <span>รายรับสุทธิตัวแม่ (ประมาณการ)</span>
                 <span>•</span>
                 <span id="cycleBadge" class="font-medium text-white num-tab"></span>
@@ -315,11 +371,11 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2 text-xs num-tab">
-              <span class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-white">ลุยงาน <strong class="font-semibold" id="workDaysCount">0 วัน</strong></span>
-              <span class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-white">ปิดร้านฉ่ำ <strong class="font-semibold" id="closeShiftCount">0 กะ</strong></span>
-              <span class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-white">OT จุกๆ <strong class="font-semibold" id="otHoursCount">0 ชม.</strong></span>
-              <span class="px-3 py-1.5 rounded-full bg-black/15 text-emerald-50">ป่วยขอพัก <strong class="font-semibold" id="sickDaysCount">0 วัน</strong></span>
-              <span class="px-3 py-1.5 rounded-full bg-black/15 text-emerald-50">ยังว่าง <strong class="font-semibold" id="missingDaysCount">0 วัน</strong></span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-white"><svg class="ico-sm"><use href="#i-sun"/></svg>ลุยงาน <strong class="font-semibold" id="workDaysCount">0 วัน</strong></span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-white"><svg class="ico-sm"><use href="#i-moon"/></svg>ปิดร้านฉ่ำ <strong class="font-semibold" id="closeShiftCount">0 กะ</strong></span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-white"><svg class="ico-sm"><use href="#i-zap"/></svg>OT จุกๆ <strong class="font-semibold" id="otHoursCount">0 ชม.</strong></span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/15 text-emerald-50"><svg class="ico-sm"><use href="#i-heart"/></svg>ป่วยขอพัก <strong class="font-semibold" id="sickDaysCount">0 วัน</strong></span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/15 text-emerald-50"><svg class="ico-sm"><use href="#i-calendar"/></svg>ยังว่าง <strong class="font-semibold" id="missingDaysCount">0 วัน</strong></span>
             </div>
           </div>
         </div>
@@ -338,22 +394,34 @@
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <div class="stat-tile bg-[#F8FAF9] border border-[#E5EAE7] rounded-2xl p-4">
-              <div class="text-slate-500 text-[11px]">ฐานเงินเดือน</div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500 text-[11px]">ฐานเงินเดือน</span>
+                <span class="tile-badge w-7 h-7 rounded-xl bg-emerald-50 text-[#00A950] flex items-center justify-center"><svg class="ico"><use href="#i-wallet"/></svg></span>
+              </div>
               <div class="text-base font-bold text-slate-900 mt-1.5 num-tab" id="baseSalaryDisplay">฿15,000</div>
               <div class="text-[11px] text-slate-400 mt-0.5 num-tab" id="hourlyRateHint">62.50 ฿/ชม.</div>
             </div>
             <div class="stat-tile bg-[#F8FAF9] border border-[#E5EAE7] rounded-2xl p-4">
-              <div class="text-slate-500 text-[11px]">ค่าข้าวนัวๆ</div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500 text-[11px]">ค่าข้าวนัวๆ</span>
+                <span class="tile-badge w-7 h-7 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><svg class="ico"><use href="#i-bowl"/></svg></span>
+              </div>
               <div class="text-base font-bold text-slate-900 mt-1.5 num-tab" id="mealTotalDisplay">฿0</div>
               <div class="text-[11px] text-slate-400 mt-0.5 num-tab" id="mealHint">0 วัน × 50฿</div>
             </div>
             <div class="stat-tile bg-[#F8FAF9] border border-[#E5EAE7] rounded-2xl p-4">
-              <div class="text-slate-500 text-[11px]">ค่าปิดร้าน (OP)</div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500 text-[11px]">ค่าปิดร้าน (OP)</span>
+                <span class="tile-badge w-7 h-7 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center"><svg class="ico"><use href="#i-moon"/></svg></span>
+              </div>
               <div class="text-base font-bold text-violet-700 mt-1.5 num-tab" id="closeBonusDisplay">฿0</div>
               <div class="text-[11px] text-slate-400 mt-0.5 num-tab" id="closeHint">0 กะ × 50฿</div>
             </div>
             <div class="stat-tile bg-[#F8FAF9] border border-[#E5EAE7] rounded-2xl p-4">
-              <div class="text-slate-500 text-[11px]">ค่า OT ตัวตึง</div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500 text-[11px]">ค่า OT ตัวตึง</span>
+                <span class="tile-badge w-7 h-7 rounded-xl bg-teal-50 text-[#007A3B] flex items-center justify-center"><svg class="ico"><use href="#i-zap"/></svg></span>
+              </div>
               <div class="text-base font-bold text-[#007A3B] mt-1.5 num-tab" id="otTotalDisplay">฿0</div>
               <div class="text-[11px] text-slate-400 mt-0.5 num-tab" id="otBreakdownHint">ไม่มี OT</div>
             </div>
@@ -361,7 +429,7 @@
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#E5EAE7] text-xs">
             <div class="flex flex-wrap items-center gap-4 text-slate-500 num-tab">
-              <span>ประกันสังคม <strong class="text-rose-600 font-semibold" id="ssoDisplay">-฿845</strong></span>
+              <span class="inline-flex items-center gap-1.5"><svg class="ico-sm text-rose-500"><use href="#i-shield"/></svg>ประกันสังคม <strong class="text-rose-600 font-semibold" id="ssoDisplay">-฿845</strong></span>
               <span>กองทุนสำรองฯ <strong class="text-rose-600 font-semibold" id="pvdDisplay">-฿0</strong></span>
             </div>
 
@@ -374,10 +442,19 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="openSettings()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-medium transition">ตั้งเรตเงินเดือน</button>
-              <button id="copySummaryBtn" onclick="copyCycleSummary(this)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-medium transition">ก๊อปสรุปส่งกลุ่ม</button>
+              <button onclick="openSettings()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-medium transition">
+                <svg class="ico-sm"><use href="#i-sliders"/></svg>
+                <span>ตั้งเรตเงินเดือน</span>
+              </button>
+              <button id="copySummaryBtn" onclick="copyCycleSummary(this)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-medium transition">
+                <svg class="ico-sm"><use href="#i-copy"/></svg>
+                <span>ก๊อปสรุปส่งกลุ่ม</span>
+              </button>
             </div>
-            <button onclick="switchCategory('calendar')" class="px-4 py-2.5 rounded-xl bg-[#00A950] text-white text-xs font-semibold hover:bg-[#008F44] transition shadow-md shadow-emerald-600/25">ไปลุยปฏิทินกะงาน →</button>
+            <button onclick="switchCategory('calendar')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#00A950] text-white text-xs font-semibold hover:bg-[#008F44] transition shadow-md shadow-emerald-600/25">
+              <svg class="ico-sm"><use href="#i-calendar"/></svg>
+              <span>ไปลุยปฏิทินกะงาน →</span>
+            </button>
           </div>
         </div>
       </div>
@@ -386,17 +463,26 @@
     <section id="sectionCalendar" class="hidden k-surface-card rounded-3xl overflow-hidden">
       <div class="px-4 sm:px-5 py-3.5 border-b border-[#E5EAE7] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F9FBFA]">
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openQuickFillModal()" class="px-3 py-1.5 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl transition shadow-sm">+ รัวกะด่วน</button>
-          <button id="copyPrevBtn" onclick="copyPreviousCycle(this)" class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition">ก๊อปรอบก่อนมาแปะ</button>
-          <button id="filterMissingBtn" onclick="toggleMissingFilter()" class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition">ส่องวันยังว่าง</button>
+          <button onclick="openQuickFillModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl transition shadow-sm">
+            <svg class="ico-sm"><use href="#i-sparkles"/></svg>
+            <span>รัวกะด่วน</span>
+          </button>
+          <button id="copyPrevBtn" onclick="copyPreviousCycle(this)" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition">
+            <svg class="ico-sm"><use href="#i-copy"/></svg>
+            <span>ก๊อปรอบก่อนมาแปะ</span>
+          </button>
+          <button id="filterMissingBtn" onclick="toggleMissingFilter()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition">
+            <svg class="ico-sm"><use href="#i-filter"/></svg>
+            <span>ส่องวันยังว่าง</span>
+          </button>
         </div>
 
         <div class="flex flex-wrap items-center gap-3.5 text-[11px] text-slate-600">
-          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>เช้าสดใส</span>
-          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-500"></span>กลางกรุบ</span>
-          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-violet-500"></span>ปิดฉ่ำ (+50)</span>
-          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500"></span>ป่วยขอพัก</span>
-          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-400"></span>ไก่หยุด</span>
+          <span class="inline-flex items-center gap-1"><svg class="ico-sm text-amber-500"><use href="#i-sun"/></svg>เช้าสดใส</span>
+          <span class="inline-flex items-center gap-1"><svg class="ico-sm text-sky-500"><use href="#i-clock"/></svg>กลางกรุบ</span>
+          <span class="inline-flex items-center gap-1"><svg class="ico-sm text-violet-500"><use href="#i-moon"/></svg>ปิดฉ่ำ (+50)</span>
+          <span class="inline-flex items-center gap-1"><svg class="ico-sm text-rose-500"><use href="#i-heart"/></svg>ป่วยขอพัก</span>
+          <span class="inline-flex items-center gap-1"><svg class="ico-sm text-slate-500"><use href="#i-feather"/></svg>ไก่หยุด</span>
         </div>
       </div>
 
@@ -415,10 +501,10 @@
   </main>
 
   <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-xl border-t border-[#E5EAE7] px-2 py-1.5 grid grid-cols-4 gap-1 shadow-[0_-6px_20px_-10px_rgba(17,24,39,0.12)]">
-    <button id="mNavOverview" onclick="switchCategory('overview')" class="flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-semibold text-[#007A3B] bg-emerald-50"><span>ภาพรวม</span></button>
-    <button id="mNavCalendar" onclick="switchCategory('calendar')" class="flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-medium text-slate-500"><span>ปฏิทิน</span></button>
-    <button onclick="openQuickFillModal()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-semibold text-[#00A950]"><span>รัวกะ</span></button>
-    <button onclick="openSettings()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-medium text-slate-500"><span>ตั้งเรต</span></button>
+    <button id="mNavOverview" onclick="switchCategory('overview')" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-semibold text-[#007A3B] bg-emerald-50"><svg class="ico-sm"><use href="#i-wallet"/></svg><span>ภาพรวม</span></button>
+    <button id="mNavCalendar" onclick="switchCategory('calendar')" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-medium text-slate-500"><svg class="ico-sm"><use href="#i-calendar"/></svg><span>ปฏิทิน</span></button>
+    <button onclick="openQuickFillModal()" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-semibold text-[#00A950]"><svg class="ico-sm"><use href="#i-sparkles"/></svg><span>รัวกะ</span></button>
+    <button onclick="openSettings()" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-medium text-slate-500"><svg class="ico-sm"><use href="#i-sliders"/></svg><span>ตั้งเรต</span></button>
   </nav>
 
   <div id="toastContainer" class="fixed bottom-20 sm:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
@@ -428,11 +514,11 @@
     <div class="modal-sheet bg-white rounded-2xl w-full max-w-sm shadow-2xl border border-[#E5EAE7] animate-pop overflow-hidden">
       <div class="modal-body-scroll p-5 space-y-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-[#00A950] live-dot"></span>
+          <span class="w-6 h-6 rounded-lg bg-emerald-50 text-[#00A950] flex items-center justify-center"><svg class="ico-sm"><use href="#i-refresh"/></svg></span>
           <h3 id="updatePopupTitle" class="text-sm font-semibold text-slate-900">อัปเดตความปัง & ล้างแคช</h3>
         </div>
         <p id="updatePopupMessage" class="text-xs text-slate-600 leading-relaxed">
-          เดี๋ยวเคลียร์แคชให้ใหม่เอี่ยม (v1.5.0) ข้อมูลกะงานกับเงินเดือนแม่ยังอยู่ครบไม่หายแน่นอนค่าา
+          เดี๋ยวเคลียร์แคชให้ใหม่เอี่ยม (v1.6.0) ข้อมูลกะงานกับเงินเดือนแม่ยังอยู่ครบไม่หายแน่นอนค่าา
         </p>
       </div>
       <div class="px-5 py-3 bg-[#F8FAF9] border-t border-[#E5EAE7] flex justify-end gap-2">
@@ -445,9 +531,12 @@
   <div id="quickFillModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeQuickFillModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
     <div class="modal-sheet bg-white rounded-2xl w-full max-w-md shadow-2xl border border-[#E5EAE7] animate-pop overflow-hidden">
       <div class="px-5 py-4 border-b border-[#E5EAE7] flex items-center justify-between">
-        <div>
-          <h3 class="text-sm font-semibold text-slate-900">รัวกะด่วนแบบตัวแม่</h3>
-          <p class="text-[11px] text-slate-500">จิ้มวันในสัปดาห์หรือช่วงวัน แล้วลงทีเดียวจบๆ</p>
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-emerald-50 text-[#00A950] flex items-center justify-center"><svg class="ico"><use href="#i-sparkles"/></svg></span>
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900">รัวกะด่วนแบบตัวแม่</h3>
+            <p class="text-[11px] text-slate-500">จิ้มวันในสัปดาห์หรือช่วงวัน แล้วลงทีเดียวจบๆ</p>
+          </div>
         </div>
         <button onclick="closeQuickFillModal()" class="px-2.5 py-1 text-slate-400 hover:text-slate-800 rounded-lg hover:bg-slate-100" aria-label="ปิด">✕</button>
       </div>
@@ -503,9 +592,12 @@
   <div id="shiftModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeShiftModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
     <div class="modal-sheet bg-white rounded-2xl w-full max-w-md shadow-2xl border border-[#E5EAE7] animate-pop overflow-hidden">
       <div class="px-5 py-4 border-b border-[#E5EAE7] flex items-center justify-between">
-        <div>
-          <h3 class="text-sm font-semibold text-slate-900 num-tab" id="modalDateTitle">ลงกะวันไหนดีแม่</h3>
-          <p class="text-[11px] text-slate-500">จิ้มเลือกกะแล้วเซฟให้ฉ่ำ</p>
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-emerald-50 text-[#00A950] flex items-center justify-center"><svg class="ico"><use href="#i-calendar"/></svg></span>
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900 num-tab" id="modalDateTitle">ลงกะวันไหนดีแม่</h3>
+            <p class="text-[11px] text-slate-500">จิ้มเลือกกะแล้วเซฟให้ฉ่ำ</p>
+          </div>
         </div>
         <button onclick="closeShiftModal()" class="px-2.5 py-1 text-slate-400 hover:text-slate-800 rounded-lg hover:bg-slate-100" aria-label="ปิด">✕</button>
       </div>
@@ -514,23 +606,23 @@
           <label class="block text-xs font-medium text-slate-700 mb-2">ฟีลกะวันนี้</label>
           <div class="grid grid-cols-2 gap-2" id="shiftTypeButtons">
             <button type="button" data-type="morning" onclick="selectShiftType('morning')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><span class="w-2 h-2 rounded-full bg-amber-500"></span>เช้าสดใส</div>
-              <div class="text-[11px] text-slate-500 mt-0.5 pl-3.5 num-tab">08:00 / 09:00</div>
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-amber-500"><use href="#i-sun"/></svg>เช้าสดใส</div>
+              <div class="text-[11px] text-slate-500 mt-0.5 pl-5 num-tab">08:00 / 09:00</div>
             </button>
             <button type="button" data-type="mid" onclick="selectShiftType('mid')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><span class="w-2 h-2 rounded-full bg-sky-500"></span>กลางกรุบ</div>
-              <div class="text-[11px] text-slate-500 mt-0.5 pl-3.5 num-tab">10:00 - 13:00</div>
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-sky-500"><use href="#i-clock"/></svg>กลางกรุบ</div>
+              <div class="text-[11px] text-slate-500 mt-0.5 pl-5 num-tab">10:00 - 13:00</div>
             </button>
             <button type="button" data-type="close" onclick="selectShiftType('close')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><span class="w-2 h-2 rounded-full bg-violet-500"></span>ปิดฉ่ำ (+50฿)</div>
-              <div class="text-[11px] text-slate-500 mt-0.5 pl-3.5 num-tab">16:00 - 01:00</div>
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-violet-500"><use href="#i-moon"/></svg>ปิดฉ่ำ (+50฿)</div>
+              <div class="text-[11px] text-slate-500 mt-0.5 pl-5 num-tab">16:00 - 01:00</div>
             </button>
             <button type="button" data-type="sick" onclick="selectShiftType('sick')" class="shift-btn py-2.5 px-3 rounded-xl border text-left transition">
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><span class="w-2 h-2 rounded-full bg-rose-500"></span>ป่วยขอพัก</div>
-              <div class="text-[11px] text-slate-500 mt-0.5 pl-3.5">มีตังค์ / อดค่าข้าว</div>
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-rose-500"><use href="#i-heart"/></svg>ป่วยขอพัก</div>
+              <div class="text-[11px] text-slate-500 mt-0.5 pl-5">มีตังค์ / อดค่าข้าว</div>
             </button>
             <button type="button" data-type="off" onclick="selectShiftType('off')" class="shift-btn col-span-2 py-2.5 px-3 rounded-xl border text-left transition">
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><span class="w-2 h-2 rounded-full bg-slate-400"></span>ไก่หยุด (OFF)</div>
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-900"><svg class="ico-sm text-slate-500"><use href="#i-feather"/></svg>ไก่หยุด (OFF)</div>
             </button>
           </div>
         </div>
@@ -540,11 +632,11 @@
         </div>
         <div id="allowanceSection" class="space-y-2">
           <label class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-[#E5EAE7] bg-[#F8FAF9] cursor-pointer">
-            <span class="text-xs text-slate-800 num-tab">ค่าข้าวนัวๆ (+<span id="modalMealRate">50</span>฿)</span>
+            <span class="inline-flex items-center gap-2 text-xs text-slate-800 num-tab"><svg class="ico-sm text-amber-600"><use href="#i-bowl"/></svg>ค่าข้าวนัวๆ (+<span id="modalMealRate">50</span>฿)</span>
             <input type="checkbox" id="mealToggle" onchange="updateModalLiveImpact()" class="w-4 h-4 accent-[#00A950] rounded">
           </label>
           <label class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-[#E5EAE7] bg-[#F8FAF9] cursor-pointer">
-            <span class="text-xs text-slate-800 num-tab">ค่าปิดร้าน / OP (+<span id="modalCloseRate">50</span>฿)</span>
+            <span class="inline-flex items-center gap-2 text-xs text-slate-800 num-tab"><svg class="ico-sm text-violet-600"><use href="#i-moon"/></svg>ค่าปิดร้าน / OP (+<span id="modalCloseRate">50</span>฿)</span>
             <input type="checkbox" id="closeBonusToggle" onchange="updateModalLiveImpact()" class="w-4 h-4 accent-[#00A950] rounded">
           </label>
         </div>
@@ -568,7 +660,7 @@
           <input type="text" id="noteInput" class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-3 py-2.5 text-xs focus:outline-none focus:border-[#00A950]" placeholder="ใส่ก็ได้ไม่ใส่ก็ได้แม่">
         </div>
         <div class="px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs num-tab">
-          <span class="text-slate-700">วันนี้บวกเพิ่มให้แม่</span>
+          <span class="inline-flex items-center gap-1.5 text-slate-700"><svg class="ico-sm text-[#00A950]"><use href="#i-zap"/></svg>วันนี้บวกเพิ่มให้แม่</span>
           <span id="modalLiveImpact" class="font-semibold text-[#007A3B]">+฿0.00</span>
         </div>
       </div>
@@ -585,7 +677,10 @@
   <div id="settingsModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeSettings()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
     <div class="modal-sheet bg-white rounded-2xl w-full max-w-sm shadow-2xl border border-[#E5EAE7] animate-pop overflow-hidden">
       <div class="px-5 py-4 border-b border-[#E5EAE7] flex items-center justify-between">
-        <h3 class="text-sm font-semibold text-slate-900">ตั้งเรตเงินเดือนตัวแม่</h3>
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-emerald-50 text-[#00A950] flex items-center justify-center"><svg class="ico"><use href="#i-sliders"/></svg></span>
+          <h3 class="text-sm font-semibold text-slate-900">ตั้งเรตเงินเดือนตัวแม่</h3>
+        </div>
         <button onclick="closeSettings()" class="px-2.5 py-1 text-slate-400 hover:text-slate-800 rounded-lg hover:bg-slate-100" aria-label="ปิด">✕</button>
       </div>
       <div class="modal-body-scroll p-5 space-y-3 text-xs">
@@ -639,7 +734,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.5.0';
+    const APP_VERSION = '1.6.0';
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
     const ACTIVE_TAB_KEY = 'shiftflow_active_tab';
 
@@ -663,11 +758,11 @@
       off: { type: 'off', time: 'ไก่หยุด', meal: false, closeBonus: false }
     };
     const SHIFT_META = {
-      morning: { label: 'เช้าสดใส', dot: 'bg-amber-500', chip: 'bg-amber-50 text-amber-800 border-amber-200' },
-      mid: { label: 'กลางกรุบ', dot: 'bg-sky-500', chip: 'bg-sky-50 text-sky-800 border-sky-200' },
-      close: { label: 'ปิดฉ่ำ', dot: 'bg-violet-500', chip: 'bg-violet-50 text-violet-800 border-violet-200' },
-      sick: { label: 'ป่วยขอพัก', dot: 'bg-rose-500', chip: 'bg-rose-50 text-rose-800 border-rose-200' },
-      off: { label: 'ไก่หยุด', dot: 'bg-slate-400', chip: 'bg-slate-100 text-slate-600 border-slate-200' }
+      morning: { label: 'เช้าสดใส', icon: 'i-sun', chip: 'bg-amber-50 text-amber-800 border-amber-200' },
+      mid: { label: 'กลางกรุบ', icon: 'i-clock', chip: 'bg-sky-50 text-sky-800 border-sky-200' },
+      close: { label: 'ปิดฉ่ำ', icon: 'i-moon', chip: 'bg-violet-50 text-violet-800 border-violet-200' },
+      sick: { label: 'ป่วยขอพัก', icon: 'i-heart', chip: 'bg-rose-50 text-rose-800 border-rose-200' },
+      off: { label: 'ไก่หยุด', icon: 'i-feather', chip: 'bg-slate-100 text-slate-600 border-slate-200' }
     };
     const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
     const THAI_DAYS = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
@@ -724,9 +819,8 @@
       }
       if (veilText) setGlobalLoading(true, veilText);
 
-      try {
-        return await fn();
-      } finally {
+      try { return await fn(); }
+      finally {
         if (veilText) setGlobalLoading(false);
         setTimeout(() => {
           if (btn && prevHtml !== null) {
@@ -740,28 +834,21 @@
     }
 
     function openModalEl(id) {
-      if (!lastFocusedBeforeModal && document.activeElement instanceof HTMLElement) {
-        lastFocusedBeforeModal = document.activeElement;
-      }
+      if (!lastFocusedBeforeModal && document.activeElement instanceof HTMLElement) lastFocusedBeforeModal = document.activeElement;
       const m = document.getElementById(id);
       if (!m) return;
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      m.classList.remove('hidden'); m.classList.add('flex');
       document.body.classList.add('overflow-hidden');
     }
 
     function closeModalEl(id) {
       const m = document.getElementById(id);
       if (!m) return;
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-      const anyOpen = ['updatePopupModal', 'quickFillModal', 'shiftModal', 'settingsModal']
-        .some(mid => !document.getElementById(mid).classList.contains('hidden'));
+      m.classList.add('hidden'); m.classList.remove('flex');
+      const anyOpen = ['updatePopupModal', 'quickFillModal', 'shiftModal', 'settingsModal'].some(mid => !document.getElementById(mid).classList.contains('hidden'));
       if (!anyOpen) {
         document.body.classList.remove('overflow-hidden');
-        if (lastFocusedBeforeModal && lastFocusedBeforeModal.isConnected) {
-          lastFocusedBeforeModal.focus({ preventScroll: true });
-        }
+        if (lastFocusedBeforeModal && lastFocusedBeforeModal.isConnected) lastFocusedBeforeModal.focus({ preventScroll: true });
         lastFocusedBeforeModal = null;
       }
     }
@@ -775,10 +862,7 @@
     document.addEventListener('keydown', (e) => {
       const tag = document.activeElement && document.activeElement.tagName;
       const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
-      if (e.key === 'Escape') {
-        closeShiftModal(); closeQuickFillModal(); closeSettings(); closeUpdatePopup();
-        return;
-      }
+      if (e.key === 'Escape') { closeShiftModal(); closeQuickFillModal(); closeSettings(); closeUpdatePopup(); return; }
       if (!isTyping && e.key === '[') changeCycle(-1);
       if (!isTyping && e.key === ']') changeCycle(1);
     });
@@ -786,16 +870,14 @@
     function replayNumPop(id) {
       const el = document.getElementById(id);
       if (!el) return;
-      el.classList.remove('num-pop');
-      void el.offsetWidth;
-      el.classList.add('num-pop');
+      el.classList.remove('num-pop'); void el.offsetWidth; el.classList.add('num-pop');
     }
 
     function showToast(message) {
       const container = document.getElementById('toastContainer');
       const el = document.createElement('div');
       el.className = 'animate-toast px-3.5 py-2.5 rounded-xl bg-slate-900 text-xs text-white shadow-xl flex items-center gap-2';
-      el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>${message}</span>`;
+      el.innerHTML = `<svg class="ico-sm text-emerald-400"><use href="#i-sparkles"/></svg><span>${message}</span>`;
       container.appendChild(el);
       setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; el.style.transition = 'all 0.24s ease'; setTimeout(() => el.remove(), 260); }, 2300);
     }
@@ -803,16 +885,13 @@
     function copyCycleSummary(btn) {
       if (!latestSummaryText) return;
       runGuardedAction(btn, { key: 'copySummary', loadingText: 'กำลังก๊อป...', lockMs: 700 }, async () => {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          try { await navigator.clipboard.writeText(latestSummaryText); showToast('ก๊อปสรุปส่งกลุ่มแล้วแม่'); return; } catch {}
-        }
+        if (navigator.clipboard && navigator.clipboard.writeText) { try { await navigator.clipboard.writeText(latestSummaryText); showToast('ก๊อปสรุปส่งกลุ่มแล้วแม่'); return; } catch {} }
         fallbackCopy(latestSummaryText);
       });
     }
 
     function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text; document.body.appendChild(ta); ta.select();
+      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
       try { document.execCommand('copy'); showToast('ก๊อปสรุปส่งกลุ่มแล้วแม่'); } catch { showToast('ก๊อปไม่สำเร็จอะแม่'); }
       ta.remove();
     }
@@ -821,8 +900,7 @@
       runGuardedAction(btn, { key: 'copyPrev', loadingText: 'กำลังแปะ...', lockMs: 650 }, () => {
         let prevM = currentCycleEnd.month - 1, prevY = currentCycleEnd.year;
         if (prevM < 0) { prevM = 11; prevY -= 1; }
-        const prevDates = getCycleDates(prevY, prevM);
-        const currDates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
+        const prevDates = getCycleDates(prevY, prevM), currDates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
         let copied = 0;
         currDates.forEach((d, idx) => {
           if (!prevDates[idx]) return;
@@ -830,10 +908,7 @@
           if (!prevEntry) return;
           const currKey = formatKey(d);
           if (shifts[currKey]) return;
-          shifts[currKey] = {
-            type: prevEntry.type, time: prevEntry.time, meal: !!prevEntry.meal, closeBonus: !!prevEntry.closeBonus,
-            otHours: 0, otRate: Number(prevEntry.otRate) || 1.5, note: prevEntry.note || ''
-          };
+          shifts[currKey] = { type: prevEntry.type, time: prevEntry.time, meal: !!prevEntry.meal, closeBonus: !!prevEntry.closeBonus, otHours: 0, otRate: Number(prevEntry.otRate) || 1.5, note: prevEntry.note || '' };
           copied++;
         });
         if (copied > 0) { safeWriteJSON('shiftflow_data', shifts); render(); showToast(`ก๊อปกะรอบก่อนมาแปะแล้ว ${copied} วัน`); }
@@ -845,8 +920,8 @@
       onlyMissingDays = !onlyMissingDays;
       const btn = document.getElementById('filterMissingBtn');
       btn.className = onlyMissingDays
-        ? 'px-3 py-1.5 text-xs font-semibold text-amber-900 bg-amber-100 border border-amber-300 rounded-xl transition'
-        : 'px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition';
+        ? 'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-amber-900 bg-amber-100 border border-amber-300 rounded-xl transition'
+        : 'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition';
       render();
     }
 
@@ -854,8 +929,7 @@
       runGuardedAction(btn, { key: 'backup', loadingText: 'กำลังเซฟ...', lockMs: 850 }, () => {
         const payload = { app: 'ไก่หยุด', version: APP_VERSION, exportedAt: new Date().toISOString(), config, shifts, actualPayslips };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
+        const url = URL.createObjectURL(blob), a = document.createElement('a');
         a.href = url; a.download = `kaiyud-backup-${formatKey(new Date())}.json`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         showToast('เซฟไฟล์สำรองให้แล้วแม่');
@@ -865,16 +939,13 @@
     function triggerRestoreFile(btn) {
       if (busyKeys.has('restore')) return;
       pendingRestoreBtn = btn || document.getElementById('restoreBtn');
-      const input = document.getElementById('restoreFileInput');
-      input.value = '';
-      input.click();
+      const input = document.getElementById('restoreFileInput'); input.value = ''; input.click();
     }
 
     function handleRestoreFile(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-      const btn = pendingRestoreBtn;
-      pendingRestoreBtn = null;
+      const btn = pendingRestoreBtn; pendingRestoreBtn = null;
       runGuardedAction(btn, { key: 'restore', loadingText: 'กำลังดึง...', lockMs: 700, veilText: `กำลังโหลด ${file.name}...` }, () => new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -886,11 +957,8 @@
             config = { ...DEFAULT_CONFIG, ...(parsed.config && typeof parsed.config === 'object' ? parsed.config : {}) };
             shifts = parsed.shifts;
             actualPayslips = parsed.actualPayslips && typeof parsed.actualPayslips === 'object' ? parsed.actualPayslips : {};
-            safeWriteJSON('shiftflow_config', config);
-            safeWriteJSON('shiftflow_data', shifts);
-            safeWriteJSON('shiftflow_actuals', actualPayslips);
-            render();
-            showInfoPopup('ดึงไฟล์คืนสำเร็จ!', `โหลดข้อมูลจาก "${file.name}" เรียบร้อยจึ้งมากแม่`);
+            safeWriteJSON('shiftflow_config', config); safeWriteJSON('shiftflow_data', shifts); safeWriteJSON('shiftflow_actuals', actualPayslips);
+            render(); showInfoPopup('ดึงไฟล์คืนสำเร็จ!', `โหลดข้อมูลจาก "${file.name}" เรียบร้อยจึ้งมากแม่`);
           } catch { showInfoPopup('อ่านไฟล์ไม่ได้อะ', 'ไฟล์น่าจะพังหรือไม่ใช่ JSON นะแม่'); }
           finally { resolve(); }
         };
@@ -910,24 +978,20 @@
 
     function switchCategory(tab) {
       const isOverview = tab === 'overview';
-      const secOv = document.getElementById('sectionOverview');
-      const secCal = document.getElementById('sectionCalendar');
-      secOv.classList.toggle('hidden', !isOverview);
-      secCal.classList.toggle('hidden', isOverview);
-      const activeSec = isOverview ? secOv : secCal;
-      const card = activeSec.querySelector('.k-surface-card');
+      const secOv = document.getElementById('sectionOverview'), secCal = document.getElementById('sectionCalendar');
+      secOv.classList.toggle('hidden', !isOverview); secCal.classList.toggle('hidden', isOverview);
+      const card = (isOverview ? secOv : secCal).querySelector('.k-surface-card');
       if (card) { card.style.animation = 'none'; void card.offsetWidth; card.style.animation = ''; }
       const tabOv = document.getElementById('tabOverview'), tabCal = document.getElementById('tabCalendar');
       if (tabOv && tabCal) {
-        tabOv.setAttribute('aria-selected', String(isOverview));
-        tabCal.setAttribute('aria-selected', String(!isOverview));
-        tabOv.className = isOverview ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#00A950] text-white transition' : 'px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
-        tabCal.className = !isOverview ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#00A950] text-white transition' : 'px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
+        tabOv.setAttribute('aria-selected', String(isOverview)); tabCal.setAttribute('aria-selected', String(!isOverview));
+        tabOv.className = isOverview ? 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#00A950] text-white transition' : 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
+        tabCal.className = !isOverview ? 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#00A950] text-white transition' : 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
       }
       const mOv = document.getElementById('mNavOverview'), mCal = document.getElementById('mNavCalendar');
       if (mOv && mCal) {
-        mOv.className = isOverview ? 'flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-semibold text-[#007A3B] bg-emerald-50' : 'flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-medium text-slate-500';
-        mCal.className = !isOverview ? 'flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-semibold text-[#007A3B] bg-emerald-50' : 'flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-medium text-slate-500';
+        mOv.className = isOverview ? 'flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-semibold text-[#007A3B] bg-emerald-50' : 'flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-medium text-slate-500';
+        mCal.className = !isOverview ? 'flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-semibold text-[#007A3B] bg-emerald-50' : 'flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-medium text-slate-500';
       }
       try { localStorage.setItem(ACTIVE_TAB_KEY, tab); } catch {}
       if (!isOverview) render();
@@ -960,27 +1024,18 @@
     }
 
     function checkCutoffAlert() {
-      const today = new Date();
-      const dayOfMonth = today.getDate();
-      const banner = document.getElementById('cutoffAlertBanner');
-      const dismissedKey = getCutoffDismissKey(today);
+      const today = new Date(), dayOfMonth = today.getDate(), banner = document.getElementById('cutoffAlertBanner');
       let dismissed = false;
-      try { dismissed = !!localStorage.getItem(dismissedKey); } catch {}
-
+      try { dismissed = !!localStorage.getItem(getCutoffDismissKey(today)); } catch {}
       if (dayOfMonth >= 18 && dayOfMonth <= 20 && !dismissed) {
-        const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
-        const todayStr = formatKey(today);
+        const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month), todayStr = formatKey(today);
         const unfilled = dates.filter(d => formatKey(d) <= todayStr && !shifts[formatKey(d)]).length;
-
         if (unfilled === 0) { banner.classList.add('hidden'); return; }
-
         document.getElementById('cutoffAlertText').textContent = dayOfMonth === 20
           ? `วันนี้วันตัดยอด (20) แล้วแม่! ยังไม่ได้ลงกะถึงวันนี้ ${unfilled} วัน`
           : `เหลืออีก ${20 - dayOfMonth} วันตัดยอด 20 แล้วแม่ ยังไม่ได้ลงกะ ${unfilled} วัน`;
         banner.classList.remove('hidden');
-      } else {
-        banner.classList.add('hidden');
-      }
+      } else { banner.classList.add('hidden'); }
     }
 
     function dismissCutoffAlert() {
@@ -992,15 +1047,12 @@
     async function applyAppUpdate(confirmBtn) {
       if (busyKeys.has('update')) return;
       await runGuardedAction(confirmBtn, { key: 'update', loadingText: 'กำลังอัปเดต...', lockMs: 6000, veilText: 'กำลังเคลียร์แคช & รีโหลด...' }, async () => {
-        const cancelBtn = document.getElementById('updateCancelBtn');
-        if (cancelBtn) cancelBtn.classList.add('hidden');
+        const cancelBtn = document.getElementById('updateCancelBtn'); if (cancelBtn) cancelBtn.classList.add('hidden');
         try { localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION); } catch {}
         if ('caches' in window) { try { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); } catch {} }
         if ('serviceWorker' in navigator) { try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.update())); } catch {} }
         await new Promise(r => setTimeout(r, 450));
-        const url = new URL(window.location.href);
-        url.searchParams.set('v', `${APP_VERSION}_${Date.now()}`);
-        window.location.replace(url.toString());
+        const url = new URL(window.location.href); url.searchParams.set('v', `${APP_VERSION}_${Date.now()}`); window.location.replace(url.toString());
       });
     }
 
@@ -1023,8 +1075,7 @@
     function getHourlyRate() { return (Number(config.baseSalary) || 0) / 30 / 8; }
 
     function render() {
-      const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
-      const first = dates[0], last = dates[dates.length - 1];
+      const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month), first = dates[0], last = dates[dates.length - 1];
       const cycleText = `${first.getDate()} ${THAI_MONTHS[first.getMonth()]} – ${last.getDate()} ${THAI_MONTHS[last.getMonth()]} ${last.getFullYear() + 543}`;
       document.getElementById('cycleTitle').textContent = cycleText;
       document.getElementById('cycleBadge').textContent = `ตัดยอด 20 ${THAI_MONTHS[last.getMonth()]}`;
@@ -1033,57 +1084,45 @@
       grid.innerHTML = '';
       if (weekdayHeader) weekdayHeader.classList.toggle('lg:grid', !onlyMissingDays);
       if (!onlyMissingDays) {
-        for (let i = 0; i < first.getDay(); i++) {
-          const blank = document.createElement('div'); blank.className = 'hidden lg:block bg-[#F9FBFA] min-h-[104px]'; grid.appendChild(blank);
-        }
+        for (let i = 0; i < first.getDay(); i++) { const blank = document.createElement('div'); blank.className = 'hidden lg:block bg-[#F9FBFA] min-h-[104px]'; grid.appendChild(blank); }
       }
 
-      const todayKey = formatKey(new Date());
-      let workDays = 0, closeShifts = 0, mealDays = 0, sickDays = 0, otHoursTotal = 0, otPayTotal = 0, missingDays = 0;
-      const otByRate = {}, hourlyRate = getHourlyRate();
-      let staggerIdx = 0;
+      const todayKey = formatKey(new Date()), hourlyRate = getHourlyRate(), otByRate = {};
+      let workDays = 0, closeShifts = 0, mealDays = 0, sickDays = 0, otHoursTotal = 0, otPayTotal = 0, missingDays = 0, staggerIdx = 0;
 
       dates.forEach(date => {
         const key = formatKey(date), entry = shifts[key], isToday = key === todayKey, isCutoff = date.getDate() === 20;
         if (!entry) missingDays++;
         if (onlyMissingDays && entry) return;
 
-        let bodyHtml = `<div class="text-[11px] text-slate-400 mt-4">รอแม่จิ้มกะ</div>`;
+        let bodyHtml = `<div class="inline-flex items-center gap-1 text-[11px] text-slate-400 mt-4"><svg class="ico-sm"><use href="#i-calendar"/></svg>รอแม่จิ้มกะ</div>`;
         if (entry) {
-          if (entry.type === 'sick') sickDays++;
-          else if (entry.type !== 'off') workDays++;
-          if (entry.meal) mealDays++;
-          if (entry.closeBonus) closeShifts++;
+          if (entry.type === 'sick') sickDays++; else if (entry.type !== 'off') workDays++;
+          if (entry.meal) mealDays++; if (entry.closeBonus) closeShifts++;
           const otH = Math.max(0, Number(entry.otHours) || 0), otR = Number(entry.otRate) || 1.5;
           if (otH > 0) { otHoursTotal += otH; otPayTotal += otH * hourlyRate * otR; otByRate[otR] = (otByRate[otR] || 0) + otH; }
           const meta = SHIFT_META[entry.type] || SHIFT_META.off;
           const badges = [
             entry.closeBonus ? `<span class="text-violet-700 font-medium num-tab">+${config.closeRate}</span>` : '',
-            otH > 0 ? `<span class="text-[#007A3B] font-medium num-tab">OT ${otH}h</span>` : '',
+            otH > 0 ? `<span class="inline-flex items-center gap-0.5 text-[#007A3B] font-medium num-tab"><svg class="ico-sm"><use href="#i-zap"/></svg>${otH}h</span>` : '',
             entry.note ? `<span class="text-slate-500">มีโน้ต</span>` : ''
           ].filter(Boolean).join(' · ');
           bodyHtml = `
             <div class="mt-2.5 space-y-1">
-              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[11px] font-medium ${meta.chip}">
-                <span class="w-1.5 h-1.5 rounded-full ${meta.dot}"></span>${meta.label}
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-medium ${meta.chip}">
+                <svg class="cell-ico ico-sm"><use href="#${meta.icon}"/></svg>${meta.label}
               </span>
               <div class="text-[10px] text-slate-500 tracking-tight num-tab">${(entry.type === 'off' || entry.type === 'sick') ? '' : (entry.time || '')}</div>
-              ${badges ? `<div class="text-[10px] pt-0.5">${badges}</div>` : ''}
+              ${badges ? `<div class="inline-flex items-center gap-1 text-[10px] pt-0.5">${badges}</div>` : ''}
             </div>
           `;
         }
 
         const cell = document.createElement('button');
-        cell.type = 'button';
-        cell.onclick = () => openShiftModal(key, date);
-        cell.onpointermove = (e) => {
-          const r = cell.getBoundingClientRect();
-          cell.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
-          cell.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
-        };
+        cell.type = 'button'; cell.onclick = () => openShiftModal(key, date);
+        cell.onpointermove = (e) => { const r = cell.getBoundingClientRect(); cell.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`); cell.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`); };
         if (entry && entry.note) cell.title = entry.note;
-        cell.style.animationDelay = `${Math.min(staggerIdx * 16, 320)}ms`;
-        staggerIdx++;
+        cell.style.animationDelay = `${Math.min(staggerIdx * 16, 320)}ms`; staggerIdx++;
         cell.className = `day-cell animate-cell text-left p-3.5 min-h-[104px] flex flex-col justify-between bg-white ${isToday ? 'ring-2 ring-inset ring-[#00A950] bg-emerald-50/40' : ''} ${isCutoff ? 'bg-emerald-50/25' : ''}`;
         cell.innerHTML = `
           <div class="flex items-center justify-between w-full">
@@ -1112,8 +1151,7 @@
       const filledDays = dates.length - missingDays;
       document.getElementById('cycleCompletionText').textContent = `ฟาดกะไปแล้ว ${filledDays} / ${dates.length} วัน`;
       const deductPct = Math.min(45, Math.max(3, (totalDeductions / Math.max(grossPay, 1)) * 100));
-      document.getElementById('barDeduct').style.width = `${deductPct}%`;
-      document.getElementById('barNet').style.width = `${100 - deductPct}%`;
+      document.getElementById('barDeduct').style.width = `${deductPct}%`; document.getElementById('barNet').style.width = `${100 - deductPct}%`;
       document.getElementById('deductionSummaryText').textContent = `โดนหักรวม ${formatMoney(totalDeductions)}`;
 
       const otParts = Object.keys(otByRate).sort((a, b) => Number(a) - Number(b)).map(r => `${r}x: ${otByRate[r]}h`);
@@ -1131,10 +1169,8 @@
       document.getElementById('netPayDisplay').textContent = netStr;
       if (netStr !== lastRenderedNetStr) { lastRenderedNetStr = netStr; replayNumPop('netPayDisplay'); }
 
-      document.getElementById('workDaysCount').textContent = `${workDays} วัน`;
-      document.getElementById('closeShiftCount').textContent = `${closeShifts} กะ`;
-      document.getElementById('otHoursCount').textContent = `${otHoursTotal} ชม.`;
-      document.getElementById('sickDaysCount').textContent = `${sickDays} วัน`;
+      document.getElementById('workDaysCount').textContent = `${workDays} วัน`; document.getElementById('closeShiftCount').textContent = `${closeShifts} กะ`;
+      document.getElementById('otHoursCount').textContent = `${otHoursTotal} ชม.`; document.getElementById('sickDaysCount').textContent = `${sickDays} วัน`;
       document.getElementById('missingDaysCount').textContent = `${missingDays} วัน`;
 
       latestSummaryText = [
@@ -1146,15 +1182,13 @@
 
       const cKey = getCycleKey(currentCycleEnd.year, currentCycleEnd.month);
       document.getElementById('actualPayslipInput').value = actualPayslips[cKey] !== undefined ? actualPayslips[cKey] : '';
-      updatePayslipDiff();
-      checkCutoffAlert();
+      updatePayslipDiff(); checkCutoffAlert();
     }
 
     function updatePayslipDiff() {
       const cKey = getCycleKey(currentCycleEnd.year, currentCycleEnd.month), rawVal = document.getElementById('actualPayslipInput').value, disp = document.getElementById('payslipDiffDisplay');
       if (rawVal === '') { delete actualPayslips[cKey]; safeWriteJSON('shiftflow_actuals', actualPayslips); disp.className = 'px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500 text-[11px] num-tab'; disp.textContent = 'รอแม่กรอก'; return; }
-      const actualNum = parseFloat(rawVal);
-      if (!Number.isFinite(actualNum) || actualNum < 0) return;
+      const actualNum = parseFloat(rawVal); if (!Number.isFinite(actualNum) || actualNum < 0) return;
       actualPayslips[cKey] = actualNum; safeWriteJSON('shiftflow_actuals', actualPayslips);
       const diff = actualNum - latestNetPay, absDiff = Math.abs(diff).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       if (Math.abs(diff) < 0.01) { disp.className = 'px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-semibold text-[11px] num-tab'; disp.textContent = 'เป๊ะเว่อร์'; }
@@ -1200,10 +1234,8 @@
 
     function updateModalLiveImpact() {
       if (currentShiftType === 'off' || currentShiftType === 'sick') { document.getElementById('modalLiveImpact').textContent = '฿0.00'; return; }
-      const meal = document.getElementById('mealToggle').checked ? config.mealRate : 0;
-      const closeB = document.getElementById('closeBonusToggle').checked ? config.closeRate : 0;
-      const otH = Math.max(0, parseFloat(document.getElementById('otHoursInput').value) || 0);
-      const otR = parseFloat(document.getElementById('otRateSelect').value) || 1.5;
+      const meal = document.getElementById('mealToggle').checked ? config.mealRate : 0, closeB = document.getElementById('closeBonusToggle').checked ? config.closeRate : 0;
+      const otH = Math.max(0, parseFloat(document.getElementById('otHoursInput').value) || 0), otR = parseFloat(document.getElementById('otRateSelect').value) || 1.5;
       const total = meal + closeB + (otH * getHourlyRate() * otR);
       document.getElementById('modalLiveImpact').textContent = `+฿${total.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
@@ -1223,13 +1255,11 @@
         selectShiftType('morning'); document.getElementById('otHoursInput').value = 0; document.getElementById('otRateSelect').value = '1.5';
         document.getElementById('noteInput').value = ''; document.getElementById('deleteBtn').classList.add('hidden');
       }
-      updateModalLiveImpact();
-      openModalEl('shiftModal');
+      updateModalLiveImpact(); openModalEl('shiftModal');
     }
 
     function selectShiftType(type, presetTime) {
-      currentShiftType = type;
-      const isNoAllowance = type === 'off' || type === 'sick';
+      currentShiftType = type; const isNoAllowance = type === 'off' || type === 'sick';
       document.querySelectorAll('.shift-btn').forEach(btn => {
         const isSelected = btn.dataset.type === type;
         const activeStyle = type === 'sick' ? 'border-rose-500 bg-rose-50 ring-1 ring-rose-500' : 'border-[#00A950] bg-emerald-50/70 ring-1 ring-[#00A950]';
@@ -1238,10 +1268,7 @@
       });
       const select = document.getElementById('timeSlotSelect'); select.innerHTML = '';
       (TIME_PRESETS[type] || TIME_PRESETS.off).forEach(t => { const opt = document.createElement('option'); opt.value = t; opt.textContent = t; if (presetTime && presetTime === t) opt.selected = true; select.appendChild(opt); });
-      if (!presetTime) {
-        document.getElementById('mealToggle').checked = !isNoAllowance;
-        document.getElementById('closeBonusToggle').checked = type === 'close';
-      }
+      if (!presetTime) { document.getElementById('mealToggle').checked = !isNoAllowance; document.getElementById('closeBonusToggle').checked = type === 'close'; }
       document.getElementById('allowanceSection').style.display = isNoAllowance ? 'none' : 'block';
       document.getElementById('timeSection').style.display = isNoAllowance ? 'none' : 'block';
       updateModalLiveImpact();
@@ -1249,16 +1276,12 @@
 
     function saveShift(btn) {
       runGuardedAction(btn, { key: 'saveShift', loadingText: 'กำลังเซฟ...', lockMs: 500 }, () => {
-        const isOffOrSick = currentShiftType === 'off' || currentShiftType === 'sick';
-        const defaultTime = currentShiftType === 'sick' ? 'ป่วยขอพัก' : 'ไก่หยุด';
+        const isOffOrSick = currentShiftType === 'off' || currentShiftType === 'sick', defaultTime = currentShiftType === 'sick' ? 'ป่วยขอพัก' : 'ไก่หยุด';
         shifts[selectedDateKey] = {
-          type: currentShiftType,
-          time: isOffOrSick ? defaultTime : document.getElementById('timeSlotSelect').value,
-          meal: isOffOrSick ? false : document.getElementById('mealToggle').checked,
-          closeBonus: isOffOrSick ? false : document.getElementById('closeBonusToggle').checked,
+          type: currentShiftType, time: isOffOrSick ? defaultTime : document.getElementById('timeSlotSelect').value,
+          meal: isOffOrSick ? false : document.getElementById('mealToggle').checked, closeBonus: isOffOrSick ? false : document.getElementById('closeBonusToggle').checked,
           otHours: isOffOrSick ? 0 : Math.max(0, parseFloat(document.getElementById('otHoursInput').value) || 0),
-          otRate: parseFloat(document.getElementById('otRateSelect').value) || 1.5,
-          note: document.getElementById('noteInput').value.trim()
+          otRate: parseFloat(document.getElementById('otRateSelect').value) || 1.5, note: document.getElementById('noteInput').value.trim()
         };
         safeWriteJSON('shiftflow_data', shifts); closeShiftModal(); render(); showToast('เซฟกะฉ่ำๆ แล้วแม่');
       });
@@ -1295,8 +1318,7 @@
     function exportCSV(btn) {
       runGuardedAction(btn, { key: 'csv', loadingText: 'กำลังส่งออก...', lockMs: 850 }, () => {
         const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
-        let csv = '\uFEFFวันที่,ประเภทกะ,เวลา,ค่าอาหาร,ค่าปิดร้าน,ชั่วโมง OT,ตัวคูณ OT,หมายเหตุ\n';
-        let rows = 0;
+        let csv = '\uFEFFวันที่,ประเภทกะ,เวลา,ค่าอาหาร,ค่าปิดร้าน,ชั่วโมง OT,ตัวคูณ OT,หมายเหตุ\n', rows = 0;
         dates.forEach(d => { const key = formatKey(d), e = shifts[key]; if (e) { csv += [key, e.type, e.time, e.meal ? config.mealRate : 0, e.closeBonus ? config.closeRate : 0, e.otHours || 0, e.otRate || 1.5, csvCell(e.note || '')].join(',') + '\n'; rows++; } });
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a');
         a.href = url; a.download = `kaiyud-summary-${currentCycleEnd.year}-${currentCycleEnd.month + 1}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
