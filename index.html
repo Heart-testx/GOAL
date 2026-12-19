@@ -114,7 +114,7 @@
     .cell-ico { transition: transform 0.25s var(--ease-spring); }
     .day-cell::after {
       content: "";
-      position: absolute;
+      position: inset(0);
       inset: 0;
       background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0, 169, 80, 0.14), transparent 60%);
       opacity: 0;
@@ -440,6 +440,7 @@
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-white"><svg class="ico-sm"><use href="#i-sun"/></svg>ลุยงาน <strong class="font-semibold" id="workDaysCount">0 วัน</strong></span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-white"><svg class="ico-sm"><use href="#i-moon"/></svg>ปิดร้าน <strong class="font-semibold" id="closeShiftCount">0 กะ</strong></span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-white"><svg class="ico-sm"><use href="#i-zap"/></svg>OT <strong class="font-semibold" id="otHoursCount">0 ชม.</strong></span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/15 text-emerald-50"><svg class="ico-sm"><use href="#i-feather"/></svg>หยุดปกติ <strong class="font-semibold" id="offDaysCount">0 วัน</strong></span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-300/25 text-amber-100"><svg class="ico-sm"><use href="#i-star"/></svg>หยุดพิเศษ Ex <strong class="font-semibold" id="exDaysCount">0 วัน</strong></span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/15 text-emerald-50"><svg class="ico-sm"><use href="#i-heart"/></svg>ป่วย <strong class="font-semibold" id="sickDaysCount">0 วัน</strong></span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/15 text-emerald-50"><svg class="ico-sm"><use href="#i-briefcase"/></svg>ลากิจ <strong class="font-semibold" id="personalDaysCount">0 วัน</strong></span>
@@ -591,7 +592,7 @@
           <h3 id="updatePopupTitle" class="text-sm font-semibold text-slate-900">อัปเดตความปัง & ล้างแคช</h3>
         </div>
         <p id="updatePopupMessage" class="text-xs text-slate-600 leading-relaxed">
-          เดี๋ยวเคลียร์แคชให้ใหม่เอี่ยม (v1.7.2) ข้อมูลกะงานกับเงินเดือนแม่ยังอยู่ครบไม่หายแน่นอนค่าา
+          เดี๋ยวเคลียร์แคชให้ใหม่เอี่ยม (v1.7.3) ข้อมูลกะงานกับเงินเดือนแม่ยังอยู่ครบไม่หายแน่นอนค่าา
         </p>
       </div>
       <div class="px-5 py-3 bg-[#F8FAF9] border-t border-[#E5EAE7] flex justify-end gap-2">
@@ -864,7 +865,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.7.2';
+    const APP_VERSION = '1.7.3';
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
     const ACTIVE_TAB_KEY = 'shiftflow_active_tab';
     const CONSENT_KEY = 'shiftflow_consent_accepted';
@@ -1522,7 +1523,7 @@
       }
 
       const todayKey = formatKey(new Date()), dailyRate = getDailyRate(), hourlyRate = getHourlyRate(), otByRate = {};
-      let workDays = 0, closeShifts = 0, exDays = 0, mealDays = 0, sickDays = 0, personalDays = 0, unpaidDays = 0, otHoursTotal = 0, otPayTotal = 0, missingDays = 0, staggerIdx = 0;
+      let workDays = 0, closeShifts = 0, exDays = 0, offDays = 0, mealDays = 0, sickDays = 0, personalDays = 0, unpaidDays = 0, otHoursTotal = 0, otPayTotal = 0, missingDays = 0, staggerIdx = 0;
 
       dates.forEach(date => {
         const key = formatKey(date), entry = shifts[key], isToday = key === todayKey, isCutoff = date.getDate() === 20;
@@ -1535,7 +1536,8 @@
           else if (entry.type === 'personal') personalDays++;
           else if (entry.type === 'unpaid') unpaidDays++;
           else if (entry.type === 'holiday_ex') exDays++;
-          else if (entry.type !== 'off') workDays++;
+          else if (entry.type === 'off') offDays++;
+          else workDays++;
 
           if (entry.meal) mealDays++;
           if (entry.closeBonus) closeShifts++;
@@ -1622,6 +1624,7 @@
       document.getElementById('workDaysCount').textContent = `${workDays} วัน`;
       document.getElementById('closeShiftCount').textContent = `${closeShifts} กะ`;
       document.getElementById('otHoursCount').textContent = `${otHoursTotal} ชม.`;
+      document.getElementById('offDaysCount').textContent = `${offDays} วัน`;
       document.getElementById('exDaysCount').textContent = `${exDays} วัน`;
       document.getElementById('sickDaysCount').textContent = `${sickDays} วัน`;
       document.getElementById('personalDaysCount').textContent = `${personalDays} วัน`;
@@ -1630,7 +1633,7 @@
 
       latestSummaryText = [
         `ไก่หยุด รอบ ${cycleText}`,
-        `ลุยงาน ${workDays} วัน | ปิดร้าน ${closeShifts} กะ | หยุดพิเศษ Ex ${exDays} วัน | ป่วย ${sickDays} วัน | ลากิจ ${personalDays} วัน | หยุดไม่รับเงิน ${unpaidDays} วัน | OT ${otHoursTotal} ชม.`,
+        `ลุยงาน ${workDays} วัน | ปิดร้าน ${closeShifts} กะ | หยุดปกติ ${offDays} วัน | หยุดพิเศษ Ex ${exDays} วัน | ป่วย ${sickDays} วัน | ลากิจ ${personalDays} วัน | หยุดไม่รับเงิน ${unpaidDays} วัน | OT ${otHoursTotal} ชม.`,
         `ค่าข้าว ${formatMoney(mealTotal)} | ค่าปิดร้าน ${formatMoney(closeTotal)} | ค่า OT ${formatMoney(otPayTotal)}${unpaidDeduction > 0 ? ` | หักหยุดไม่รับเงิน -${formatMoney(unpaidDeduction)}` : ''}`,
         `สุทธิตัวแม่ประมาณการ ${formatMoney(netPay)}`
       ].join('\n');
