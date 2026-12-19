@@ -83,7 +83,7 @@
       outline: 2px solid rgba(0, 169, 80, 0.72);
       outline-offset: 2px;
     }
-    button:active:not(:disabled), .day-cell:active { transform: scale(0.965); }
+    button:active:not(:disabled), .day-cell:active { transform: scale(0.975); }
 
     .btn-loading { opacity: 0.75; cursor: wait !important; pointer-events: none; }
     .btn-spinner {
@@ -128,7 +128,7 @@
     }
 
     .k-surface-card {
-      background-color: rgba(255, 255, 255, 0.97);
+      background-color: rgba(255, 255, 255, 0.98);
       border: 1px solid rgba(226, 234, 229, 0.95);
       box-shadow: 0 14px 38px -20px rgba(15, 23, 42, 0.12), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
       animation: cardEnter 0.42s var(--ease-spring) both;
@@ -148,44 +148,63 @@
     .stat-tile:hover .tile-badge { transform: scale(1.12) rotate(-5deg); }
     .tile-badge { transition: transform 0.26s var(--ease-spring); }
 
+    /* Editorial Connected Calendar Grid */
+    .cal-frame {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid #DCE5E0;
+      background: #E7EEEA;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
     .day-cell {
       position: relative;
       overflow: hidden;
-      border-radius: 20px;
-      border: 1px solid #E2EAE5;
-      background: linear-gradient(180deg, #FFFFFF 0%, #FCFDFC 100%);
-      box-shadow: 0 4px 12px -8px rgba(15, 23, 42, 0.12);
+      background: #FFFFFF;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
     }
     .day-cell:hover {
-      background: linear-gradient(180deg, #F6FDF9 0%, #EDF9F2 100%);
-      border-color: rgba(0, 169, 80, 0.55);
-      transform: translateY(-3px);
-      box-shadow: 0 18px 28px -16px rgba(0, 122, 59, 0.38);
-      z-index: 2;
+      background: #F4FCF7 !important;
+      z-index: 3;
+      box-shadow: inset 0 0 0 1.5px rgba(0, 169, 80, 0.55);
+      transform: none;
     }
-    .day-cell:hover .cell-ico { transform: scale(1.16) rotate(-4deg); }
-    .cell-ico { transition: transform 0.24s var(--ease-spring); }
-    .day-cell::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0, 169, 80, 0.14), transparent 60%);
+    .day-cell:hover .cell-action-hint { opacity: 1; transform: translateY(0); }
+    .cell-action-hint {
       opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
+      transform: translateY(2px);
+      transition: opacity 0.18s ease, transform 0.2s var(--ease-spring);
     }
-    .day-cell:hover::after { opacity: 1; }
-
     .day-cell-empty {
       background: repeating-linear-gradient(
         -45deg,
-        rgba(241, 245, 249, 0.65),
-        rgba(241, 245, 249, 0.65) 8px,
-        rgba(255, 255, 255, 0.85) 8px,
-        rgba(255, 255, 255, 0.85) 16px
+        #F7FAF8,
+        #F7FAF8 7px,
+        #FFFFFF 7px,
+        #FFFFFF 14px
       );
-      border-style: dashed;
-      border-color: #CBD5E1;
+    }
+    .cell-tint-morning { background: linear-gradient(180deg, #FFFDF5 0%, #FFFFFF 100%); }
+    .cell-tint-mid { background: linear-gradient(180deg, #F5FAFF 0%, #FFFFFF 100%); }
+    .cell-tint-close { background: linear-gradient(180deg, #F8F5FF 0%, #FFFFFF 100%); }
+    .cell-tint-holiday_ex { background: linear-gradient(180deg, #FFF8EB 0%, #FFFFFF 100%); }
+    .cell-tint-sick { background: linear-gradient(180deg, #FFF5F7 0%, #FFFFFF 100%); }
+    .cell-tint-personal { background: linear-gradient(180deg, #F6F7FF 0%, #FFFFFF 100%); }
+    .cell-tint-unpaid { background: linear-gradient(180deg, #FFF2F2 0%, #FFFFFF 100%); }
+    .cell-tint-off { background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%); }
+
+    .cell-today {
+      background: linear-gradient(180deg, #ECFDF3 0%, #FFFFFF 100%) !important;
+      box-shadow: inset 0 0 0 2px #00A950 !important;
+      z-index: 2;
+    }
+    .today-pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #00A950;
+      box-shadow: 0 0 0 3px rgba(0, 169, 80, 0.22);
     }
 
     .floating-dock {
@@ -212,8 +231,8 @@
     .modal-body-scroll { overflow-y: auto; overscroll-behavior: contain; }
     @keyframes fadeBackdrop { from { opacity: 0; } to { opacity: 1; } }
     @keyframes cardEnter { from { opacity: 0; transform: translateY(14px) scale(0.986); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes cellStagger { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    .animate-cell { animation: cellStagger 0.28s var(--ease-spring) both; }
+    @keyframes cellStagger { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-cell { animation: cellStagger 0.24s var(--ease-spring) both; }
     @keyframes popIn { from { opacity: 0; transform: scale(0.94) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .animate-pop { animation: popIn 0.26s var(--ease-spring) both; }
     @keyframes toastIn { from { opacity: 0; transform: translateY(14px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -603,9 +622,8 @@
       </div>
     </section>
 
-    <!-- SECTION: CALENDAR (SHIFT AGENDA STUDIO) -->
+    <!-- SECTION: CALENDAR (EDITORIAL FINTECH GRID) -->
     <section id="sectionCalendar" class="hidden k-surface-card rounded-[28px] overflow-hidden">
-      <!-- Top Studio Header -->
       <div class="p-4 sm:p-5 border-b border-[#E5EAE7] bg-gradient-to-b from-[#FAFDFB] to-[#F4F8F6] space-y-3.5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2">
@@ -633,7 +651,6 @@
           </div>
         </div>
 
-        <!-- Mini KPI Strip inside Calendar -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs num-tab">
           <div class="px-3 py-2 rounded-2xl bg-white border border-[#E2EAE5] flex items-center justify-between">
             <span class="text-[11px] text-slate-500">ลงแล้ว</span>
@@ -653,14 +670,12 @@
           </div>
         </div>
 
-        <!-- Week Nav (visible in week mode) -->
         <div id="weekNavBar" class="hidden items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-emerald-50/70 border border-emerald-200/70 text-xs">
           <button type="button" onclick="shiftWeekOffset(-1)" class="px-2.5 py-1 rounded-xl bg-white border border-emerald-200 text-[#007A3B] font-bold hover:bg-emerald-50">‹ สัปดาห์ก่อน</button>
           <span id="weekRangeLabel" class="font-bold text-slate-800 num-tab">สัปดาห์ที่ 1</span>
           <button type="button" onclick="shiftWeekOffset(1)" class="px-2.5 py-1 rounded-xl bg-white border border-emerald-200 text-[#007A3B] font-bold hover:bg-emerald-50">สัปดาห์ถัดไป ›</button>
         </div>
 
-        <!-- Legend -->
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-medium text-slate-600">
           <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>เช้า</span>
           <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400"></span>กลาง</span>
@@ -673,17 +688,21 @@
         </div>
       </div>
 
-      <div id="calendarWeekdayHeader" class="hidden lg:grid grid-cols-7 gap-2.5 px-4 pt-3.5 pb-1.5 bg-[#F4F8F6] text-center text-[11px] font-bold text-slate-500">
-        <div class="py-1.5 rounded-xl bg-rose-50/70 text-rose-600">อา.</div>
-        <div class="py-1.5 rounded-xl bg-white/80">จ.</div>
-        <div class="py-1.5 rounded-xl bg-white/80">อ.</div>
-        <div class="py-1.5 rounded-xl bg-white/80">พ.</div>
-        <div class="py-1.5 rounded-xl bg-white/80">พฤ.</div>
-        <div class="py-1.5 rounded-xl bg-white/80">ศ.</div>
-        <div class="py-1.5 rounded-xl bg-emerald-50/80 text-[#007A3B]">ส.</div>
-      </div>
+      <div class="p-3 sm:p-4 bg-[#F4F8F6]">
+        <div class="cal-frame">
+          <div id="calendarWeekdayHeader" class="hidden lg:grid grid-cols-7 gap-px bg-[#E7EEEA] text-center text-[11px] font-bold text-slate-500">
+            <div class="py-2 bg-rose-50/90 text-rose-600">อา.</div>
+            <div class="py-2 bg-white/95">จ.</div>
+            <div class="py-2 bg-white/95">อ.</div>
+            <div class="py-2 bg-white/95">พ.</div>
+            <div class="py-2 bg-white/95">พฤ.</div>
+            <div class="py-2 bg-white/95">ศ.</div>
+            <div class="py-2 bg-emerald-50/95 text-[#007A3B]">ส.</div>
+          </div>
 
-      <div id="calendarGrid" class="p-3 sm:p-4 bg-[#F4F8F6] grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-2.5"></div>
+          <div id="calendarGrid" class="bg-[#E7EEEA] grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-px"></div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -982,7 +1001,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.9.0';
+    const APP_VERSION = '1.9.1';
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
     const ACTIVE_TAB_KEY = 'shiftflow_active_tab';
     const CONSENT_KEY = 'shiftflow_consent_accepted';
@@ -1023,14 +1042,14 @@
       off: { type: 'off', time: 'ไก่หยุด', meal: false, closeBonus: false }
     };
     const SHIFT_META = {
-      morning: { label: 'เช้าสดใส', icon: 'i-sun', chip: 'bg-amber-50 text-amber-800 border-amber-200', strip: 'bg-amber-400' },
-      mid: { label: 'กลางกรุบ', icon: 'i-clock', chip: 'bg-sky-50 text-sky-800 border-sky-200', strip: 'bg-sky-400' },
-      close: { label: 'ปิดฉ่ำ', icon: 'i-moon', chip: 'bg-violet-50 text-violet-800 border-violet-200', strip: 'bg-violet-500' },
-      holiday_ex: { label: 'หยุดพิเศษ Ex', icon: 'i-star', chip: 'bg-amber-100/80 text-amber-900 border-amber-300', strip: 'bg-amber-600' },
-      sick: { label: 'ป่วยขอพัก', icon: 'i-heart', chip: 'bg-rose-50 text-rose-800 border-rose-200', strip: 'bg-rose-500' },
-      personal: { label: 'ลากิจ', icon: 'i-briefcase', chip: 'bg-indigo-50 text-indigo-800 border-indigo-200', strip: 'bg-indigo-500' },
-      unpaid: { label: 'ไม่รับเงิน', icon: 'i-minus-circle', chip: 'bg-red-50 text-red-700 border-red-200', strip: 'bg-red-600' },
-      off: { label: 'ไก่หยุด', icon: 'i-feather', chip: 'bg-slate-100 text-slate-600 border-slate-200', strip: 'bg-slate-300' }
+      morning: { label: 'เช้าสดใส', icon: 'i-sun', chip: 'bg-amber-50 text-amber-800 border-amber-200', strip: 'bg-amber-400', tint: 'cell-tint-morning' },
+      mid: { label: 'กลางกรุบ', icon: 'i-clock', chip: 'bg-sky-50 text-sky-800 border-sky-200', strip: 'bg-sky-400', tint: 'cell-tint-mid' },
+      close: { label: 'ปิดฉ่ำ', icon: 'i-moon', chip: 'bg-violet-50 text-violet-800 border-violet-200', strip: 'bg-violet-500', tint: 'cell-tint-close' },
+      holiday_ex: { label: 'หยุดพิเศษ Ex', icon: 'i-star', chip: 'bg-amber-100/80 text-amber-900 border-amber-300', strip: 'bg-amber-600', tint: 'cell-tint-holiday_ex' },
+      sick: { label: 'ป่วยขอพัก', icon: 'i-heart', chip: 'bg-rose-50 text-rose-800 border-rose-200', strip: 'bg-rose-500', tint: 'cell-tint-sick' },
+      personal: { label: 'ลากิจ', icon: 'i-briefcase', chip: 'bg-indigo-50 text-indigo-800 border-indigo-200', strip: 'bg-indigo-500', tint: 'cell-tint-personal' },
+      unpaid: { label: 'ไม่รับเงิน', icon: 'i-minus-circle', chip: 'bg-red-50 text-red-700 border-red-200', strip: 'bg-red-600', tint: 'cell-tint-unpaid' },
+      off: { label: 'ไก่หยุด', icon: 'i-feather', chip: 'bg-slate-100 text-slate-600 border-slate-200', strip: 'bg-slate-300', tint: 'cell-tint-off' }
     };
     const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
     const THAI_DAYS = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
@@ -1390,7 +1409,6 @@
       const todayKey = formatKey(new Date()), dailyRate = getDailyRate(), hourlyRate = getHourlyRate(), otByRate = {};
       let workDays = 0, closeShifts = 0, exDays = 0, offDays = 0, mealDays = 0, sickDays = 0, personalDays = 0, unpaidDays = 0, otHoursTotal = 0, otPayTotal = 0, missingDays = 0;
 
-      // First pass: cycle totals
       dates.forEach(date => {
         const entry = shifts[formatKey(date)];
         if (!entry) { missingDays++; return; }
@@ -1406,7 +1424,6 @@
       document.getElementById('calKpiClose').textContent = `${closeShifts} กะ`;
       document.getElementById('calKpiOt').textContent = `${otHoursTotal} ชม.`;
 
-      // Determine visible dates
       let visibleDates = dates.filter(d => !onlyMissingDays || !shifts[formatKey(d)]);
       const weekNav = document.getElementById('weekNavBar');
       if (calendarViewMode === 'week' && !onlyMissingDays) {
@@ -1426,40 +1443,47 @@
       const showAlignBlanks = !onlyMissingDays && calendarViewMode === 'cycle';
       if (weekdayHeader) weekdayHeader.classList.toggle('lg:grid', showAlignBlanks);
       if (showAlignBlanks) {
-        for (let i = 0; i < first.getDay(); i++) { const blank = document.createElement('div'); blank.className = 'hidden lg:block rounded-[20px] bg-slate-200/25 border border-dashed border-slate-300/40 min-h-[122px]'; grid.appendChild(blank); }
+        for (let i = 0; i < first.getDay(); i++) { const blank = document.createElement('div'); blank.className = 'hidden lg:block bg-[#F7FAF8]/70 min-h-[124px]'; grid.appendChild(blank); }
       }
 
       let staggerIdx = 0;
       visibleDates.forEach(date => {
         const key = formatKey(date), entry = shifts[key], isToday = key === todayKey, isCutoff = date.getDate() === 20;
         let stripColor = 'bg-transparent';
-        let bodyHtml = `<div class="mt-3 flex flex-col gap-1"><span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-400"><svg class="ico-sm opacity-70"><use href="#i-calendar"/></svg>รอจิ้มกะ</span><span class="text-[10px] text-slate-400/80">แตะเพื่อลงกะ</span></div>`;
+        let tintClass = 'day-cell-empty';
+        let bodyHtml = `<div class="mt-3 flex flex-col gap-1"><span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-400"><svg class="ico-sm opacity-70"><use href="#i-calendar"/></svg>ว่าง</span><span class="text-[10px] text-slate-400/90">แตะเพื่อลงกะ</span></div>`;
 
         if (entry) {
           const otH = Math.max(0, Number(entry.otHours) || 0);
-          const meta = SHIFT_META[entry.type] || SHIFT_META.off; stripColor = meta.strip;
+          const meta = SHIFT_META[entry.type] || SHIFT_META.off;
+          stripColor = meta.strip;
+          tintClass = meta.tint;
           const isNonWork = NON_WORK_TYPES.has(entry.type);
           const badges = [
-            (entry.type === 'unpaid' && config.deductUnpaidFromBase !== false) ? `<span class="px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-600 font-bold num-tab">-${Math.round(dailyRate)}</span>` : '',
-            entry.closeBonus ? `<span class="px-1.5 py-0.5 rounded-md bg-violet-50 text-violet-700 font-bold num-tab">+${config.closeRate}</span>` : '',
-            otH > 0 ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-emerald-50 text-[#007A3B] font-bold num-tab"><svg class="ico-sm"><use href="#i-zap"/></svg>${otH}h</span>` : '',
-            entry.note ? `<span class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 font-semibold">โน้ต</span>` : ''
+            (entry.type === 'unpaid' && config.deductUnpaidFromBase !== false) ? `<span class="px-1.5 py-0.5 rounded-md bg-rose-100/80 text-rose-700 font-bold num-tab">-${Math.round(dailyRate)}</span>` : '',
+            entry.closeBonus ? `<span class="px-1.5 py-0.5 rounded-md bg-violet-100/80 text-violet-800 font-bold num-tab">+${config.closeRate}</span>` : '',
+            otH > 0 ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-emerald-100/80 text-[#007A3B] font-bold num-tab"><svg class="ico-sm"><use href="#i-zap"/></svg>${otH}h</span>` : '',
+            entry.note ? `<span class="px-1.5 py-0.5 rounded-md bg-slate-200/70 text-slate-700 font-semibold">โน้ต</span>` : ''
           ].filter(Boolean).join('');
-          bodyHtml = `<div class="mt-2.5 space-y-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[11px] font-bold ${meta.chip}"><svg class="cell-ico ico-sm"><use href="#${meta.icon}"/></svg>${meta.label}</span><div class="text-[10px] font-medium text-slate-500 tracking-tight num-tab truncate">${isNonWork ? 'ไม่มีเวลาเข้า-ออก' : (entry.time || '')}</div>${badges ? `<div class="flex flex-wrap items-center gap-1 text-[10px] pt-0.5">${badges}</div>` : ''}</div>`;
+          bodyHtml = `<div class="mt-2.5 space-y-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[11px] font-bold ${meta.chip}"><svg class="cell-ico ico-sm"><use href="#${meta.icon}"/></svg>${meta.label}</span><div class="text-[10px] font-medium text-slate-500 tracking-tight num-tab truncate">${isNonWork ? 'วันหยุด/ลา' : (entry.time || '')}</div>${badges ? `<div class="flex flex-wrap items-center gap-1 text-[10px] pt-0.5">${badges}</div>` : ''}</div>`;
         }
 
         const cell = document.createElement('button');
         cell.type = 'button'; cell.onclick = () => openShiftModal(key, date);
-        cell.onpointermove = (e) => { const r = cell.getBoundingClientRect(); cell.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`); cell.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`); };
         if (entry && entry.note) cell.title = entry.note;
-        cell.style.animationDelay = `${Math.min(staggerIdx * 14, 280)}ms`; staggerIdx++;
-        cell.className = `day-cell animate-cell text-left p-3 min-h-[122px] flex flex-col justify-between ${!entry ? 'day-cell-empty' : ''} ${isToday ? 'ring-2 ring-[#00A950] border-[#00A950] bg-emerald-50/60 shadow-md shadow-emerald-600/15' : ''} ${isCutoff && !isToday ? 'border-emerald-300 bg-emerald-50/30' : ''}`;
-        cell.innerHTML = `<div class="absolute top-0 inset-x-0 h-1.5 ${stripColor}"></div><div class="flex items-center justify-between w-full pt-1"><div class="flex items-baseline gap-1 num-tab"><span class="text-sm font-extrabold ${isToday ? 'text-[#007A3B]' : 'text-slate-900'}">${date.getDate()}</span><span class="text-[10px] font-medium text-slate-400">${THAI_MONTHS[date.getMonth()]}</span></div><span class="text-[10px] px-1.5 py-0.5 rounded-md ${isCutoff ? 'bg-emerald-100 text-[#007A3B] font-bold' : isToday ? 'bg-[#00A950] text-white font-bold' : 'text-slate-500 bg-slate-100/80 lg:bg-transparent lg:text-slate-400'}">${isToday ? 'วันนี้' : isCutoff ? 'ตัดยอด' : THAI_DAYS[date.getDay()]}</span></div><div class="w-full">${bodyHtml}</div>`;
+        cell.style.animationDelay = `${Math.min(staggerIdx * 12, 240)}ms`; staggerIdx++;
+        cell.className = `day-cell animate-cell ${tintClass} text-left p-3 min-h-[124px] flex flex-col justify-between ${isToday ? 'cell-today' : ''}`;
+        const flagHtml = isCutoff
+          ? `<span class="text-[10px] px-1.5 py-0.5 rounded-md bg-emerald-100 text-[#007A3B] font-bold">ตัดยอด</span>`
+          : isToday
+            ? `<span class="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-md bg-[#00A950] text-white font-bold"><span class="today-pulse-dot"></span>TODAY</span>`
+            : `<span class="cell-action-hint text-[10px] px-1.5 py-0.5 rounded-md bg-emerald-50 text-[#007A3B] font-bold">${entry ? 'แก้' : '+ ลง'}</span><span class="text-[10px] text-slate-400 lg:hidden">${THAI_DAYS[date.getDay()]}</span>`;
+        cell.innerHTML = `<div class="absolute top-0 inset-x-0 h-[3px] ${stripColor}"></div><div class="flex items-center justify-between w-full pt-1 gap-1"><div class="flex items-baseline gap-1 num-tab"><span class="text-sm font-extrabold ${isToday ? 'text-[#007A3B]' : 'text-slate-900'}">${date.getDate()}</span><span class="text-[10px] font-medium text-slate-400">${THAI_MONTHS[date.getMonth()]}</span></div><div class="flex items-center gap-1">${flagHtml}</div></div><div class="w-full">${bodyHtml}</div>`;
         grid.appendChild(cell);
       });
 
       if (visibleDates.length === 0) {
-        grid.innerHTML = `<div class="col-span-full py-12 text-center text-xs font-semibold text-slate-500">ครบทุกวันแล้วแม่ เก่งตัวแม่สุดๆ 🎉</div>`;
+        grid.innerHTML = `<div class="col-span-full py-12 bg-white text-center text-xs font-semibold text-slate-500">ครบทุกวันแล้วแม่ เก่งตัวแม่สุดๆ 🎉</div>`;
       }
 
       const mealTotal = mealDays * config.mealRate, closeTotal = closeShifts * config.closeRate;
