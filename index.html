@@ -63,7 +63,6 @@
     }
     .num-tab { font-variant-numeric: tabular-nums; }
 
-    /* Scroll progress ribbon */
     #scrollProgress {
       position: fixed;
       top: 0; left: 0;
@@ -77,9 +76,34 @@
     button, [role="button"], .day-cell {
       touch-action: manipulation;
       min-height: 36px;
-      transition: transform 0.22s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+      transition: transform 0.22s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease, opacity 0.2s ease;
     }
-    button:active, .day-cell:active { transform: scale(0.955); }
+    button:active:not(:disabled), .day-cell:active { transform: scale(0.955); }
+
+    /* Anti-spam loading state */
+    .btn-loading {
+      opacity: 0.72;
+      cursor: wait !important;
+      pointer-events: none;
+    }
+    .btn-spinner {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 9999px;
+      animation: spinLoader 0.65s linear infinite;
+      vertical-align: -2px;
+    }
+    @keyframes spinLoader {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Full-screen subtle loading veil for heavy actions */
+    #globalLoadingVeil {
+      transition: opacity 0.2s ease;
+    }
 
     .day-cell { position: relative; overflow: hidden; }
     .day-cell:hover {
@@ -136,9 +160,7 @@
       box-shadow: 0 12px 24px -16px rgba(0, 122, 59, 0.25);
     }
 
-    .live-dot {
-      animation: pulseRing 2.2s ease-out infinite;
-    }
+    .live-dot { animation: pulseRing 2.2s ease-out infinite; }
     @keyframes pulseRing {
       0% { box-shadow: 0 0 0 0 rgba(0, 169, 80, 0.55); }
       70% { box-shadow: 0 0 0 8px rgba(0, 169, 80, 0); }
@@ -150,10 +172,7 @@
       backdrop-filter: blur(8px);
       animation: fadeBackdrop 0.2s ease-out both;
     }
-    @keyframes fadeBackdrop {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    @keyframes fadeBackdrop { from { opacity: 0; } to { opacity: 1; } }
     @keyframes cardEnter {
       from { opacity: 0; transform: translateY(14px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -163,19 +182,16 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .animate-cell { animation: cellStagger 0.34s var(--ease-spring) both; }
-
     @keyframes popIn {
       from { opacity: 0; transform: scale(0.93) translateY(16px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
     .animate-pop { animation: popIn 0.28s var(--ease-spring) both; }
-
     @keyframes toastIn {
       from { opacity: 0; transform: translateY(16px) scale(0.92); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .animate-toast { animation: toastIn 0.28s var(--ease-spring) both; }
-
     @keyframes numPop {
       0% { transform: translateY(4px) scale(0.97); opacity: 0.7; }
       100% { transform: translateY(0) scale(1); opacity: 1; }
@@ -196,6 +212,14 @@
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12 bg-[#F3F6F4] ambient-bg text-slate-900">
   <div id="scrollProgress"></div>
+
+  <!-- Global Loading Veil (กันกดซ้ำตอนนำเข้าไฟล์ / อัปเดต) -->
+  <div id="globalLoadingVeil" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-900/35 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl px-5 py-4 shadow-2xl border border-[#E5EAE7] flex items-center gap-3 text-xs font-semibold text-slate-800 animate-pop">
+      <span class="btn-spinner text-[#00A950]"></span>
+      <span id="globalLoadingText">กำลังจัดให้แม่ แป๊บนึง...</span>
+    </div>
+  </div>
 
   <input type="file" id="restoreFileInput" accept=".json,application/json" onchange="handleRestoreFile(event)" class="hidden" />
 
@@ -236,13 +260,13 @@
           <span class="w-1.5 h-1.5 rounded-full bg-[#00A950]"></span>
           <span>อัปเดต</span>
         </button>
-        <button onclick="backupDataJSON()" class="px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition shrink-0" title="เซฟไฟล์สำรองเก็บไว้">
+        <button id="backupBtn" onclick="backupDataJSON(this)" class="px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition shrink-0" title="เซฟไฟล์สำรองเก็บไว้">
           เซฟสำรอง
         </button>
-        <button onclick="triggerRestoreFile()" class="px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition shrink-0" title="ดึงไฟล์เก่ากลับมา">
+        <button id="restoreBtn" onclick="triggerRestoreFile(this)" class="px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition shrink-0" title="ดึงไฟล์เก่ากลับมา">
           ดึงไฟล์
         </button>
-        <button onclick="exportCSV()" class="px-2.5 py-1.5 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-lg transition shrink-0">
+        <button id="csvBtn" onclick="exportCSV(this)" class="px-2.5 py-1.5 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-lg transition shrink-0">
           CSV ปังๆ
         </button>
       </div>
@@ -253,25 +277,15 @@
 
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div class="flex items-center gap-2">
-        <button onclick="changeCycle(-1)" class="w-9 h-9 rounded-xl border border-[#E5EAE7] bg-white hover:bg-emerald-50 text-slate-700 flex items-center justify-center transition shadow-sm" title="รอบก่อนหน้า">
-          ‹
-        </button>
-        <button onclick="changeCycle(1)" class="w-9 h-9 rounded-xl border border-[#E5EAE7] bg-white hover:bg-emerald-50 text-slate-700 flex items-center justify-center transition shadow-sm" title="รอบถัดไป">
-          ›
-        </button>
+        <button onclick="changeCycle(-1)" class="w-9 h-9 rounded-xl border border-[#E5EAE7] bg-white hover:bg-emerald-50 text-slate-700 flex items-center justify-center transition shadow-sm" title="รอบก่อนหน้า">‹</button>
+        <button onclick="changeCycle(1)" class="w-9 h-9 rounded-xl border border-[#E5EAE7] bg-white hover:bg-emerald-50 text-slate-700 flex items-center justify-center transition shadow-sm" title="รอบถัดไป">›</button>
         <h2 class="text-sm sm:text-base font-semibold tracking-tight text-slate-900 ml-1 num-tab" id="cycleTitle">รอบตัดยอด</h2>
-        <button onclick="goTodayCycle()" class="px-2.5 py-1 text-[11px] font-semibold text-[#007A3B] hover:bg-emerald-50 rounded-lg transition">
-          วันนี้เลยแม่
-        </button>
+        <button onclick="goTodayCycle()" class="px-2.5 py-1 text-[11px] font-semibold text-[#007A3B] hover:bg-emerald-50 rounded-lg transition">วันนี้เลยแม่</button>
       </div>
 
       <div class="hidden sm:inline-flex p-1 rounded-xl bg-white border border-[#E5EAE7] self-start sm:self-auto shadow-sm">
-        <button id="tabOverview" onclick="switchCategory('overview')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#00A950] text-white transition">
-          ภาพรวม & รายรับจึ้งๆ
-        </button>
-        <button id="tabCalendar" onclick="switchCategory('calendar')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">
-          ปฏิทินคุมกะ
-        </button>
+        <button id="tabOverview" onclick="switchCategory('overview')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#00A950] text-white transition">ภาพรวม & รายรับจึ้งๆ</button>
+        <button id="tabCalendar" onclick="switchCategory('calendar')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">ปฏิทินคุมกะ</button>
       </div>
     </div>
 
@@ -352,16 +366,10 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="openSettings()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-medium transition">
-                ตั้งเรตเงินเดือน
-              </button>
-              <button onclick="copyCycleSummary()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-medium transition">
-                ก๊อปสรุปส่งกลุ่ม
-              </button>
+              <button onclick="openSettings()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-medium transition">ตั้งเรตเงินเดือน</button>
+              <button id="copySummaryBtn" onclick="copyCycleSummary(this)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-medium transition">ก๊อปสรุปส่งกลุ่ม</button>
             </div>
-            <button onclick="switchCategory('calendar')" class="px-4 py-2.5 rounded-xl bg-[#00A950] text-white text-xs font-semibold hover:bg-[#008F44] transition shadow-md shadow-emerald-600/25">
-              ไปลุยปฏิทินกะงาน →
-            </button>
+            <button onclick="switchCategory('calendar')" class="px-4 py-2.5 rounded-xl bg-[#00A950] text-white text-xs font-semibold hover:bg-[#008F44] transition shadow-md shadow-emerald-600/25">ไปลุยปฏิทินกะงาน →</button>
           </div>
         </div>
       </div>
@@ -370,15 +378,9 @@
     <section id="sectionCalendar" class="hidden k-surface-card rounded-3xl overflow-hidden">
       <div class="px-4 sm:px-5 py-3.5 border-b border-[#E5EAE7] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F9FBFA]">
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openQuickFillModal()" class="px-3 py-1.5 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl transition shadow-sm">
-            + รัวกะด่วน
-          </button>
-          <button onclick="copyPreviousCycle()" class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition">
-            ก๊อปรอบก่อนมาแปะ
-          </button>
-          <button id="filterMissingBtn" onclick="toggleMissingFilter()" class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition">
-            ส่องวันยังว่าง
-          </button>
+          <button onclick="openQuickFillModal()" class="px-3 py-1.5 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl transition shadow-sm">+ รัวกะด่วน</button>
+          <button id="copyPrevBtn" onclick="copyPreviousCycle(this)" class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition">ก๊อปรอบก่อนมาแปะ</button>
+          <button id="filterMissingBtn" onclick="toggleMissingFilter()" class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition">ส่องวันยังว่าง</button>
         </div>
 
         <div class="flex flex-wrap items-center gap-3.5 text-[11px] text-slate-600">
@@ -405,18 +407,10 @@
   </main>
 
   <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-xl border-t border-[#E5EAE7] px-2 py-1.5 grid grid-cols-4 gap-1 shadow-[0_-6px_20px_-10px_rgba(17,24,39,0.12)]">
-    <button id="mNavOverview" onclick="switchCategory('overview')" class="flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-semibold text-[#007A3B] bg-emerald-50">
-      <span>ภาพรวม</span>
-    </button>
-    <button id="mNavCalendar" onclick="switchCategory('calendar')" class="flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-medium text-slate-500">
-      <span>ปฏิทิน</span>
-    </button>
-    <button onclick="openQuickFillModal()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-semibold text-[#00A950]">
-      <span>รัวกะ</span>
-    </button>
-    <button onclick="openSettings()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-medium text-slate-500">
-      <span>ตั้งเรต</span>
-    </button>
+    <button id="mNavOverview" onclick="switchCategory('overview')" class="flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-semibold text-[#007A3B] bg-emerald-50"><span>ภาพรวม</span></button>
+    <button id="mNavCalendar" onclick="switchCategory('calendar')" class="flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-medium text-slate-500"><span>ปฏิทิน</span></button>
+    <button onclick="openQuickFillModal()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-semibold text-[#00A950]"><span>รัวกะ</span></button>
+    <button onclick="openSettings()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-medium text-slate-500"><span>ตั้งเรต</span></button>
   </nav>
 
   <div id="toastContainer" class="fixed bottom-20 sm:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -430,12 +424,12 @@
           <h3 id="updatePopupTitle" class="text-sm font-semibold text-slate-900">อัปเดตความปัง & ล้างแคช</h3>
         </div>
         <p id="updatePopupMessage" class="text-xs text-slate-600 leading-relaxed">
-          เดี๋ยวเคลียร์แคชให้ใหม่เอี่ยม (v1.4.0) ข้อมูลกะงานกับเงินเดือนแม่ยังอยู่ครบไม่หายแน่นอนค่าา
+          เดี๋ยวเคลียร์แคชให้ใหม่เอี่ยม (v1.4.1) ข้อมูลกะงานกับเงินเดือนแม่ยังอยู่ครบไม่หายแน่นอนค่าา
         </p>
       </div>
       <div class="px-5 py-3 bg-[#F8FAF9] border-t border-[#E5EAE7] flex justify-end gap-2">
         <button id="updateCancelBtn" onclick="closeUpdatePopup()" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition">ไว้ก่อนแม่</button>
-        <button id="updateConfirmBtn" onclick="applyAppUpdate()" class="px-4 py-2 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl transition">จัดเลย!</button>
+        <button id="updateConfirmBtn" onclick="applyAppUpdate(this)" class="px-4 py-2 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl transition">จัดเลย!</button>
       </div>
     </div>
   </div>
@@ -493,7 +487,7 @@
       </div>
       <div class="px-5 py-3 bg-[#F8FAF9] border-t border-[#E5EAE7] flex justify-end gap-2">
         <button onclick="closeQuickFillModal()" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-xl">ยกเลิก</button>
-        <button onclick="applyQuickFill()" class="px-4 py-2 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl">ฟาดกะเลย!</button>
+        <button id="qfSubmitBtn" onclick="applyQuickFill(this)" class="px-4 py-2 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl">ฟาดกะเลย!</button>
       </div>
     </div>
   </div>
@@ -571,10 +565,10 @@
         </div>
       </div>
       <div class="px-5 py-3 bg-[#F8FAF9] border-t border-[#E5EAE7] flex items-center justify-between gap-2">
-        <button type="button" id="deleteBtn" onclick="deleteShift()" class="px-3.5 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-xl transition hidden">ลบทิ้ง</button>
+        <button type="button" id="deleteBtn" onclick="deleteShift(this)" class="px-3.5 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-xl transition hidden">ลบทิ้ง</button>
         <div class="flex items-center gap-2 ml-auto">
           <button type="button" onclick="closeShiftModal()" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition">พับเก็บ</button>
-          <button type="button" onclick="saveShift()" class="px-4 py-2 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl transition">เซฟฉ่ำๆ</button>
+          <button type="button" id="saveShiftBtn" onclick="saveShift(this)" class="px-4 py-2 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl transition">เซฟฉ่ำๆ</button>
         </div>
       </div>
     </div>
@@ -627,17 +621,17 @@
         </div>
       </div>
       <div class="px-5 py-3 bg-[#F8FAF9] border-t border-[#E5EAE7] flex items-center justify-between gap-2">
-        <button type="button" onclick="resetDefaultSettings()" class="px-3 py-2 text-xs font-medium text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition">คืนค่าเริ่มต้น</button>
+        <button type="button" id="resetSettingsBtn" onclick="resetDefaultSettings(this)" class="px-3 py-2 text-xs font-medium text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition">คืนค่าเริ่มต้น</button>
         <div class="flex gap-2">
           <button onclick="closeSettings()" class="px-3.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-xl">ยกเลิก</button>
-          <button onclick="saveSettings()" class="px-4 py-2 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl">เซฟเรต</button>
+          <button id="saveSettingsBtn" onclick="saveSettings(this)" class="px-4 py-2 text-xs font-semibold text-white bg-[#00A950] hover:bg-[#008F44] rounded-xl">เซฟเรต</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const APP_VERSION = '1.4.0';
+    const APP_VERSION = '1.4.1';
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
     const ACTIVE_TAB_KEY = 'shiftflow_active_tab';
 
@@ -689,6 +683,48 @@
     let latestSummaryText = '';
     let onlyMissingDays = false;
 
+    // Anti-spam & Loading guard
+    const busyKeys = new Set();
+    let pendingRestoreBtn = null;
+
+    function setGlobalLoading(show, text = 'กำลังจัดให้แม่ แป๊บนึง...') {
+      const veil = document.getElementById('globalLoadingVeil');
+      const label = document.getElementById('globalLoadingText');
+      if (!veil) return;
+      if (label) label.textContent = text;
+      veil.classList.toggle('hidden', !show);
+      veil.classList.toggle('flex', show);
+    }
+
+    async function runGuardedAction(btn, opts, fn) {
+      const { key = 'default', loadingText = 'กำลังจัดให้...', lockMs = 550, veilText = '' } = opts || {};
+      if (busyKeys.has(key)) return;
+      busyKeys.add(key);
+
+      let prevHtml = null;
+      if (btn) {
+        prevHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.classList.add('btn-loading');
+        btn.innerHTML = `<span class="btn-spinner"></span> <span>${loadingText}</span>`;
+      }
+      if (veilText) setGlobalLoading(true, veilText);
+
+      try {
+        return await fn();
+      } finally {
+        if (veilText) setGlobalLoading(false);
+        setTimeout(() => {
+          if (btn && prevHtml !== null) {
+            btn.innerHTML = prevHtml;
+            btn.disabled = false;
+            btn.classList.remove('btn-loading');
+          }
+          busyKeys.delete(key);
+        }, lockMs);
+      }
+    }
+
     window.addEventListener('scroll', () => {
       const el = document.getElementById('scrollProgress');
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -717,11 +753,14 @@
       setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; el.style.transition = 'all 0.24s ease'; setTimeout(() => el.remove(), 260); }, 2300);
     }
 
-    function copyCycleSummary() {
+    function copyCycleSummary(btn) {
       if (!latestSummaryText) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(latestSummaryText).then(() => showToast('ก๊อปสรุปส่งกลุ่มแล้วแม่')).catch(() => fallbackCopy(latestSummaryText));
-      } else { fallbackCopy(latestSummaryText); }
+      runGuardedAction(btn, { key: 'copySummary', loadingText: 'กำลังก๊อป...', lockMs: 700 }, async () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try { await navigator.clipboard.writeText(latestSummaryText); showToast('ก๊อปสรุปส่งกลุ่มแล้วแม่'); return; } catch {}
+        }
+        fallbackCopy(latestSummaryText);
+      });
     }
 
     function fallbackCopy(text) {
@@ -731,26 +770,28 @@
       ta.remove();
     }
 
-    function copyPreviousCycle() {
-      let prevM = currentCycleEnd.month - 1, prevY = currentCycleEnd.year;
-      if (prevM < 0) { prevM = 11; prevY -= 1; }
-      const prevDates = getCycleDates(prevY, prevM);
-      const currDates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
-      let copied = 0;
-      currDates.forEach((d, idx) => {
-        if (!prevDates[idx]) return;
-        const prevEntry = shifts[formatKey(prevDates[idx])];
-        if (!prevEntry) return;
-        const currKey = formatKey(d);
-        if (shifts[currKey]) return;
-        shifts[currKey] = {
-          type: prevEntry.type, time: prevEntry.time, meal: !!prevEntry.meal, closeBonus: !!prevEntry.closeBonus,
-          otHours: 0, otRate: Number(prevEntry.otRate) || 1.5, note: prevEntry.note || ''
-        };
-        copied++;
+    function copyPreviousCycle(btn) {
+      runGuardedAction(btn, { key: 'copyPrev', loadingText: 'กำลังแปะ...', lockMs: 650 }, () => {
+        let prevM = currentCycleEnd.month - 1, prevY = currentCycleEnd.year;
+        if (prevM < 0) { prevM = 11; prevY -= 1; }
+        const prevDates = getCycleDates(prevY, prevM);
+        const currDates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
+        let copied = 0;
+        currDates.forEach((d, idx) => {
+          if (!prevDates[idx]) return;
+          const prevEntry = shifts[formatKey(prevDates[idx])];
+          if (!prevEntry) return;
+          const currKey = formatKey(d);
+          if (shifts[currKey]) return;
+          shifts[currKey] = {
+            type: prevEntry.type, time: prevEntry.time, meal: !!prevEntry.meal, closeBonus: !!prevEntry.closeBonus,
+            otHours: 0, otRate: Number(prevEntry.otRate) || 1.5, note: prevEntry.note || ''
+          };
+          copied++;
+        });
+        if (copied > 0) { localStorage.setItem('shiftflow_data', JSON.stringify(shifts)); render(); showToast(`ก๊อปกะรอบก่อนมาแปะแล้ว ${copied} วัน`); }
+        else { showToast('ไม่เหลือช่องว่างให้แปะเพิ่มแล้วแม่'); }
       });
-      if (copied > 0) { localStorage.setItem('shiftflow_data', JSON.stringify(shifts)); render(); showToast(`ก๊อปกะรอบก่อนมาแปะแล้ว ${copied} วัน`); }
-      else { showToast('ไม่เหลือช่องว่างให้แปะเพิ่มแล้วแม่'); }
     }
 
     function toggleMissingFilter() {
@@ -762,39 +803,53 @@
       render();
     }
 
-    function backupDataJSON() {
-      const payload = { app: 'ไก่หยุด', version: APP_VERSION, exportedAt: new Date().toISOString(), config, shifts, actualPayslips };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = `kaiyud-backup-${formatKey(new Date())}.json`; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast('เซฟไฟล์สำรองให้แล้วแม่');
+    function backupDataJSON(btn) {
+      runGuardedAction(btn, { key: 'backup', loadingText: 'กำลังเซฟ...', lockMs: 850 }, () => {
+        const payload = { app: 'ไก่หยุด', version: APP_VERSION, exportedAt: new Date().toISOString(), config, shifts, actualPayslips };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `kaiyud-backup-${formatKey(new Date())}.json`; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('เซฟไฟล์สำรองให้แล้วแม่');
+      });
     }
 
-    function triggerRestoreFile() { const input = document.getElementById('restoreFileInput'); input.value = ''; input.click(); }
+    function triggerRestoreFile(btn) {
+      if (busyKeys.has('restore')) return;
+      pendingRestoreBtn = btn || document.getElementById('restoreBtn');
+      const input = document.getElementById('restoreFileInput');
+      input.value = '';
+      input.click();
+    }
 
     function handleRestoreFile(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (!parsed || typeof parsed !== 'object' || !parsed.shifts || typeof parsed.shifts !== 'object') {
-            showInfoPopup('ไฟล์แปลกๆ นะแม่', 'เลือกไฟล์สำรอง (.json) ที่เซฟจากแอปไก่หยุดด้วยค่าา'); return;
-          }
-          config = { ...DEFAULT_CONFIG, ...(parsed.config && typeof parsed.config === 'object' ? parsed.config : {}) };
-          shifts = parsed.shifts;
-          actualPayslips = parsed.actualPayslips && typeof parsed.actualPayslips === 'object' ? parsed.actualPayslips : {};
-          localStorage.setItem('shiftflow_config', JSON.stringify(config));
-          localStorage.setItem('shiftflow_data', JSON.stringify(shifts));
-          localStorage.setItem('shiftflow_actuals', JSON.stringify(actualPayslips));
-          render();
-          showInfoPopup('ดึงไฟล์คืนสำเร็จ!', `โหลดข้อมูลจาก "${file.name}" เรียบร้อยจึ้งมากแม่`);
-        } catch { showInfoPopup('อ่านไฟล์ไม่ได้อะ', 'ไฟล์น่าจะพังหรือไม่ใช่ JSON นะแม่'); }
-      };
-      reader.readAsText(file);
+      const btn = pendingRestoreBtn;
+      pendingRestoreBtn = null;
+      runGuardedAction(btn, { key: 'restore', loadingText: 'กำลังดึง...', lockMs: 700, veilText: 'กำลังโหลดไฟล์สำรองให้แม่...' }, () => new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!parsed || typeof parsed !== 'object' || !parsed.shifts || typeof parsed.shifts !== 'object') {
+              showInfoPopup('ไฟล์แปลกๆ นะแม่', 'เลือกไฟล์สำรอง (.json) ที่เซฟจากแอปไก่หยุดด้วยค่าา'); resolve(); return;
+            }
+            config = { ...DEFAULT_CONFIG, ...(parsed.config && typeof parsed.config === 'object' ? parsed.config : {}) };
+            shifts = parsed.shifts;
+            actualPayslips = parsed.actualPayslips && typeof parsed.actualPayslips === 'object' ? parsed.actualPayslips : {};
+            localStorage.setItem('shiftflow_config', JSON.stringify(config));
+            localStorage.setItem('shiftflow_data', JSON.stringify(shifts));
+            localStorage.setItem('shiftflow_actuals', JSON.stringify(actualPayslips));
+            render();
+            showInfoPopup('ดึงไฟล์คืนสำเร็จ!', `โหลดข้อมูลจาก "${file.name}" เรียบร้อยจึ้งมากแม่`);
+          } catch { showInfoPopup('อ่านไฟล์ไม่ได้อะ', 'ไฟล์น่าจะพังหรือไม่ใช่ JSON นะแม่'); }
+          resolve();
+        };
+        reader.onerror = () => { showInfoPopup('อ่านไฟล์ไม่ได้อะ', 'ลองเลือกไฟล์ใหม่อีกทีนะแม่'); resolve(); };
+        reader.readAsText(file);
+      }));
     }
 
     function showInfoPopup(title, message) {
@@ -802,7 +857,7 @@
       document.getElementById('updatePopupMessage').textContent = message;
       document.getElementById('updateCancelBtn').classList.add('hidden');
       const confirmBtn = document.getElementById('updateConfirmBtn');
-      confirmBtn.classList.remove('hidden'); confirmBtn.disabled = false; confirmBtn.textContent = 'รับทราบแม่'; confirmBtn.onclick = closeUpdatePopup;
+      confirmBtn.classList.remove('hidden'); confirmBtn.disabled = false; confirmBtn.classList.remove('btn-loading'); confirmBtn.textContent = 'รับทราบแม่'; confirmBtn.onclick = closeUpdatePopup;
       const modal = document.getElementById('updatePopupModal'); modal.classList.remove('hidden'); modal.classList.add('flex');
     }
 
@@ -843,7 +898,7 @@
       document.getElementById('updatePopupMessage').textContent = `กำลังเคลียร์แคชโหลดเวอร์ชันใหม่ (v${APP_VERSION}) ให้แม่ ข้อมูลกะงานกับเงินเดือนไม่หายแน่นอนค่าา`;
       document.getElementById('updateCancelBtn').classList.remove('hidden');
       const confirmBtn = document.getElementById('updateConfirmBtn');
-      confirmBtn.classList.remove('hidden'); confirmBtn.disabled = false; confirmBtn.textContent = 'จัดเลย!'; confirmBtn.onclick = applyAppUpdate;
+      confirmBtn.classList.remove('hidden'); confirmBtn.disabled = false; confirmBtn.classList.remove('btn-loading'); confirmBtn.textContent = 'จัดเลย!'; confirmBtn.onclick = () => applyAppUpdate(confirmBtn);
       const modal = document.getElementById('updatePopupModal'); modal.classList.remove('hidden'); modal.classList.add('flex');
     }
 
@@ -865,10 +920,7 @@
         const todayStr = formatKey(today);
         const unfilled = dates.filter(d => formatKey(d) <= todayStr && !shifts[formatKey(d)]).length;
 
-        if (unfilled === 0) {
-          banner.classList.add('hidden');
-          return;
-        }
+        if (unfilled === 0) { banner.classList.add('hidden'); return; }
 
         document.getElementById('cutoffAlertText').textContent = dayOfMonth === 20
           ? `วันนี้วันตัดยอด (20) แล้วแม่! ยังไม่ได้ลงกะถึงวันนี้ ${unfilled} วัน`
@@ -885,14 +937,19 @@
       showToast('รับทราบแล้วแม่ ไม่กวนซ้ำในรอบนี้');
     }
 
-    async function applyAppUpdate() {
-      const confirmBtn = document.getElementById('updateConfirmBtn'), cancelBtn = document.getElementById('updateCancelBtn');
-      if (confirmBtn) { confirmBtn.disabled = true; confirmBtn.textContent = 'กำลังอัปเดต...'; }
-      if (cancelBtn) cancelBtn.classList.add('hidden');
-      localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION);
-      if ('caches' in window) { try { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); } catch {} }
-      if ('serviceWorker' in navigator) { try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.update())); } catch {} }
-      setTimeout(() => { const url = new URL(window.location.href); url.searchParams.set('v', `${APP_VERSION}_${Date.now()}`); window.location.replace(url.toString()); }, 450);
+    async function applyAppUpdate(confirmBtn) {
+      if (busyKeys.has('update')) return;
+      await runGuardedAction(confirmBtn, { key: 'update', loadingText: 'กำลังอัปเดต...', lockMs: 999999, veilText: 'กำลังเคลียร์แคช & รีโหลด...' }, async () => {
+        const cancelBtn = document.getElementById('updateCancelBtn');
+        if (cancelBtn) cancelBtn.classList.add('hidden');
+        localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION);
+        if ('caches' in window) { try { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); } catch {} }
+        if ('serviceWorker' in navigator) { try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.update())); } catch {} }
+        await new Promise(r => setTimeout(r, 450));
+        const url = new URL(window.location.href);
+        url.searchParams.set('v', `${APP_VERSION}_${Date.now()}`);
+        window.location.replace(url.toString());
+      });
     }
 
     function getCurrentCycleEndDate() {
@@ -941,11 +998,8 @@
 
         let bodyHtml = `<div class="text-[11px] text-slate-400 mt-4">รอแม่จิ้มกะ</div>`;
         if (entry) {
-          if (entry.type === 'sick') {
-            sickDays++;
-          } else if (entry.type !== 'off') {
-            workDays++;
-          }
+          if (entry.type === 'sick') sickDays++;
+          else if (entry.type !== 'off') workDays++;
           if (entry.meal) mealDays++;
           if (entry.closeBonus) closeShifts++;
           const otH = Math.max(0, Number(entry.otHours) || 0), otR = Number(entry.otRate) || 1.5;
@@ -1067,22 +1121,24 @@
       btn.className = isActive ? 'qf-wd py-2 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-medium' : 'qf-wd py-2 rounded-lg border border-[#00A950] bg-[#00A950] text-white font-medium';
     }
 
-    function applyQuickFill() {
-      const preset = QUICK_PRESETS[document.getElementById('qfType').value] || QUICK_PRESETS.morning;
-      const overwrite = document.getElementById('qfOverwrite').checked, startStr = document.getElementById('qfStartDate').value, endStr = document.getElementById('qfEndDate').value;
-      const selectedWeekdays = new Set(Array.from(document.querySelectorAll('.qf-wd')).filter(b => b.dataset.active === '1').map(b => Number(b.dataset.day)));
-      let count = 0;
-      getCycleDates(currentCycleEnd.year, currentCycleEnd.month).forEach(d => {
-        const k = formatKey(d);
-        if ((selectedWeekdays.size > 0 && selectedWeekdays.has(d.getDay())) || (selectedWeekdays.size === 0 && startStr && endStr && k >= startStr && k <= endStr)) {
-          if (!overwrite && shifts[k]) return;
-          const existing = shifts[k];
-          shifts[k] = { type: preset.type, time: preset.time, meal: preset.meal, closeBonus: preset.closeBonus, otHours: existing ? (Number(existing.otHours) || 0) : 0, otRate: existing ? (Number(existing.otRate) || 1.5) : 1.5, note: existing ? (existing.note || '') : '' };
-          count++;
-        }
+    function applyQuickFill(btn) {
+      runGuardedAction(btn, { key: 'quickFill', loadingText: 'กำลังรัว...', lockMs: 550 }, () => {
+        const preset = QUICK_PRESETS[document.getElementById('qfType').value] || QUICK_PRESETS.morning;
+        const overwrite = document.getElementById('qfOverwrite').checked, startStr = document.getElementById('qfStartDate').value, endStr = document.getElementById('qfEndDate').value;
+        const selectedWeekdays = new Set(Array.from(document.querySelectorAll('.qf-wd')).filter(b => b.dataset.active === '1').map(b => Number(b.dataset.day)));
+        let count = 0;
+        getCycleDates(currentCycleEnd.year, currentCycleEnd.month).forEach(d => {
+          const k = formatKey(d);
+          if ((selectedWeekdays.size > 0 && selectedWeekdays.has(d.getDay())) || (selectedWeekdays.size === 0 && startStr && endStr && k >= startStr && k <= endStr)) {
+            if (!overwrite && shifts[k]) return;
+            const existing = shifts[k];
+            shifts[k] = { type: preset.type, time: preset.time, meal: preset.meal, closeBonus: preset.closeBonus, otHours: existing ? (Number(existing.otHours) || 0) : 0, otRate: existing ? (Number(existing.otRate) || 1.5) : 1.5, note: existing ? (existing.note || '') : '' };
+            count++;
+          }
+        });
+        if (count > 0) { localStorage.setItem('shiftflow_data', JSON.stringify(shifts)); render(); showToast(`ฟาดกะด่วนไปแล้ว ${count} วันแม่`); }
+        closeQuickFillModal();
       });
-      if (count > 0) { localStorage.setItem('shiftflow_data', JSON.stringify(shifts)); render(); showToast(`ฟาดกะด่วนไปแล้ว ${count} วันแม่`); }
-      closeQuickFillModal();
     }
 
     function changeCycle(delta) { let m = currentCycleEnd.month + delta, y = currentCycleEnd.year; if (m < 0) { m = 11; y -= 1; } if (m > 11) { m = 0; y += 1; } currentCycleEnd = { year: y, month: m }; render(); }
@@ -1137,22 +1193,28 @@
       updateModalLiveImpact();
     }
 
-    function saveShift() {
-      const isOffOrSick = currentShiftType === 'off' || currentShiftType === 'sick';
-      const defaultTime = currentShiftType === 'sick' ? 'ป่วยขอพัก' : 'ไก่หยุด';
-      shifts[selectedDateKey] = {
-        type: currentShiftType,
-        time: isOffOrSick ? defaultTime : document.getElementById('timeSlotSelect').value,
-        meal: isOffOrSick ? false : document.getElementById('mealToggle').checked,
-        closeBonus: isOffOrSick ? false : document.getElementById('closeBonusToggle').checked,
-        otHours: isOffOrSick ? 0 : Math.max(0, parseFloat(document.getElementById('otHoursInput').value) || 0),
-        otRate: parseFloat(document.getElementById('otRateSelect').value) || 1.5,
-        note: document.getElementById('noteInput').value.trim()
-      };
-      localStorage.setItem('shiftflow_data', JSON.stringify(shifts)); closeShiftModal(); render(); showToast('เซฟกะฉ่ำๆ แล้วแม่');
+    function saveShift(btn) {
+      runGuardedAction(btn, { key: 'saveShift', loadingText: 'กำลังเซฟ...', lockMs: 500 }, () => {
+        const isOffOrSick = currentShiftType === 'off' || currentShiftType === 'sick';
+        const defaultTime = currentShiftType === 'sick' ? 'ป่วยขอพัก' : 'ไก่หยุด';
+        shifts[selectedDateKey] = {
+          type: currentShiftType,
+          time: isOffOrSick ? defaultTime : document.getElementById('timeSlotSelect').value,
+          meal: isOffOrSick ? false : document.getElementById('mealToggle').checked,
+          closeBonus: isOffOrSick ? false : document.getElementById('closeBonusToggle').checked,
+          otHours: isOffOrSick ? 0 : Math.max(0, parseFloat(document.getElementById('otHoursInput').value) || 0),
+          otRate: parseFloat(document.getElementById('otRateSelect').value) || 1.5,
+          note: document.getElementById('noteInput').value.trim()
+        };
+        localStorage.setItem('shiftflow_data', JSON.stringify(shifts)); closeShiftModal(); render(); showToast('เซฟกะฉ่ำๆ แล้วแม่');
+      });
     }
 
-    function deleteShift() { delete shifts[selectedDateKey]; localStorage.setItem('shiftflow_data', JSON.stringify(shifts)); closeShiftModal(); render(); showToast('ลบทิ้งเรียบร้อยแม่'); }
+    function deleteShift(btn) {
+      runGuardedAction(btn, { key: 'deleteShift', loadingText: 'กำลังลบ...', lockMs: 500 }, () => {
+        delete shifts[selectedDateKey]; localStorage.setItem('shiftflow_data', JSON.stringify(shifts)); closeShiftModal(); render(); showToast('ลบทิ้งเรียบร้อยแม่');
+      });
+    }
     function closeShiftModal() { const modal = document.getElementById('shiftModal'); modal.classList.add('hidden'); modal.classList.remove('flex'); }
 
     function openSettings() {
@@ -1161,22 +1223,30 @@
       document.getElementById('setPVDRate').value = String(config.pvdRate ?? 0); document.getElementById('setPVDBase').value = config.pvdBase || 'base';
       const m = document.getElementById('settingsModal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
-    function resetDefaultSettings() { config = { ...DEFAULT_CONFIG }; localStorage.setItem('shiftflow_config', JSON.stringify(config)); openSettings(); render(); showToast('คืนค่าเริ่มต้นให้แล้วแม่'); }
-    function saveSettings() {
-      const rawPVD = Number(document.getElementById('setPVDRate').value);
-      config = { baseSalary: Math.max(0, Number(document.getElementById('setBaseSalary').value) || 15000), mealRate: Math.max(0, Number(document.getElementById('setMealRate').value) || 0), closeRate: Math.max(0, Number(document.getElementById('setCloseRate').value) || 0), sso: Math.max(0, Number(document.getElementById('setSSO').value) || 0), pvdRate: rawPVD === 0 ? 0 : Math.min(15, Math.max(3, rawPVD)), pvdBase: document.getElementById('setPVDBase').value === 'gross' ? 'gross' : 'base' };
-      localStorage.setItem('shiftflow_config', JSON.stringify(config)); closeSettings(); render(); showToast('เซฟเรตใหม่ปังๆ แล้วแม่');
+    function resetDefaultSettings(btn) {
+      runGuardedAction(btn, { key: 'resetSettings', loadingText: 'กำลังคืน...', lockMs: 500 }, () => {
+        config = { ...DEFAULT_CONFIG }; localStorage.setItem('shiftflow_config', JSON.stringify(config)); openSettings(); render(); showToast('คืนค่าเริ่มต้นให้แล้วแม่');
+      });
+    }
+    function saveSettings(btn) {
+      runGuardedAction(btn, { key: 'saveSettings', loadingText: 'กำลังเซฟ...', lockMs: 500 }, () => {
+        const rawPVD = Number(document.getElementById('setPVDRate').value);
+        config = { baseSalary: Math.max(0, Number(document.getElementById('setBaseSalary').value) || 15000), mealRate: Math.max(0, Number(document.getElementById('setMealRate').value) || 0), closeRate: Math.max(0, Number(document.getElementById('setCloseRate').value) || 0), sso: Math.max(0, Number(document.getElementById('setSSO').value) || 0), pvdRate: rawPVD === 0 ? 0 : Math.min(15, Math.max(3, rawPVD)), pvdBase: document.getElementById('setPVDBase').value === 'gross' ? 'gross' : 'base' };
+        localStorage.setItem('shiftflow_config', JSON.stringify(config)); closeSettings(); render(); showToast('เซฟเรตใหม่ปังๆ แล้วแม่');
+      });
     }
     function closeSettings() { const m = document.getElementById('settingsModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
     function csvCell(val) { let s = String(val ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; }
-    function exportCSV() {
-      const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
-      let csv = '\uFEFFวันที่,ประเภทกะ,เวลา,ค่าอาหาร,ค่าปิดร้าน,ชั่วโมง OT,ตัวคูณ OT,หมายเหตุ\n';
-      dates.forEach(d => { const key = formatKey(d), e = shifts[key]; if (e) csv += [key, e.type, e.time, e.meal ? config.mealRate : 0, e.closeBonus ? config.closeRate : 0, e.otHours || 0, e.otRate || 1.5, csvCell(e.note || '')].join(',') + '\n'; });
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = url; a.download = `kaiyud-summary-${currentCycleEnd.year}-${currentCycleEnd.month + 1}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast('ส่งออก CSV ปังๆ แล้วแม่');
+    function exportCSV(btn) {
+      runGuardedAction(btn, { key: 'csv', loadingText: 'กำลังส่งออก...', lockMs: 850 }, () => {
+        const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
+        let csv = '\uFEFFวันที่,ประเภทกะ,เวลา,ค่าอาหาร,ค่าปิดร้าน,ชั่วโมง OT,ตัวคูณ OT,หมายเหตุ\n';
+        dates.forEach(d => { const key = formatKey(d), e = shifts[key]; if (e) csv += [key, e.type, e.time, e.meal ? config.mealRate : 0, e.closeBonus ? config.closeRate : 0, e.otHours || 0, e.otRate || 1.5, csvCell(e.note || '')].join(',') + '\n'; });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url; a.download = `kaiyud-summary-${currentCycleEnd.year}-${currentCycleEnd.month + 1}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('ส่งออก CSV ปังๆ แล้วแม่');
+      });
     }
 
     initUpdateChecker();
