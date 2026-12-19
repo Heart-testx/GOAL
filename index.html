@@ -53,12 +53,11 @@
       scroll-behavior: smooth;
     }
 
-    /* Ambient Mesh Gradient */
     .ambient-bg {
       background-image:
-        radial-gradient(ellipse 65% 45% at 8% -5%, rgba(0, 169, 80, 0.16), transparent 60%),
-        radial-gradient(ellipse 55% 40% at 94% 8%, rgba(16, 185, 129, 0.12), transparent 55%),
-        radial-gradient(ellipse 45% 45% at 50% 100%, rgba(0, 122, 59, 0.06), transparent 65%);
+        radial-gradient(ellipse 68% 46% at 8% -6%, rgba(0, 169, 80, 0.17), transparent 60%),
+        radial-gradient(ellipse 58% 42% at 94% 6%, rgba(16, 185, 129, 0.13), transparent 56%),
+        radial-gradient(ellipse 50% 45% at 52% 102%, rgba(0, 122, 59, 0.07), transparent 65%);
       background-attachment: fixed;
     }
 
@@ -71,7 +70,7 @@
       width: 0%;
       z-index: 60;
       background: linear-gradient(90deg, #00C853, #34D399, #007A3B);
-      box-shadow: 0 0 10px rgba(0, 169, 80, 0.45);
+      box-shadow: 0 0 12px rgba(0, 169, 80, 0.5);
       transition: width 0.12s linear;
     }
 
@@ -81,10 +80,10 @@
       transition: transform 0.24s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.28s ease, opacity 0.2s ease;
     }
     button:focus-visible, [role="button"]:focus-visible, .day-cell:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 2px solid rgba(0, 169, 80, 0.7);
+      outline: 2px solid rgba(0, 169, 80, 0.72);
       outline-offset: 2px;
     }
-    button:active:not(:disabled), .day-cell:active { transform: scale(0.96); }
+    button:active:not(:disabled), .day-cell:active { transform: scale(0.965); }
 
     .btn-loading { opacity: 0.75; cursor: wait !important; pointer-events: none; }
     .btn-spinner {
@@ -103,13 +102,12 @@
     .ico-sm { width: 13.5px; height: 13.5px; flex-shrink: 0; stroke-width: 2.1; }
     .ico-lg { width: 20px; height: 20px; flex-shrink: 0; stroke-width: 2; }
 
-    /* Elevated Glass Hero */
     .k-hero-card {
       background:
-        radial-gradient(circle at 88% 18%, rgba(52, 211, 153, 0.42) 0%, transparent 45%),
-        radial-gradient(circle at 12% 95%, rgba(0, 77, 36, 0.55) 0%, transparent 55%),
-        linear-gradient(135deg, #00B956 0%, #008F44 52%, #005C2B 100%);
-      box-shadow: 0 24px 48px -20px rgba(0, 122, 59, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        radial-gradient(circle at 86% 16%, rgba(110, 231, 183, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 14% 96%, rgba(0, 68, 32, 0.58) 0%, transparent 56%),
+        linear-gradient(135deg, #00BA57 0%, #008F44 52%, #005B2B 100%);
+      box-shadow: 0 26px 52px -22px rgba(0, 122, 59, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.28);
       position: relative;
       overflow: hidden;
     }
@@ -129,43 +127,40 @@
       100% { left: 140%; opacity: 0; }
     }
 
-    /* Bento Surface */
     .k-surface-card {
-      background-color: rgba(255, 255, 255, 0.96);
-      border: 1px solid rgba(226, 234, 229, 0.9);
-      box-shadow: 0 12px 36px -18px rgba(15, 23, 42, 0.12), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
-      animation: cardEnter 0.44s var(--ease-spring) both;
+      background-color: rgba(255, 255, 255, 0.97);
+      border: 1px solid rgba(226, 234, 229, 0.95);
+      box-shadow: 0 14px 38px -20px rgba(15, 23, 42, 0.12), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      animation: cardEnter 0.42s var(--ease-spring) both;
     }
 
-    /* Floating Stat Tile */
     .stat-tile {
-      background: #FFFFFF;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FBFCFB 100%);
       border: 1px solid var(--k-border);
-      box-shadow: 0 4px 14px -8px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 6px 18px -12px rgba(15, 23, 42, 0.1);
       transition: transform 0.26s var(--ease-spring), box-shadow 0.26s ease, border-color 0.26s ease;
     }
     .stat-tile:hover {
       transform: translateY(-4px);
-      border-color: rgba(0, 169, 80, 0.4);
-      box-shadow: 0 16px 28px -18px rgba(0, 122, 59, 0.28);
+      border-color: rgba(0, 169, 80, 0.42);
+      box-shadow: 0 18px 30px -18px rgba(0, 122, 59, 0.3);
     }
     .stat-tile:hover .tile-badge { transform: scale(1.12) rotate(-5deg); }
     .tile-badge { transition: transform 0.26s var(--ease-spring); }
 
-    /* Floating Calendar Day Cell */
     .day-cell {
       position: relative;
       overflow: hidden;
       border-radius: 18px;
       border: 1px solid #E6EDE9;
       background: #FFFFFF;
-      box-shadow: 0 2px 6px -4px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 2px 8px -5px rgba(15, 23, 42, 0.07);
     }
     .day-cell:hover {
       background-color: #F4FCF7;
-      border-color: rgba(0, 169, 80, 0.42);
+      border-color: rgba(0, 169, 80, 0.45);
       transform: translateY(-3px);
-      box-shadow: 0 14px 24px -16px rgba(0, 122, 59, 0.35);
+      box-shadow: 0 16px 26px -16px rgba(0, 122, 59, 0.35);
       z-index: 2;
     }
     .day-cell:hover .cell-ico { transform: scale(1.18) rotate(-4deg); }
@@ -174,20 +169,19 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0, 169, 80, 0.12), transparent 60%);
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0, 169, 80, 0.13), transparent 60%);
       opacity: 0;
       transition: opacity 0.25s ease;
       pointer-events: none;
     }
     .day-cell:hover::after { opacity: 1; }
 
-    /* Floating Bottom Dock (Mobile) */
     .floating-dock {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(22px) saturate(180%);
       -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(0, 169, 80, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 44px -12px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(0, 169, 80, 0.1);
     }
 
     .live-dot { animation: pulseRing 2.2s ease-out infinite; }
@@ -198,17 +192,17 @@
     }
 
     .modal-backdrop {
-      background-color: rgba(15, 23, 42, 0.48);
+      background-color: rgba(15, 23, 42, 0.5);
       backdrop-filter: blur(10px);
       animation: fadeBackdrop 0.18s ease-out both;
     }
     .modal-sheet { max-height: calc(100dvh - 2rem); display: flex; flex-direction: column; }
     .modal-body-scroll { overflow-y: auto; overscroll-behavior: contain; }
     @keyframes fadeBackdrop { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes cardEnter { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes cardEnter { from { opacity: 0; transform: translateY(14px) scale(0.986); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes cellStagger { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    .animate-cell { animation: cellStagger 0.3s var(--ease-spring) both; }
-    @keyframes popIn { from { opacity: 0; transform: scale(0.93) translateY(16px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .animate-cell { animation: cellStagger 0.28s var(--ease-spring) both; }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.94) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .animate-pop { animation: popIn 0.26s var(--ease-spring) both; }
     @keyframes toastIn { from { opacity: 0; transform: translateY(14px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .animate-toast { animation: toastIn 0.25s var(--ease-spring) both; }
@@ -396,7 +390,7 @@
   </div>
 
   <!-- Sleek Glass Header -->
-  <header class="bg-white/80 backdrop-blur-2xl border-b border-[#E2EAE5]/80 sticky top-0 z-30">
+  <header class="bg-white/82 backdrop-blur-2xl border-b border-[#E2EAE5]/85 sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-3 shrink-0">
         <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#00C853] to-[#007A3B] text-white flex items-center justify-center shadow-md shadow-emerald-600/25 live-dot">
@@ -412,7 +406,7 @@
       </div>
 
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
-        <div class="flex items-center gap-0.5 p-1 rounded-2xl bg-slate-100/80 border border-slate-200/60">
+        <div class="flex items-center gap-0.5 p-1 rounded-2xl bg-slate-100/85 border border-slate-200/60">
           <button id="headerUpdateBtn" onclick="openUpdatePopup()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-[#007A3B] hover:bg-white rounded-xl transition shrink-0" title="เช็กเวอร์ชัน & ล้างแคช">
             <svg class="ico-sm text-[#00A950]"><use href="#i-refresh"/></svg>
             <span class="hidden md:inline">อัปเดต</span>
@@ -438,17 +432,17 @@
 
     <!-- Cycle Selector & Desktop Segmented Control -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="inline-flex items-center gap-1.5 p-1.5 rounded-2xl bg-white/90 border border-[#E2EAE5] shadow-sm self-start sm:self-auto">
+      <div class="inline-flex items-center gap-1.5 p-1.5 rounded-2xl bg-white/95 border border-[#E2EAE5] shadow-sm self-start sm:self-auto">
         <button onclick="changeCycle(-1)" class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-[#007A3B] flex items-center justify-center transition font-bold" title="รอบก่อนหน้า (ปุ่ม [)">‹</button>
         <div class="px-2.5 text-center">
           <h2 class="text-xs sm:text-sm font-bold tracking-tight text-slate-900 num-tab" id="cycleTitle">รอบตัดยอด</h2>
         </div>
         <button onclick="changeCycle(1)" class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-[#007A3B] flex items-center justify-center transition font-bold" title="รอบถัดไป (ปุ่ม ])">›</button>
         <div class="h-4 w-px bg-slate-200 mx-0.5"></div>
-        <button onclick="goTodayCycle()" class="px-3 py-1.5 text-[11px] font-bold text-[#007A3B] bg-emerald-50/80 hover:bg-emerald-100 rounded-xl transition">วันนี้</button>
+        <button onclick="goTodayCycle()" class="px-3 py-1.5 text-[11px] font-bold text-[#007A3B] bg-emerald-50/90 hover:bg-emerald-100 rounded-xl transition">วันนี้</button>
       </div>
 
-      <div class="hidden sm:inline-flex p-1.5 rounded-2xl bg-white/90 border border-[#E2EAE5] shadow-sm self-start sm:self-auto" role="tablist">
+      <div class="hidden sm:inline-flex p-1.5 rounded-2xl bg-white/95 border border-[#E2EAE5] shadow-sm self-start sm:self-auto" role="tablist">
         <button id="tabOverview" role="tab" aria-selected="true" onclick="switchCategory('overview')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#00A950] text-white shadow-sm shadow-emerald-600/20 transition">
           <svg class="ico-sm"><use href="#i-wallet"/></svg>
           <span>ภาพรวม & รายรับ</span>
@@ -462,7 +456,6 @@
 
     <!-- SECTION: OVERVIEW (BENTO DASHBOARD) -->
     <section id="sectionOverview" class="space-y-4">
-      <!-- Hero Net Pay Card -->
       <div class="k-hero-card rounded-[28px] p-6 sm:p-8 text-white">
         <div class="pointer-events-none absolute -top-24 -right-16 w-72 h-72 rounded-full bg-white/15 blur-3xl"></div>
         <div class="pointer-events-none absolute -bottom-24 -left-16 w-60 h-60 rounded-full bg-emerald-950/30 blur-2xl"></div>
@@ -470,11 +463,14 @@
         <div class="relative flex flex-col gap-6">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
             <div>
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[11px] font-medium text-emerald-50">
-                <svg class="ico-sm text-emerald-200"><use href="#i-sparkles"/></svg>
-                <span>รายรับสุทธิตัวแม่ (ประมาณการ)</span>
-                <span class="opacity-60">•</span>
-                <span id="cycleBadge" class="font-bold text-white num-tab"></span>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[11px] font-medium text-emerald-50">
+                  <svg class="ico-sm text-emerald-200"><use href="#i-sparkles"/></svg>
+                  <span>รายรับสุทธิตัวแม่ (ประมาณการ)</span>
+                  <span class="opacity-60">•</span>
+                  <span id="cycleBadge" class="font-bold text-white num-tab"></span>
+                </div>
+                <span id="grossPill" class="px-2.5 py-1 rounded-full bg-black/20 border border-white/10 text-[11px] font-semibold text-emerald-100 num-tab">รวมก่อนหัก ฿0</span>
               </div>
               <div class="flex items-baseline gap-2 mt-3 num-tab">
                 <span class="text-2xl sm:text-3xl font-light text-emerald-100/90">฿</span>
@@ -494,7 +490,6 @@
             </div>
           </div>
 
-          <!-- Clean Bento Pill Strip -->
           <div class="pt-4 border-t border-white/15 flex flex-wrap items-center gap-2 text-xs num-tab">
             <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-sm text-white"><svg class="ico-sm text-amber-200"><use href="#i-sun"/></svg>ลุยงาน <strong class="font-bold" id="workDaysCount">0 วัน</strong></span>
             <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-sm text-white"><svg class="ico-sm text-violet-200"><use href="#i-moon"/></svg>ปิดร้าน <strong class="font-bold" id="closeShiftCount">0 กะ</strong></span>
@@ -509,7 +504,6 @@
         </div>
       </div>
 
-      <!-- 4 Bento Metric Tiles -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-xs">
         <div class="stat-tile rounded-[22px] p-4 sm:p-5">
           <div class="flex items-center justify-between">
@@ -548,12 +542,14 @@
         </div>
       </div>
 
-      <!-- Bottom Split Bento: Progress & Deductions vs Actual Payslip -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
         <div class="lg:col-span-7 k-surface-card rounded-[24px] p-5 flex flex-col justify-between gap-4">
           <div class="space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs num-tab">
-              <span class="font-bold text-slate-800" id="cycleCompletionText">ลงกะแล้ว 0 / 31 วัน</span>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-800" id="cycleCompletionText">ลงกะแล้ว 0 / 31 วัน</span>
+                <span id="cycleCompletionPct" class="px-2 py-0.5 rounded-full bg-emerald-50 text-[#007A3B] font-bold text-[10px]">0%</span>
+              </div>
               <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600 font-semibold text-[11px]" id="deductionSummaryText">โดนหักรวม ฿0</span>
             </div>
             <div class="h-3 w-full rounded-full bg-slate-100 overflow-hidden flex p-0.5">
@@ -592,7 +588,7 @@
       </div>
     </section>
 
-    <!-- SECTION: CALENDAR (FLOATING CARDS GRID) -->
+    <!-- SECTION: CALENDAR -->
     <section id="sectionCalendar" class="hidden k-surface-card rounded-[28px] overflow-hidden">
       <div class="p-4 sm:p-5 border-b border-[#E5EAE7] flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-[#F9FCFA]">
         <div class="flex flex-wrap items-center gap-2">
@@ -931,7 +927,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.8.0';
+    const APP_VERSION = '1.8.1';
     const SEEN_VERSION_KEY = 'shiftflow_seen_version';
     const ACTIVE_TAB_KEY = 'shiftflow_active_tab';
     const CONSENT_KEY = 'shiftflow_consent_accepted';
@@ -946,14 +942,8 @@
     const BUG_WEBHOOK_URL = 'https://discord.com/api/webhooks/1529782652406599730/2Km1HWwJp9jS1xHdj9cpdVIK_P21C75H4HkPONSg7gqBh7jAMPtPgfM7IoBZFwULalD6';
 
     const DEFAULT_CONFIG = {
-      baseSalary: 15000,
-      mealRate: 50,
-      closeRate: 50,
-      sso: 845,
-      pvdRate: 0,
-      pvdBase: 'base',
-      otherDeduction: 0,
-      deductUnpaidFromBase: true
+      baseSalary: 15000, mealRate: 50, closeRate: 50, sso: 845,
+      pvdRate: 0, pvdBase: 'base', otherDeduction: 0, deductUnpaidFromBase: true
     };
     const NON_WORK_TYPES = new Set(['off', 'sick', 'personal', 'unpaid']);
     const TIME_PRESETS = {
@@ -961,10 +951,7 @@
       mid: ['10:00 - 19:00', '11:00 - 20:00', '12:00 - 21:00', '13:00 - 22:00'],
       close: ['16:00 - 01:00'],
       holiday_ex: ['วันหยุดพิเศษ Ex', '08:00 - 17:00', '16:00 - 01:00'],
-      sick: ['ป่วยขอพัก'],
-      personal: ['ลากิจ'],
-      unpaid: ['หยุดไม่รับเงิน'],
-      off: ['ไก่หยุด']
+      sick: ['ป่วยขอพัก'], personal: ['ลากิจ'], unpaid: ['หยุดไม่รับเงิน'], off: ['ไก่หยุด']
     };
     const QUICK_PRESETS = {
       morning: { type: 'morning', time: '08:00 - 17:00', meal: true, closeBonus: false },
@@ -993,345 +980,172 @@
     const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
     const THAI_DAYS = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
 
-    let undoSnapshot = null;
-    let undoTimer = null;
-
-    function cloneShifts(obj) {
-      try { return JSON.parse(JSON.stringify(obj || {})); }
-      catch { return {}; }
-    }
-
+    let undoSnapshot = null, undoTimer = null;
+    function cloneShifts(obj) { try { return JSON.parse(JSON.stringify(obj || {})); } catch { return {}; } }
     function pushUndoSnapshot(reason, prevShifts) {
       undoSnapshot = { reason, shifts: cloneShifts(prevShifts) };
       if (undoTimer) clearTimeout(undoTimer);
       undoTimer = setTimeout(() => { undoSnapshot = null; undoTimer = null; }, 5000);
     }
-
     function applyUndo() {
       if (!undoSnapshot) return;
-      shifts = cloneShifts(undoSnapshot.shifts);
-      safeWriteJSON('shiftflow_data', shifts);
-      const reason = undoSnapshot.reason;
-      undoSnapshot = null;
+      shifts = cloneShifts(undoSnapshot.shifts); safeWriteJSON('shiftflow_data', shifts);
+      const reason = undoSnapshot.reason; undoSnapshot = null;
       if (undoTimer) { clearTimeout(undoTimer); undoTimer = null; }
       document.querySelectorAll('.undo-toast').forEach(el => el.remove());
-      render();
-      showToast(`ย้อนกลับ${reason}เรียบร้อยแม่`);
+      render(); showToast(`ย้อนกลับ${reason}เรียบร้อยแม่`);
     }
-
     function showUndoToast(message, reason) {
       const container = document.getElementById('toastContainer');
       container.querySelectorAll('.undo-toast').forEach(el => el.remove());
       const el = document.createElement('div');
       el.className = 'undo-toast pointer-events-auto animate-toast relative overflow-hidden rounded-2xl bg-slate-900 text-xs text-white shadow-2xl border border-white/10';
-      el.innerHTML = `
-        <div class="px-4 py-3 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2 min-w-0">
-            <svg class="ico-sm text-emerald-400 shrink-0"><use href="#i-sparkles"/></svg>
-            <span class="truncate font-medium">${message}</span>
-          </div>
-          <button type="button" onclick="applyUndo()" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">
-            <svg class="ico-sm"><use href="#i-undo"/></svg>
-            <span>ย้อนกลับ</span>
-          </button>
-        </div>
-        <div class="undo-bar h-0.5 bg-emerald-400 w-full"></div>
-      `;
+      el.innerHTML = `<div class="px-4 py-3 flex items-center justify-between gap-3"><div class="flex items-center gap-2 min-w-0"><svg class="ico-sm text-emerald-400 shrink-0"><use href="#i-sparkles"/></svg><span class="truncate font-medium">${message}</span></div><button type="button" onclick="applyUndo()" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition"><svg class="ico-sm"><use href="#i-undo"/></svg><span>ย้อนกลับ</span></button></div><div class="undo-bar h-0.5 bg-emerald-400 w-full"></div>`;
       container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(8px)';
-        el.style.transition = 'all 0.24s ease';
-        setTimeout(() => el.remove(), 260);
-      }, 5000);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; el.style.transition = 'all 0.24s ease'; setTimeout(() => el.remove(), 260); }, 5000);
     }
 
     function hasAcceptedConsent() {
-      try {
-        return (
-          localStorage.getItem(CONSENT_KEY) === CONSENT_VERSION &&
-          localStorage.getItem(CONSENT_APP_VERSION_KEY) === APP_VERSION
-        );
-      } catch { return false; }
+      try { return localStorage.getItem(CONSENT_KEY) === CONSENT_VERSION && localStorage.getItem(CONSENT_APP_VERSION_KEY) === APP_VERSION; }
+      catch { return false; }
     }
-
     function getConsentTimestampText() {
-      try {
-        const raw = localStorage.getItem(CONSENT_TIME_KEY);
-        if (!raw) return '';
-        const d = new Date(raw);
-        if (Number.isNaN(d.getTime())) return '';
-        return `เมื่อ ${d.toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' })}`;
-      } catch { return ''; }
+      try { const raw = localStorage.getItem(CONSENT_TIME_KEY); if (!raw) return ''; const d = new Date(raw); return Number.isNaN(d.getTime()) ? '' : `เมื่อ ${d.toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' })}`; }
+      catch { return ''; }
     }
-
     function initConsentGate() {
       if (hasAcceptedConsent()) return;
-      const modal = document.getElementById('consentModal');
-      if (!modal) return;
-      let prevAppVer = '';
-      try { prevAppVer = localStorage.getItem(CONSENT_APP_VERSION_KEY) || ''; } catch {}
-      document.getElementById('consentSubtitle').textContent = prevAppVer
-        ? `อัปเดตโฉมใหม่ v${APP_VERSION} แล้ว กดยอมรับใหม่ก่อนลุยแม่`
-        : 'ขึ้นเฉพาะตอนเปิดใช้งานครั้งแรกหรือเมื่ออัปเดตเวอร์ชันเท่านั้นแม่';
+      const modal = document.getElementById('consentModal'); if (!modal) return;
+      let prevAppVer = ''; try { prevAppVer = localStorage.getItem(CONSENT_APP_VERSION_KEY) || ''; } catch {}
+      document.getElementById('consentSubtitle').textContent = prevAppVer ? `อัปเดตโฉมใหม่ v${APP_VERSION} แล้ว กดยอมรับใหม่ก่อนลุยแม่` : 'ขึ้นเฉพาะตอนเปิดใช้งานครั้งแรกหรือเมื่ออัปเดตเวอร์ชันเท่านั้นแม่';
       document.getElementById('consentCheckbox').checked = false;
       document.getElementById('consentCheckboxWrap').classList.remove('hidden');
       document.getElementById('consentAcceptedNotice').classList.add('hidden');
       document.getElementById('consentAcceptBtn').classList.remove('hidden');
       document.getElementById('consentCloseViewBtn').classList.add('hidden');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.classList.add('overflow-hidden');
+      modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.classList.add('overflow-hidden');
       toggleConsentSubmit();
     }
-
     function openConsentReview() {
-      const modal = document.getElementById('consentModal');
-      if (!modal) return;
+      const modal = document.getElementById('consentModal'); if (!modal) return;
       document.getElementById('consentSubtitle').textContent = `ข้อตกลงที่บันทึกการยอมรับไว้แล้ว (v${APP_VERSION})`;
       document.getElementById('consentCheckboxWrap').classList.add('hidden');
       document.getElementById('consentAcceptedNotice').classList.remove('hidden');
-      const atText = getConsentTimestampText();
-      document.getElementById('consentModalAcceptedAt').textContent = atText ? `(${atText})` : '';
-      document.getElementById('consentAcceptBtn').classList.add('hidden');
-      document.getElementById('consentCloseViewBtn').classList.remove('hidden');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.classList.add('overflow-hidden');
+      const atText = getConsentTimestampText(); document.getElementById('consentModalAcceptedAt').textContent = atText ? `(${atText})` : '';
+      document.getElementById('consentAcceptBtn').classList.add('hidden'); document.getElementById('consentCloseViewBtn').classList.remove('hidden');
+      modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.classList.add('overflow-hidden');
     }
-
     function closeConsentReview() {
       if (!hasAcceptedConsent()) return;
-      const modal = document.getElementById('consentModal');
-      if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+      const modal = document.getElementById('consentModal'); if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
       const anyOpen = ['updatePopupModal', 'quickFillModal', 'shiftModal', 'settingsModal'].some(mid => !document.getElementById(mid).classList.contains('hidden'));
       if (!anyOpen) document.body.classList.remove('overflow-hidden');
     }
-
     function toggleConsentSubmit() {
-      const cb = document.getElementById('consentCheckbox');
-      const btn = document.getElementById('consentAcceptBtn');
-      if (!cb || !btn) return;
-      btn.disabled = !cb.checked;
+      const cb = document.getElementById('consentCheckbox'), btn = document.getElementById('consentAcceptBtn');
+      if (cb && btn) btn.disabled = !cb.checked;
     }
-
     function acceptConsent() {
-      const cb = document.getElementById('consentCheckbox');
-      if (!cb || !cb.checked) return;
-      try {
-        localStorage.setItem(CONSENT_KEY, CONSENT_VERSION);
-        localStorage.setItem(CONSENT_APP_VERSION_KEY, APP_VERSION);
-        localStorage.setItem(CONSENT_TIME_KEY, new Date().toISOString());
-      } catch {}
-      const modal = document.getElementById('consentModal');
-      if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+      const cb = document.getElementById('consentCheckbox'); if (!cb || !cb.checked) return;
+      try { localStorage.setItem(CONSENT_KEY, CONSENT_VERSION); localStorage.setItem(CONSENT_APP_VERSION_KEY, APP_VERSION); localStorage.setItem(CONSENT_TIME_KEY, new Date().toISOString()); } catch {}
+      const modal = document.getElementById('consentModal'); if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
       const anyOpen = ['updatePopupModal', 'quickFillModal', 'shiftModal', 'settingsModal'].some(mid => !document.getElementById(mid).classList.contains('hidden'));
       if (!anyOpen) document.body.classList.remove('overflow-hidden');
       showToast('ยินดีต้อนรับสู่โฉมใหม่แม่ เข้าใช้งานได้เลย!');
     }
-
     function isConsentLocked() {
       if (hasAcceptedConsent()) return false;
-      const modal = document.getElementById('consentModal');
-      return modal && !modal.classList.contains('hidden');
+      const modal = document.getElementById('consentModal'); return modal && !modal.classList.contains('hidden');
     }
 
-    function getBugCooldownRemainingMs() {
-      try {
-        const last = Number(localStorage.getItem(BUG_COOLDOWN_KEY) || 0);
-        return Math.max(0, BUG_COOLDOWN_MS - (Date.now() - last));
-      } catch { return 0; }
-    }
-
+    function getBugCooldownRemainingMs() { try { return Math.max(0, BUG_COOLDOWN_MS - (Date.now() - Number(localStorage.getItem(BUG_COOLDOWN_KEY) || 0))); } catch { return 0; } }
     function getRecentBugTimestamps() {
       try {
         const raw = JSON.parse(localStorage.getItem(BUG_HISTORY_KEY) || '[]');
         if (!Array.isArray(raw)) return [];
-        const cutoff = Date.now() - BUG_HOUR_MS;
-        const recent = raw.map(Number).filter(ts => Number.isFinite(ts) && ts > cutoff);
-        localStorage.setItem(BUG_HISTORY_KEY, JSON.stringify(recent));
-        return recent;
+        const cutoff = Date.now() - BUG_HOUR_MS, recent = raw.map(Number).filter(ts => Number.isFinite(ts) && ts > cutoff);
+        localStorage.setItem(BUG_HISTORY_KEY, JSON.stringify(recent)); return recent;
       } catch { return []; }
     }
-
-    function recordBugTimestamp(ts = Date.now()) {
-      const recent = getRecentBugTimestamps();
-      recent.push(ts);
-      try { localStorage.setItem(BUG_HISTORY_KEY, JSON.stringify(recent)); } catch {}
-    }
-
+    function recordBugTimestamp(ts = Date.now()) { const recent = getRecentBugTimestamps(); recent.push(ts); try { localStorage.setItem(BUG_HISTORY_KEY, JSON.stringify(recent)); } catch {} }
     function updateBugCooldownUI() {
-      const statusEl = document.getElementById('bugCooldownStatus');
-      const btn = document.getElementById('sendBugBtn');
+      const statusEl = document.getElementById('bugCooldownStatus'), btn = document.getElementById('sendBugBtn');
       if (!statusEl || !btn) return;
-      const rem = getBugCooldownRemainingMs();
-      const recent = getRecentBugTimestamps();
-      if (rem > 0) {
-        const sec = Math.ceil(rem / 1000);
-        statusEl.textContent = `รออีก ${sec} วิ (${recent.length}/${BUG_MAX_PER_HOUR}/ชม.)`;
-        btn.disabled = true; btn.classList.add('opacity-60', 'cursor-not-allowed'); return;
-      }
-      if (recent.length >= BUG_MAX_PER_HOUR) {
-        const oldest = Math.min(...recent);
-        const waitMin = Math.max(1, Math.ceil((oldest + BUG_HOUR_MS - Date.now()) / 60000));
-        statusEl.textContent = `ครบ 3/ชม. แล้ว (รอ ~${waitMin} นาที)`;
-        btn.disabled = true; btn.classList.add('opacity-60', 'cursor-not-allowed'); return;
-      }
-      statusEl.textContent = `ส่งได้อีก ${BUG_MAX_PER_HOUR - recent.length}/ชม.`;
-      btn.disabled = false; btn.classList.remove('opacity-60', 'cursor-not-allowed');
+      const rem = getBugCooldownRemainingMs(), recent = getRecentBugTimestamps();
+      if (rem > 0) { statusEl.textContent = `รออีก ${Math.ceil(rem / 1000)} วิ (${recent.length}/${BUG_MAX_PER_HOUR}/ชม.)`; btn.disabled = true; btn.classList.add('opacity-60', 'cursor-not-allowed'); return; }
+      if (recent.length >= BUG_MAX_PER_HOUR) { const waitMin = Math.max(1, Math.ceil((Math.min(...recent) + BUG_HOUR_MS - Date.now()) / 60000)); statusEl.textContent = `ครบ 3/ชม. แล้ว (รอ ~${waitMin} นาที)`; btn.disabled = true; btn.classList.add('opacity-60', 'cursor-not-allowed'); return; }
+      statusEl.textContent = `ส่งได้อีก ${BUG_MAX_PER_HOUR - recent.length}/ชม.`; btn.disabled = false; btn.classList.remove('opacity-60', 'cursor-not-allowed');
     }
-
     async function submitBugReport(btn) {
-      const input = document.getElementById('bugReportInput');
-      const note = String(input?.value || '').trim();
+      const input = document.getElementById('bugReportInput'), note = String(input?.value || '').trim();
       if (!note) { showToast('พิมพ์อาการบัคก่อนนะแม่'); input?.focus(); return; }
       if (getBugCooldownRemainingMs() > 0) { updateBugCooldownUI(); showToast('เพิ่งส่งไปหมาดๆ รอครบ 60 วิก่อนนะแม่'); return; }
       if (getRecentBugTimestamps().length >= BUG_MAX_PER_HOUR) { updateBugCooldownUI(); showToast('ครบ 3 ครั้งต่อชั่วโมงแล้วนะแม่'); return; }
-
       await runGuardedAction(btn, { key: 'bugReport', loadingText: 'กำลังส่ง...', lockMs: 700 }, async () => {
         const activeTab = document.getElementById('sectionCalendar')?.classList.contains('hidden') ? 'overview' : 'calendar';
         const cycle = getCycleKey(currentCycleEnd.year, currentCycleEnd.month);
         const safeNote = note.slice(0, 900).replace(/```/g, 'ʼʼʼ');
         const ua = String(navigator.userAgent || '').slice(0, 140);
-        const content = [
-          `🐛 **แจ้งบัค ไก่หยุด v${APP_VERSION}**`,
-          `• รอบ: \`${cycle}\` | หน้า: \`${activeTab}\` | ยอมรับข้อตกลง: \`${hasAcceptedConsent() ? 'yes' : 'no'}\``,
-          `• จอ: \`${window.innerWidth}x${window.innerHeight}\` | UA: \`${ua}\``,
-          `• อาการ: ${safeNote}`
-        ].join('\n');
-
-        const res = await fetch(BUG_WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ content })
-        });
+        const content = [`🐛 **แจ้งบัค ไก่หยุด v${APP_VERSION}**`, `• รอบ: \`${cycle}\` | หน้า: \`${activeTab}\` | ยอมรับข้อตกลง: \`${hasAcceptedConsent() ? 'yes' : 'no'}\``, `• จอ: \`${window.innerWidth}x${window.innerHeight}\` | UA: \`${ua}\``, `• อาการ: ${safeNote}`].join('\n');
+        const res = await fetch(BUG_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content }) });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-        const now = Date.now();
-        try { localStorage.setItem(BUG_COOLDOWN_KEY, String(now)); } catch {}
-        recordBugTimestamp(now);
-        input.value = '';
-        updateBugCooldownUI();
-        showToast('ส่งรายงานบัคให้แม่แล้วค่าา');
+        const now = Date.now(); try { localStorage.setItem(BUG_COOLDOWN_KEY, String(now)); } catch {}
+        recordBugTimestamp(now); input.value = ''; updateBugCooldownUI(); showToast('ส่งรายงานบัคให้แม่แล้วค่าา');
       }).catch(() => { showToast('ส่งไม่สำเร็จอะแม่ ลองใหม่อีกทีนะ'); });
     }
 
-    function safeReadJSON(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (!raw) return fallback;
-        const parsed = JSON.parse(raw);
-        return parsed && typeof parsed === 'object' ? parsed : fallback;
-      } catch { return fallback; }
-    }
-
-    function safeWriteJSON(key, value) {
-      try { localStorage.setItem(key, JSON.stringify(value)); return true; }
-      catch { showToast('พื้นที่เก็บเต็มอะแม่ ลองเซฟสำรองไว้ก่อน'); return false; }
-    }
+    function safeReadJSON(key, fallback) { try { const raw = localStorage.getItem(key); if (!raw) return fallback; const p = JSON.parse(raw); return p && typeof p === 'object' ? p : fallback; } catch { return fallback; } }
+    function safeWriteJSON(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { showToast('พื้นที่เก็บเต็มอะแม่ ลองเซฟสำรองไว้ก่อน'); return false; } }
 
     let config = { ...DEFAULT_CONFIG, ...safeReadJSON('shiftflow_config', {}) };
     let shifts = safeReadJSON('shiftflow_data', {});
     let actualPayslips = safeReadJSON('shiftflow_actuals', {});
     let currentCycleEnd = getCurrentCycleEndDate();
-    let selectedDateKey = null;
-    let currentShiftType = 'morning';
-    let latestNetPay = 0;
-    let latestSummaryText = '';
-    let lastRenderedNetStr = '';
-    let onlyMissingDays = false;
-    let lastFocusedBeforeModal = null;
-
-    const busyKeys = new Set();
-    let pendingRestoreBtn = null;
+    let selectedDateKey = null, currentShiftType = 'morning', latestNetPay = 0, latestSummaryText = '', lastRenderedNetStr = '', onlyMissingDays = false, lastFocusedBeforeModal = null;
+    const busyKeys = new Set(); let pendingRestoreBtn = null;
 
     function setGlobalLoading(show, text = 'กำลังจัดให้แม่ แป๊บนึง...') {
-      const veil = document.getElementById('globalLoadingVeil');
-      const label = document.getElementById('globalLoadingText');
-      if (!veil) return;
-      if (label) label.textContent = text;
-      veil.classList.toggle('hidden', !show);
-      veil.classList.toggle('flex', show);
+      const veil = document.getElementById('globalLoadingVeil'), label = document.getElementById('globalLoadingText');
+      if (!veil) return; if (label) label.textContent = text; veil.classList.toggle('hidden', !show); veil.classList.toggle('flex', show);
     }
-
     async function runGuardedAction(btn, opts, fn) {
       const { key = 'default', loadingText = 'กำลังจัดให้...', lockMs = 550, veilText = '' } = opts || {};
-      if (busyKeys.has(key)) return;
-      busyKeys.add(key);
-
+      if (busyKeys.has(key)) return; busyKeys.add(key);
       let prevHtml = null;
-      if (btn) {
-        prevHtml = btn.innerHTML;
-        btn.disabled = true;
-        btn.classList.add('btn-loading');
-        btn.innerHTML = `<span class="btn-spinner"></span> <span>${loadingText}</span>`;
-      }
+      if (btn) { prevHtml = btn.innerHTML; btn.disabled = true; btn.classList.add('btn-loading'); btn.innerHTML = `<span class="btn-spinner"></span> <span>${loadingText}</span>`; }
       if (veilText) setGlobalLoading(true, veilText);
-
-      try { return await fn(); }
-      finally {
+      try { return await fn(); } finally {
         if (veilText) setGlobalLoading(false);
-        setTimeout(() => {
-          if (btn && prevHtml !== null) {
-            btn.innerHTML = prevHtml;
-            btn.disabled = false;
-            btn.classList.remove('btn-loading');
-          }
-          busyKeys.delete(key);
-          updateBugCooldownUI();
-        }, lockMs);
+        setTimeout(() => { if (btn && prevHtml !== null) { btn.innerHTML = prevHtml; btn.disabled = false; btn.classList.remove('btn-loading'); } busyKeys.delete(key); updateBugCooldownUI(); }, lockMs);
       }
     }
-
     function openModalEl(id) {
       if (isConsentLocked()) return;
       if (!lastFocusedBeforeModal && document.activeElement instanceof HTMLElement) lastFocusedBeforeModal = document.activeElement;
-      const m = document.getElementById(id);
-      if (!m) return;
-      m.classList.remove('hidden'); m.classList.add('flex');
-      document.body.classList.add('overflow-hidden');
+      const m = document.getElementById(id); if (!m) return; m.classList.remove('hidden'); m.classList.add('flex'); document.body.classList.add('overflow-hidden');
     }
-
     function closeModalEl(id) {
-      const m = document.getElementById(id);
-      if (!m) return;
-      m.classList.add('hidden'); m.classList.remove('flex');
+      const m = document.getElementById(id); if (!m) return; m.classList.add('hidden'); m.classList.remove('flex');
       const anyOpen = ['updatePopupModal', 'quickFillModal', 'shiftModal', 'settingsModal'].some(mid => !document.getElementById(mid).classList.contains('hidden'));
-      if (!anyOpen && !isConsentLocked()) {
-        document.body.classList.remove('overflow-hidden');
-        if (lastFocusedBeforeModal && lastFocusedBeforeModal.isConnected) lastFocusedBeforeModal.focus({ preventScroll: true });
-        lastFocusedBeforeModal = null;
-      }
+      if (!anyOpen && !isConsentLocked()) { document.body.classList.remove('overflow-hidden'); if (lastFocusedBeforeModal && lastFocusedBeforeModal.isConnected) lastFocusedBeforeModal.focus({ preventScroll: true }); lastFocusedBeforeModal = null; }
     }
 
     window.addEventListener('scroll', () => {
-      const el = document.getElementById('scrollProgress');
-      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const el = document.getElementById('scrollProgress'), max = document.documentElement.scrollHeight - window.innerHeight;
       el.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : '0%';
     }, { passive: true });
 
     document.addEventListener('keydown', (e) => {
       if (isConsentLocked()) return;
-      const tag = document.activeElement && document.activeElement.tagName;
-      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
-      if (e.key === 'Escape') {
-        const consentModal = document.getElementById('consentModal');
-        if (consentModal && !consentModal.classList.contains('hidden') && hasAcceptedConsent()) { closeConsentReview(); return; }
-        closeShiftModal(); closeQuickFillModal(); closeSettings(); closeUpdatePopup(); return;
-      }
+      const tag = document.activeElement && document.activeElement.tagName, isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      if (e.key === 'Escape') { const consentModal = document.getElementById('consentModal'); if (consentModal && !consentModal.classList.contains('hidden') && hasAcceptedConsent()) { closeConsentReview(); return; } closeShiftModal(); closeQuickFillModal(); closeSettings(); closeUpdatePopup(); return; }
       if (!isTyping && e.key === '[') changeCycle(-1);
       if (!isTyping && e.key === ']') changeCycle(1);
     });
 
-    function replayNumPop(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.remove('num-pop'); void el.offsetWidth; el.classList.add('num-pop');
-    }
-
+    function replayNumPop(id) { const el = document.getElementById(id); if (!el) return; el.classList.remove('num-pop'); void el.offsetWidth; el.classList.add('num-pop'); }
     function showToast(message) {
-      const container = document.getElementById('toastContainer');
-      const el = document.createElement('div');
+      const container = document.getElementById('toastContainer'), el = document.createElement('div');
       el.className = 'pointer-events-none animate-toast px-4 py-3 rounded-2xl bg-slate-900 text-xs font-medium text-white shadow-2xl border border-white/10 flex items-center gap-2';
       el.innerHTML = `<svg class="ico-sm text-emerald-400"><use href="#i-sparkles"/></svg><span>${message}</span>`;
       container.appendChild(el);
@@ -1345,199 +1159,120 @@
         fallbackCopy(latestSummaryText);
       });
     }
-
     function fallbackCopy(text) {
       const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast('ก๊อปสรุปส่งกลุ่มแล้วแม่'); } catch { showToast('ก๊อปไม่สำเร็จอะแม่'); }
-      ta.remove();
+      try { document.execCommand('copy'); showToast('ก๊อปสรุปส่งกลุ่มแล้วแม่'); } catch { showToast('ก๊อปไม่สำเร็จอะแม่'); } ta.remove();
     }
-
     function copyPreviousCycle(btn) {
       runGuardedAction(btn, { key: 'copyPrev', loadingText: 'กำลังแปะ...', lockMs: 650 }, () => {
         const snapshot = cloneShifts(shifts);
-        let prevM = currentCycleEnd.month - 1, prevY = currentCycleEnd.year;
-        if (prevM < 0) { prevM = 11; prevY -= 1; }
+        let prevM = currentCycleEnd.month - 1, prevY = currentCycleEnd.year; if (prevM < 0) { prevM = 11; prevY -= 1; }
         const prevDates = getCycleDates(prevY, prevM), currDates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
         let copied = 0;
         currDates.forEach((d, idx) => {
-          if (!prevDates[idx]) return;
-          const prevEntry = shifts[formatKey(prevDates[idx])];
-          if (!prevEntry) return;
-          const currKey = formatKey(d);
-          if (shifts[currKey]) return;
-          shifts[currKey] = { type: prevEntry.type, time: prevEntry.time, meal: !!prevEntry.meal, closeBonus: !!prevEntry.closeBonus, otHours: 0, otRate: Number(prevEntry.otRate) || 1.5, note: prevEntry.note || '' };
-          copied++;
+          if (!prevDates[idx]) return; const prevEntry = shifts[formatKey(prevDates[idx])]; if (!prevEntry) return;
+          const currKey = formatKey(d); if (shifts[currKey]) return;
+          shifts[currKey] = { type: prevEntry.type, time: prevEntry.time, meal: !!prevEntry.meal, closeBonus: !!prevEntry.closeBonus, otHours: 0, otRate: Number(prevEntry.otRate) || 1.5, note: prevEntry.note || '' }; copied++;
         });
-        if (copied > 0) {
-          pushUndoSnapshot('การแปะกะรอบก่อน', snapshot);
-          safeWriteJSON('shiftflow_data', shifts);
-          render();
-          showUndoToast(`ก๊อปกะรอบก่อนมาแปะแล้ว ${copied} วัน`, 'การแปะกะรอบก่อน');
-        }
+        if (copied > 0) { pushUndoSnapshot('การแปะกะรอบก่อน', snapshot); safeWriteJSON('shiftflow_data', shifts); render(); showUndoToast(`ก๊อปกะรอบก่อนมาแปะแล้ว ${copied} วัน`, 'การแปะกะรอบก่อน'); }
         else { showToast('ไม่เหลือช่องว่างให้แปะเพิ่มแล้วแม่'); }
       });
     }
-
     function toggleMissingFilter() {
       onlyMissingDays = !onlyMissingDays;
       const btn = document.getElementById('filterMissingBtn');
-      btn.className = onlyMissingDays
-        ? 'inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-amber-900 bg-amber-100 border border-amber-300 rounded-2xl transition'
-        : 'inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-2xl transition';
+      btn.className = onlyMissingDays ? 'inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-amber-900 bg-amber-100 border border-amber-300 rounded-2xl transition' : 'inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-2xl transition';
       render();
     }
-
     function backupDataJSON(btn) {
       runGuardedAction(btn, { key: 'backup', loadingText: 'กำลังเซฟ...', lockMs: 850 }, () => {
-        let consentAcceptedAt = ''; let consentAppVersion = '';
+        let consentAcceptedAt = '', consentAppVersion = '';
         try { consentAcceptedAt = localStorage.getItem(CONSENT_TIME_KEY) || ''; consentAppVersion = localStorage.getItem(CONSENT_APP_VERSION_KEY) || ''; } catch {}
-        const payload = {
-          app: 'ไก่หยุด', version: APP_VERSION, exportedAt: new Date().toISOString(),
-          consent: hasAcceptedConsent() ? { version: CONSENT_VERSION, appVersion: consentAppVersion, acceptedAt: consentAcceptedAt } : null,
-          config, shifts, actualPayslips
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob), a = document.createElement('a');
-        a.href = url; a.download = `kaiyud-backup-${formatKey(new Date())}.json`; a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        const payload = { app: 'ไก่หยุด', version: APP_VERSION, exportedAt: new Date().toISOString(), consent: hasAcceptedConsent() ? { version: CONSENT_VERSION, appVersion: consentAppVersion, acceptedAt: consentAcceptedAt } : null, config, shifts, actualPayslips };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url; a.download = `kaiyud-backup-${formatKey(new Date())}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
         showToast('เซฟไฟล์สำรองให้แล้วแม่');
       });
     }
-
-    function triggerRestoreFile(btn) {
-      if (busyKeys.has('restore')) return;
-      pendingRestoreBtn = btn || document.getElementById('restoreBtn');
-      const input = document.getElementById('restoreFileInput'); input.value = ''; input.click();
-    }
-
+    function triggerRestoreFile(btn) { if (busyKeys.has('restore')) return; pendingRestoreBtn = btn || document.getElementById('restoreBtn'); const input = document.getElementById('restoreFileInput'); input.value = ''; input.click(); }
     function handleRestoreFile(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
+      const file = event.target.files && event.target.files[0]; if (!file) return;
       const btn = pendingRestoreBtn; pendingRestoreBtn = null;
       runGuardedAction(btn, { key: 'restore', loadingText: 'กำลังดึง...', lockMs: 700, veilText: `กำลังโหลด ${file.name}...` }, () => new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = () => {
           try {
             const parsed = JSON.parse(reader.result);
-            if (!parsed || typeof parsed !== 'object' || !parsed.shifts || typeof parsed.shifts !== 'object') {
-              showInfoPopup('ไฟล์แปลกๆ นะแม่', 'เลือกไฟล์สำรอง (.json) ที่เซฟจากแอปไก่หยุดด้วยค่าา'); return;
-            }
+            if (!parsed || typeof parsed !== 'object' || !parsed.shifts || typeof parsed.shifts !== 'object') { showInfoPopup('ไฟล์แปลกๆ นะแม่', 'เลือกไฟล์สำรอง (.json) ที่เซฟจากแอปไก่หยุดด้วยค่าา'); return; }
             config = { ...DEFAULT_CONFIG, ...(parsed.config && typeof parsed.config === 'object' ? parsed.config : {}) };
-            shifts = parsed.shifts;
-            actualPayslips = parsed.actualPayslips && typeof parsed.actualPayslips === 'object' ? parsed.actualPayslips : {};
+            shifts = parsed.shifts; actualPayslips = parsed.actualPayslips && typeof parsed.actualPayslips === 'object' ? parsed.actualPayslips : {};
             safeWriteJSON('shiftflow_config', config); safeWriteJSON('shiftflow_data', shifts); safeWriteJSON('shiftflow_actuals', actualPayslips);
             if (parsed.consent && parsed.consent.acceptedAt) { try { localStorage.setItem(CONSENT_TIME_KEY, String(parsed.consent.acceptedAt)); } catch {} }
-            render();
-            showInfoPopup('ดึงไฟล์คืนสำเร็จ!', `โหลดข้อมูลจาก "${file.name}" เรียบร้อยจึ้งมากแม่`);
-            initConsentGate();
-          } catch { showInfoPopup('อ่านไฟล์ไม่ได้อะ', 'ไฟล์น่าจะพังหรือไม่ใช่ JSON นะแม่'); }
-          finally { resolve(); }
+            render(); showInfoPopup('ดึงไฟล์คืนสำเร็จ!', `โหลดข้อมูลจาก "${file.name}" เรียบร้อยจึ้งมากแม่`); initConsentGate();
+          } catch { showInfoPopup('อ่านไฟล์ไม่ได้อะ', 'ไฟล์น่าจะพังหรือไม่ใช่ JSON นะแม่'); } finally { resolve(); }
         };
         reader.onerror = () => { showInfoPopup('อ่านไฟล์ไม่ได้อะ', 'ลองเลือกไฟล์ใหม่อีกทีนะแม่'); resolve(); };
         reader.readAsText(file);
       }));
     }
-
     function showInfoPopup(title, message) {
-      document.getElementById('updatePopupTitle').textContent = title;
-      document.getElementById('updatePopupMessage').textContent = message;
+      document.getElementById('updatePopupTitle').textContent = title; document.getElementById('updatePopupMessage').textContent = message;
       document.getElementById('updateCancelBtn').classList.add('hidden');
-      const confirmBtn = document.getElementById('updateConfirmBtn');
-      confirmBtn.classList.remove('hidden'); confirmBtn.disabled = false; confirmBtn.classList.remove('btn-loading'); confirmBtn.textContent = 'รับทราบแม่'; confirmBtn.onclick = closeUpdatePopup;
+      const confirmBtn = document.getElementById('updateConfirmBtn'); confirmBtn.classList.remove('hidden'); confirmBtn.disabled = false; confirmBtn.classList.remove('btn-loading'); confirmBtn.textContent = 'รับทราบแม่'; confirmBtn.onclick = closeUpdatePopup;
       openModalEl('updatePopupModal');
     }
-
     function switchCategory(tab) {
-      const isOverview = tab === 'overview';
-      const secOv = document.getElementById('sectionOverview'), secCal = document.getElementById('sectionCalendar');
+      const isOverview = tab === 'overview', secOv = document.getElementById('sectionOverview'), secCal = document.getElementById('sectionCalendar');
       secOv.classList.toggle('hidden', !isOverview); secCal.classList.toggle('hidden', isOverview);
       const tabOv = document.getElementById('tabOverview'), tabCal = document.getElementById('tabCalendar');
       if (tabOv && tabCal) {
         tabOv.setAttribute('aria-selected', String(isOverview)); tabCal.setAttribute('aria-selected', String(!isOverview));
-        tabOv.className = isOverview ? 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#00A950] text-white shadow-sm shadow-emerald-600/20 transition' : 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
-        tabCal.className = !isOverview ? 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#00A950] text-white shadow-sm shadow-emerald-600/20 transition' : 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        const activeCls = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#00A950] text-white shadow-sm shadow-emerald-600/20 transition';
+        const idleCls = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        tabOv.className = isOverview ? activeCls : idleCls; tabCal.className = !isOverview ? activeCls : idleCls;
       }
       const mOv = document.getElementById('mNavOverview'), mCal = document.getElementById('mNavCalendar');
       if (mOv && mCal) {
-        mOv.className = isOverview ? 'flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-bold text-white bg-[#00A950] shadow-md shadow-emerald-600/25' : 'flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500';
-        mCal.className = !isOverview ? 'flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-bold text-white bg-[#00A950] shadow-md shadow-emerald-600/25' : 'flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500';
+        const mActive = 'flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-bold text-white bg-[#00A950] shadow-md shadow-emerald-600/25';
+        const mIdle = 'flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500';
+        mOv.className = isOverview ? mActive : mIdle; mCal.className = !isOverview ? mActive : mIdle;
       }
       try { localStorage.setItem(ACTIVE_TAB_KEY, tab); } catch {}
       if (!isOverview) render();
     }
-
     function getCycleKey(endYear, endMonth) { return `${endYear}-${String(endMonth + 1).padStart(2, '0')}`; }
-
     function initUpdateChecker() {
       document.getElementById('versionTag').textContent = `v${APP_VERSION}`;
-      const banner = document.getElementById('updateBanner');
-      if (banner) banner.classList.add('hidden');
-      let seenVersion = null;
-      try { seenVersion = localStorage.getItem(SEEN_VERSION_KEY); } catch {}
+      const banner = document.getElementById('updateBanner'); if (banner) banner.classList.add('hidden');
+      let seenVersion = null; try { seenVersion = localStorage.getItem(SEEN_VERSION_KEY); } catch {}
       if (!seenVersion) { try { localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION); } catch {} return; }
-      if (seenVersion !== APP_VERSION) {
-        try { localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION); } catch {}
-        setTimeout(() => showToast(`อัปเดตโฉมใหม่ v${APP_VERSION} แล้วแม่`), 400);
-      }
+      if (seenVersion !== APP_VERSION) { try { localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION); } catch {} setTimeout(() => showToast(`อัปเดตโฉมใหม่ v${APP_VERSION} แล้วแม่`), 400); }
     }
-
     async function openUpdatePopup() {
-      document.getElementById('updatePopupTitle').textContent = 'กำลังเช็กเวอร์ชันล่าสุด...';
-      document.getElementById('updatePopupMessage').textContent = `เวอร์ชันในเครื่องตอนนี้: v${APP_VERSION}`;
+      document.getElementById('updatePopupTitle').textContent = 'กำลังเช็กเวอร์ชันล่าสุด...'; document.getElementById('updatePopupMessage').textContent = `เวอร์ชันในเครื่องตอนนี้: v${APP_VERSION}`;
       document.getElementById('updateCancelBtn').classList.add('hidden');
-      const confirmBtn = document.getElementById('updateConfirmBtn');
-      confirmBtn.classList.add('hidden');
-      openModalEl('updatePopupModal');
-
-      let remoteVersion = APP_VERSION; let checkFailed = false;
-      try {
-        const res = await fetch(`${window.location.pathname}?check=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const html = await res.text();
-        const match = html.match(/const\s+APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
-        if (match && match[1]) remoteVersion = match[1];
-      } catch { checkFailed = true; }
-
+      const confirmBtn = document.getElementById('updateConfirmBtn'); confirmBtn.classList.add('hidden'); openModalEl('updatePopupModal');
+      let remoteVersion = APP_VERSION, checkFailed = false;
+      try { const res = await fetch(`${window.location.pathname}?check=${Date.now()}`, { cache: 'no-store' }); if (!res.ok) throw new Error(`HTTP ${res.status}`); const m = (await res.text()).match(/const\s+APP_VERSION\s*=\s*['"]([^'"]+)['"]/); if (m && m[1]) remoteVersion = m[1]; } catch { checkFailed = true; }
       const hasNewer = !checkFailed && remoteVersion !== APP_VERSION;
       document.getElementById('updatePopupTitle').textContent = hasNewer ? `พบเวอร์ชันใหม่ v${remoteVersion}!` : checkFailed ? 'เช็กเวอร์ชันไม่สำเร็จชั่วคราว' : 'เป็นเวอร์ชันล่าสุดแล้วแม่';
-      document.getElementById('updatePopupMessage').textContent = hasNewer
-        ? `เครื่องแม่ใช้ v${APP_VERSION} อยู่ แต่บนเว็บมี v${remoteVersion} แล้ว กดอัปเดตได้เลย (ข้อมูลกะงานไม่หาย)`
-        : checkFailed
-          ? `เช็กจากเซิร์ฟเวอร์ไม่ได้ตอนนี้ (เครื่องใช้ v${APP_VERSION}) แต่กดล้างแคช & รีโหลดเองได้ถ้าหน้าจอเพี้ยน`
-          : `ตอนนี้เครื่องแม่เป็นเวอร์ชันล่าสุด (v${APP_VERSION}) อยู่แล้วค่าา`;
-      document.getElementById('updateCancelBtn').classList.remove('hidden');
-      confirmBtn.classList.remove('hidden'); confirmBtn.disabled = false; confirmBtn.classList.remove('btn-loading');
-      confirmBtn.textContent = hasNewer ? 'อัปเดตเลย!' : 'ล้างแคช & รีโหลด';
-      confirmBtn.onclick = () => applyAppUpdate(confirmBtn);
+      document.getElementById('updatePopupMessage').textContent = hasNewer ? `เครื่องแม่ใช้ v${APP_VERSION} อยู่ แต่บนเว็บมี v${remoteVersion} แล้ว กดอัปเดตได้เลย (ข้อมูลกะงานไม่หาย)` : checkFailed ? `เช็กจากเซิร์ฟเวอร์ไม่ได้ตอนนี้ (เครื่องใช้ v${APP_VERSION}) แต่กดล้างแคช & รีโหลดเองได้ถ้าหน้าจอเพี้ยน` : `ตอนนี้เครื่องแม่เป็นเวอร์ชันล่าสุด (v${APP_VERSION}) อยู่แล้วค่าา`;
+      document.getElementById('updateCancelBtn').classList.remove('hidden'); confirmBtn.classList.remove('hidden'); confirmBtn.disabled = false; confirmBtn.classList.remove('btn-loading');
+      confirmBtn.textContent = hasNewer ? 'อัปเดตเลย!' : 'ล้างแคช & รีโหลด'; confirmBtn.onclick = () => applyAppUpdate(confirmBtn);
     }
-
     function closeUpdatePopup() { closeModalEl('updatePopupModal'); }
-
-    function getCutoffDismissKey(today = new Date()) {
-      const cycleKey = getCycleKey(currentCycleEnd.year, currentCycleEnd.month);
-      return `shiftflow_cutoff_dismissed_${cycleKey}_${today.getFullYear()}-${today.getMonth() + 1}`;
-    }
-
+    function getCutoffDismissKey(today = new Date()) { return `shiftflow_cutoff_dismissed_${getCycleKey(currentCycleEnd.year, currentCycleEnd.month)}_${today.getFullYear()}-${today.getMonth() + 1}`; }
     function checkCutoffAlert() {
       const today = new Date(), dayOfMonth = today.getDate(), banner = document.getElementById('cutoffAlertBanner');
       let dismissed = false; try { dismissed = !!localStorage.getItem(getCutoffDismissKey(today)); } catch {}
       if (dayOfMonth >= 18 && dayOfMonth <= 20 && !dismissed) {
-        const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month), todayStr = formatKey(today);
-        const unfilled = dates.filter(d => formatKey(d) <= todayStr && !shifts[formatKey(d)]).length;
+        const unfilled = getCycleDates(currentCycleEnd.year, currentCycleEnd.month).filter(d => formatKey(d) <= formatKey(today) && !shifts[formatKey(d)]).length;
         if (unfilled === 0) { banner.classList.add('hidden'); return; }
-        document.getElementById('cutoffAlertText').textContent = dayOfMonth === 20
-          ? `วันนี้วันตัดยอด (20) แล้วแม่! ยังไม่ได้ลงกะถึงวันนี้ ${unfilled} วัน`
-          : `เหลืออีก ${20 - dayOfMonth} วันตัดยอด 20 แล้วแม่ ยังไม่ได้ลงกะ ${unfilled} วัน`;
+        document.getElementById('cutoffAlertText').textContent = dayOfMonth === 20 ? `วันนี้วันตัดยอด (20) แล้วแม่! ยังไม่ได้ลงกะถึงวันนี้ ${unfilled} วัน` : `เหลืออีก ${20 - dayOfMonth} วันตัดยอด 20 แล้วแม่ ยังไม่ได้ลงกะ ${unfilled} วัน`;
         banner.classList.remove('hidden');
       } else { banner.classList.add('hidden'); }
     }
-
-    function dismissCutoffAlert() {
-      try { localStorage.setItem(getCutoffDismissKey(new Date()), '1'); } catch {}
-      document.getElementById('cutoffAlertBanner').classList.add('hidden');
-      showToast('รับทราบแล้วแม่ ไม่กวนซ้ำในรอบนี้');
-    }
-
+    function dismissCutoffAlert() { try { localStorage.setItem(getCutoffDismissKey(new Date()), '1'); } catch {} document.getElementById('cutoffAlertBanner').classList.add('hidden'); showToast('รับทราบแล้วแม่ ไม่กวนซ้ำในรอบนี้'); }
     async function applyAppUpdate(confirmBtn) {
       if (busyKeys.has('update')) return;
       await runGuardedAction(confirmBtn, { key: 'update', loadingText: 'กำลังอัปเดต...', lockMs: 6000, veilText: 'กำลังเคลียร์แคช & รีโหลด...' }, async () => {
@@ -1549,21 +1284,8 @@
         const url = new URL(window.location.href); url.searchParams.set('v', `${APP_VERSION}_${Date.now()}`); window.location.replace(url.toString());
       });
     }
-
-    function getCurrentCycleEndDate() {
-      const today = new Date(); let year = today.getFullYear(), month = today.getMonth();
-      if (today.getDate() > 20) { month += 1; if (month > 11) { month = 0; year += 1; } }
-      return { year, month };
-    }
-
-    function getCycleDates(endYear, endMonth) {
-      const dates = []; let startMonth = endMonth - 1, startYear = endYear;
-      if (startMonth < 0) { startMonth = 11; startYear -= 1; }
-      const d = new Date(startYear, startMonth, 21), end = new Date(endYear, endMonth, 20);
-      while (d <= end) { dates.push(new Date(d)); d.setDate(d.getDate() + 1); }
-      return dates;
-    }
-
+    function getCurrentCycleEndDate() { const today = new Date(); let year = today.getFullYear(), month = today.getMonth(); if (today.getDate() > 20) { month += 1; if (month > 11) { month = 0; year += 1; } } return { year, month }; }
+    function getCycleDates(endYear, endMonth) { const dates = []; let startMonth = endMonth - 1, startYear = endYear; if (startMonth < 0) { startMonth = 11; startYear -= 1; } const d = new Date(startYear, startMonth, 21), end = new Date(endYear, endMonth, 20); while (d <= end) { dates.push(new Date(d)); d.setDate(d.getDate() + 1); } return dates; }
     function formatKey(date) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
     function formatMoney(num) { return '฿' + Number(num || 0).toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
     function getDailyRate() { return (Number(config.baseSalary) || 0) / 30; }
@@ -1579,11 +1301,7 @@
       grid.innerHTML = '';
       if (weekdayHeader) weekdayHeader.classList.toggle('lg:grid', !onlyMissingDays);
       if (!onlyMissingDays) {
-        for (let i = 0; i < first.getDay(); i++) {
-          const blank = document.createElement('div');
-          blank.className = 'hidden lg:block rounded-[18px] bg-slate-200/25 border border-dashed border-slate-300/40 min-h-[112px]';
-          grid.appendChild(blank);
-        }
+        for (let i = 0; i < first.getDay(); i++) { const blank = document.createElement('div'); blank.className = 'hidden lg:block rounded-[18px] bg-slate-200/25 border border-dashed border-slate-300/40 min-h-[112px]'; grid.appendChild(blank); }
       }
 
       const todayKey = formatKey(new Date()), dailyRate = getDailyRate(), hourlyRate = getHourlyRate(), otByRate = {};
@@ -1597,19 +1315,11 @@
         let stripColor = 'bg-transparent';
         let bodyHtml = `<div class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 mt-4"><svg class="ico-sm opacity-70"><use href="#i-calendar"/></svg>รอจิ้มกะ</div>`;
         if (entry) {
-          if (entry.type === 'sick') sickDays++;
-          else if (entry.type === 'personal') personalDays++;
-          else if (entry.type === 'unpaid') unpaidDays++;
-          else if (entry.type === 'holiday_ex') exDays++;
-          else if (entry.type === 'off') offDays++;
-          else workDays++;
-
-          if (entry.meal) mealDays++;
-          if (entry.closeBonus) closeShifts++;
+          if (entry.type === 'sick') sickDays++; else if (entry.type === 'personal') personalDays++; else if (entry.type === 'unpaid') unpaidDays++; else if (entry.type === 'holiday_ex') exDays++; else if (entry.type === 'off') offDays++; else workDays++;
+          if (entry.meal) mealDays++; if (entry.closeBonus) closeShifts++;
           const otH = Math.max(0, Number(entry.otHours) || 0), otR = Number(entry.otRate) || 1.5;
           if (otH > 0) { otHoursTotal += otH; otPayTotal += otH * hourlyRate * otR; otByRate[otR] = (otByRate[otR] || 0) + otH; }
-          const meta = SHIFT_META[entry.type] || SHIFT_META.off;
-          stripColor = meta.strip;
+          const meta = SHIFT_META[entry.type] || SHIFT_META.off; stripColor = meta.strip;
           const badges = [
             (entry.type === 'unpaid' && config.deductUnpaidFromBase !== false) ? `<span class="text-rose-600 font-bold num-tab">-${Math.round(dailyRate)}</span>` : '',
             entry.closeBonus ? `<span class="text-violet-700 font-bold num-tab">+${config.closeRate}</span>` : '',
@@ -1617,15 +1327,7 @@
             entry.note ? `<span class="text-slate-500 font-medium">โน้ต</span>` : ''
           ].filter(Boolean).join(' · ');
           const isNonWork = NON_WORK_TYPES.has(entry.type);
-          bodyHtml = `
-            <div class="mt-2 space-y-1">
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[11px] font-bold ${meta.chip}">
-                <svg class="cell-ico ico-sm"><use href="#${meta.icon}"/></svg>${meta.label}
-              </span>
-              <div class="text-[10px] font-medium text-slate-500 tracking-tight num-tab">${isNonWork ? '' : (entry.time || '')}</div>
-              ${badges ? `<div class="inline-flex items-center gap-1 text-[10px] pt-0.5">${badges}</div>` : ''}
-            </div>
-          `;
+          bodyHtml = `<div class="mt-2 space-y-1"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[11px] font-bold ${meta.chip}"><svg class="cell-ico ico-sm"><use href="#${meta.icon}"/></svg>${meta.label}</span><div class="text-[10px] font-medium text-slate-500 tracking-tight num-tab">${isNonWork ? '' : (entry.time || '')}</div>${badges ? `<div class="inline-flex items-center gap-1 text-[10px] pt-0.5">${badges}</div>` : ''}</div>`;
         }
 
         const cell = document.createElement('button');
@@ -1634,17 +1336,7 @@
         if (entry && entry.note) cell.title = entry.note;
         cell.style.animationDelay = `${Math.min(staggerIdx * 14, 280)}ms`; staggerIdx++;
         cell.className = `day-cell animate-cell text-left p-3 min-h-[112px] flex flex-col justify-between ${isToday ? 'ring-2 ring-[#00A950] border-[#00A950] bg-emerald-50/60 shadow-md shadow-emerald-600/15' : ''} ${isCutoff && !isToday ? 'border-emerald-300 bg-emerald-50/30' : ''}`;
-        cell.innerHTML = `
-          <div class="absolute top-0 inset-x-0 h-1 ${stripColor}"></div>
-          <div class="flex items-center justify-between w-full pt-0.5">
-            <div class="flex items-baseline gap-1 num-tab">
-              <span class="text-sm font-extrabold ${isToday ? 'text-[#007A3B]' : 'text-slate-900'}">${date.getDate()}</span>
-              <span class="text-[10px] font-medium text-slate-400">${THAI_MONTHS[date.getMonth()]}</span>
-            </div>
-            <span class="text-[10px] px-1.5 py-0.5 rounded-md ${isCutoff ? 'bg-emerald-100 text-[#007A3B] font-bold' : isToday ? 'bg-[#00A950] text-white font-bold' : 'text-slate-400 lg:hidden'}">${isToday ? 'วันนี้' : isCutoff ? 'ตัดยอด' : THAI_DAYS[date.getDay()]}</span>
-          </div>
-          <div class="w-full">${bodyHtml}</div>
-        `;
+        cell.innerHTML = `<div class="absolute top-0 inset-x-0 h-1 ${stripColor}"></div><div class="flex items-center justify-between w-full pt-0.5"><div class="flex items-baseline gap-1 num-tab"><span class="text-sm font-extrabold ${isToday ? 'text-[#007A3B]' : 'text-slate-900'}">${date.getDate()}</span><span class="text-[10px] font-medium text-slate-400">${THAI_MONTHS[date.getMonth()]}</span></div><span class="text-[10px] px-1.5 py-0.5 rounded-md ${isCutoff ? 'bg-emerald-100 text-[#007A3B] font-bold' : isToday ? 'bg-[#00A950] text-white font-bold' : 'text-slate-400 lg:hidden'}">${isToday ? 'วันนี้' : isCutoff ? 'ตัดยอด' : THAI_DAYS[date.getDay()]}</span></div><div class="w-full">${bodyHtml}</div>`;
         grid.appendChild(cell);
       });
 
@@ -1653,18 +1345,17 @@
       }
 
       const mealTotal = mealDays * config.mealRate, closeTotal = closeShifts * config.closeRate;
-      const otherDeduction = Math.max(0, Number(config.otherDeduction) || 0);
-      const unpaidDeduction = unpaidDays * dailyRate;
+      const otherDeduction = Math.max(0, Number(config.otherDeduction) || 0), unpaidDeduction = unpaidDays * dailyRate;
       const unpaidApplied = config.deductUnpaidFromBase === false ? 0 : unpaidDeduction;
       const grossPay = config.baseSalary + mealTotal + closeTotal + otPayTotal;
-      const pvdRate = Number(config.pvdRate) || 0;
-      const pvdDeduction = ((config.pvdBase === 'gross' ? grossPay : config.baseSalary) * pvdRate) / 100;
-      const totalDeductions = config.sso + pvdDeduction + otherDeduction + unpaidApplied;
-      const netPay = grossPay - totalDeductions;
+      const pvdRate = Number(config.pvdRate) || 0, pvdDeduction = ((config.pvdBase === 'gross' ? grossPay : config.baseSalary) * pvdRate) / 100;
+      const totalDeductions = config.sso + pvdDeduction + otherDeduction + unpaidApplied, netPay = grossPay - totalDeductions;
       latestNetPay = netPay;
 
-      const filledDays = dates.length - missingDays;
+      const filledDays = dates.length - missingDays, pct = Math.round((filledDays / Math.max(dates.length, 1)) * 100);
       document.getElementById('cycleCompletionText').textContent = `ฟาดกะไปแล้ว ${filledDays} / ${dates.length} วัน`;
+      document.getElementById('cycleCompletionPct').textContent = `${pct}%`;
+      document.getElementById('grossPill').textContent = `รวมก่อนหัก ${formatMoney(grossPay)}`;
       const deductPct = Math.min(45, Math.max(3, (totalDeductions / Math.max(grossPay, 1)) * 100));
       document.getElementById('barDeduct').style.width = `${deductPct}%`; document.getElementById('barNet').style.width = `${100 - deductPct}%`;
       document.getElementById('deductionSummaryText').textContent = `โดนหักรวม ${formatMoney(totalDeductions)}`;
@@ -1681,30 +1372,16 @@
       document.getElementById('ssoDisplay').textContent = `-${formatMoney(config.sso)}`;
       document.getElementById('pvdDisplay').textContent = pvdRate > 0 ? `-${formatMoney(pvdDeduction)} (${pvdRate}%)` : '-฿0';
 
-      const otherWrap = document.getElementById('otherDeductionWrap');
-      if (otherWrap) { otherWrap.classList.toggle('hidden', otherDeduction === 0); document.getElementById('otherDeductionDisplay').textContent = `-${formatMoney(otherDeduction)}`; }
-
-      const unpaidWrap = document.getElementById('unpaidDeductionWrap');
-      if (unpaidWrap) {
-        unpaidWrap.classList.toggle('hidden', unpaidDays === 0);
-        document.getElementById('unpaidDeductionDisplay').textContent = config.deductUnpaidFromBase === false
-          ? `เตือน ${unpaidDays} วัน (${formatMoney(unpaidDeduction)})`
-          : `-${formatMoney(unpaidDeduction)} (${unpaidDays} วัน)`;
-      }
+      const otherWrap = document.getElementById('otherDeductionWrap'); if (otherWrap) { otherWrap.classList.toggle('hidden', otherDeduction === 0); document.getElementById('otherDeductionDisplay').textContent = `-${formatMoney(otherDeduction)}`; }
+      const unpaidWrap = document.getElementById('unpaidDeductionWrap'); if (unpaidWrap) { unpaidWrap.classList.toggle('hidden', unpaidDays === 0); document.getElementById('unpaidDeductionDisplay').textContent = config.deductUnpaidFromBase === false ? `เตือน ${unpaidDays} วัน (${formatMoney(unpaidDeduction)})` : `-${formatMoney(unpaidDeduction)} (${unpaidDays} วัน)`; }
 
       const netStr = netPay.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       document.getElementById('netPayDisplay').textContent = netStr;
       if (netStr !== lastRenderedNetStr) { lastRenderedNetStr = netStr; replayNumPop('netPayDisplay'); }
 
-      document.getElementById('workDaysCount').textContent = `${workDays} วัน`;
-      document.getElementById('closeShiftCount').textContent = `${closeShifts} กะ`;
-      document.getElementById('otHoursCount').textContent = `${otHoursTotal} ชม.`;
-      document.getElementById('offDaysCount').textContent = `${offDays} วัน`;
-      document.getElementById('exDaysCount').textContent = `${exDays} วัน`;
-      document.getElementById('sickDaysCount').textContent = `${sickDays} วัน`;
-      document.getElementById('personalDaysCount').textContent = `${personalDays} วัน`;
-      document.getElementById('unpaidDaysCount').textContent = `${unpaidDays} วัน`;
-      document.getElementById('missingDaysCount').textContent = `${missingDays} วัน`;
+      document.getElementById('workDaysCount').textContent = `${workDays} วัน`; document.getElementById('closeShiftCount').textContent = `${closeShifts} กะ`; document.getElementById('otHoursCount').textContent = `${otHoursTotal} ชม.`;
+      document.getElementById('offDaysCount').textContent = `${offDays} วัน`; document.getElementById('exDaysCount').textContent = `${exDays} วัน`; document.getElementById('sickDaysCount').textContent = `${sickDays} วัน`;
+      document.getElementById('personalDaysCount').textContent = `${personalDays} วัน`; document.getElementById('unpaidDaysCount').textContent = `${unpaidDays} วัน`; document.getElementById('missingDaysCount').textContent = `${missingDays} วัน`;
 
       latestSummaryText = [
         `ไก่หยุด รอบ ${cycleText}`,
@@ -1736,15 +1413,10 @@
       openModalEl('quickFillModal');
     }
     function closeQuickFillModal() { closeModalEl('quickFillModal'); }
-    function toggleWeekdayBtn(btn) {
-      const isActive = btn.dataset.active === '1'; btn.dataset.active = isActive ? '0' : '1';
-      btn.className = isActive ? 'qf-wd py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-semibold' : 'qf-wd py-2 rounded-xl border border-[#00A950] bg-[#00A950] text-white font-bold shadow-sm';
-    }
-
+    function toggleWeekdayBtn(btn) { const isActive = btn.dataset.active === '1'; btn.dataset.active = isActive ? '0' : '1'; btn.className = isActive ? 'qf-wd py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-semibold' : 'qf-wd py-2 rounded-xl border border-[#00A950] bg-[#00A950] text-white font-bold shadow-sm'; }
     function applyQuickFill(btn) {
       runGuardedAction(btn, { key: 'quickFill', loadingText: 'กำลังรัว...', lockMs: 550 }, () => {
-        const snapshot = cloneShifts(shifts);
-        const preset = QUICK_PRESETS[document.getElementById('qfType').value] || QUICK_PRESETS.morning;
+        const snapshot = cloneShifts(shifts), preset = QUICK_PRESETS[document.getElementById('qfType').value] || QUICK_PRESETS.morning;
         const overwrite = document.getElementById('qfOverwrite').checked, startStr = document.getElementById('qfStartDate').value, endStr = document.getElementById('qfEndDate').value;
         const selectedWeekdays = new Set(Array.from(document.querySelectorAll('.qf-wd')).filter(b => b.dataset.active === '1').map(b => Number(b.dataset.day)));
         let count = 0;
@@ -1753,18 +1425,14 @@
           if ((selectedWeekdays.size > 0 && selectedWeekdays.has(d.getDay())) || (selectedWeekdays.size === 0 && startStr && endStr && k >= startStr && k <= endStr)) {
             if (!overwrite && shifts[k]) return;
             const existing = shifts[k];
-            shifts[k] = { type: preset.type, time: preset.time, meal: preset.meal, closeBonus: preset.closeBonus, otHours: NON_WORK_TYPES.has(preset.type) ? 0 : (existing ? (Number(existing.otHours) || 0) : 0), otRate: existing ? (Number(existing.otRate) || 1.5) : 1.5, note: existing ? (existing.note || '') : '' };
-            count++;
+            shifts[k] = { type: preset.type, time: preset.time, meal: preset.meal, closeBonus: preset.closeBonus, otHours: NON_WORK_TYPES.has(preset.type) ? 0 : (existing ? (Number(existing.otHours) || 0) : 0), otRate: existing ? (Number(existing.otRate) || 1.5) : 1.5, note: existing ? (existing.note || '') : '' }; count++;
           }
         });
-        if (count > 0) {
-          pushUndoSnapshot('การรัวกะด่วน', snapshot); safeWriteJSON('shiftflow_data', shifts); render();
-          showUndoToast(`ฟาดกะด่วนไปแล้ว ${count} วันแม่`, 'การรัวกะด่วน');
-        } else { showToast('ไม่ตรงวันไหนเลยแม่ ลองจิ้มใหม่นะ'); }
+        if (count > 0) { pushUndoSnapshot('การรัวกะด่วน', snapshot); safeWriteJSON('shiftflow_data', shifts); render(); showUndoToast(`ฟาดกะด่วนไปแล้ว ${count} วันแม่`, 'การรัวกะด่วน'); }
+        else { showToast('ไม่ตรงวันไหนเลยแม่ ลองจิ้มใหม่นะ'); }
         closeQuickFillModal();
       });
     }
-
     function changeCycle(delta) { let m = currentCycleEnd.month + delta, y = currentCycleEnd.year; if (m < 0) { m = 11; y -= 1; } if (m > 11) { m = 0; y += 1; } currentCycleEnd = { year: y, month: m }; render(); }
     function goTodayCycle() { currentCycleEnd = getCurrentCycleEndDate(); render(); }
 
@@ -1772,28 +1440,16 @@
       const box = document.getElementById('modalImpactBox'), label = document.getElementById('modalImpactLabel'), value = document.getElementById('modalLiveImpact');
       if (currentShiftType === 'unpaid') {
         const deduct = getDailyRate();
-        if (config.deductUnpaidFromBase === false) {
-          box.className = 'px-4 py-3 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between text-xs num-tab';
-          label.textContent = 'โหมดปัจจุบันไม่หักฐาน (เตือนเฉยๆ)';
-          value.className = 'font-bold text-amber-800';
-          value.textContent = `~฿${deduct.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-        } else {
-          box.className = 'px-4 py-3 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-between text-xs num-tab';
-          label.textContent = 'วันนี้หักฐานรายวัน';
-          value.className = 'font-bold text-rose-700';
-          value.textContent = `-฿${deduct.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-        }
+        if (config.deductUnpaidFromBase === false) { box.className = 'px-4 py-3 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between text-xs num-tab'; label.textContent = 'โหมดปัจจุบันไม่หักฐาน (เตือนเฉยๆ)'; value.className = 'font-bold text-amber-800'; value.textContent = `~฿${deduct.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`; }
+        else { box.className = 'px-4 py-3 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-between text-xs num-tab'; label.textContent = 'วันนี้หักฐานรายวัน'; value.className = 'font-bold text-rose-700'; value.textContent = `-฿${deduct.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`; }
         return;
       }
-      box.className = 'px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs num-tab';
-      label.textContent = 'วันนี้บวกเพิ่มให้แม่'; value.className = 'font-bold text-[#007A3B]';
+      box.className = 'px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs num-tab'; label.textContent = 'วันนี้บวกเพิ่มให้แม่'; value.className = 'font-bold text-[#007A3B]';
       if (NON_WORK_TYPES.has(currentShiftType)) { value.textContent = '฿0.00'; return; }
       const meal = document.getElementById('mealToggle').checked ? config.mealRate : 0, closeB = document.getElementById('closeBonusToggle').checked ? config.closeRate : 0;
       const otH = Math.max(0, parseFloat(document.getElementById('otHoursInput').value) || 0), otR = parseFloat(document.getElementById('otRateSelect').value) || 1.5;
-      const total = meal + closeB + (otH * getHourlyRate() * otR);
-      value.textContent = `+฿${total.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      value.textContent = `+฿${(meal + closeB + (otH * getHourlyRate() * otR)).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
-
     function openShiftModal(key, dateObj) {
       selectedDateKey = key; const entry = shifts[key];
       document.getElementById('modalDateTitle').textContent = `วัน${THAI_DAYS[dateObj.getDay()]} ${dateObj.getDate()} ${THAI_MONTHS[dateObj.getMonth()]} ${dateObj.getFullYear() + 543}`;
@@ -1801,8 +1457,7 @@
       const hourly = getHourlyRate(), otSelect = document.getElementById('otRateSelect');
       [1.5, 1, 2, 3].forEach((mult, idx) => { otSelect.options[idx].text = `${mult.toFixed(1)}x (${(hourly * mult).toFixed(2)}฿/ชม.)`; });
       if (entry) {
-        selectShiftType(entry.type, entry.time);
-        document.getElementById('mealToggle').checked = !!entry.meal; document.getElementById('closeBonusToggle').checked = !!entry.closeBonus;
+        selectShiftType(entry.type, entry.time); document.getElementById('mealToggle').checked = !!entry.meal; document.getElementById('closeBonusToggle').checked = !!entry.closeBonus;
         document.getElementById('otHoursInput').value = entry.otHours || 0; document.getElementById('otRateSelect').value = String(entry.otRate || '1.5');
         document.getElementById('noteInput').value = entry.note || ''; document.getElementById('deleteBtn').classList.remove('hidden');
       } else {
@@ -1811,17 +1466,11 @@
       }
       updateModalLiveImpact(); openModalEl('shiftModal');
     }
-
     function selectShiftType(type, presetTime) {
       currentShiftType = type; const isNoAllowance = NON_WORK_TYPES.has(type);
       document.querySelectorAll('.shift-btn').forEach(btn => {
         const isSelected = btn.dataset.type === type;
-        const activeStyle =
-          type === 'holiday_ex' ? 'border-amber-500 bg-amber-50 ring-1 ring-amber-500'
-          : type === 'sick' ? 'border-rose-500 bg-rose-50 ring-1 ring-rose-500'
-          : type === 'personal' ? 'border-indigo-500 bg-indigo-50 ring-1 ring-indigo-500'
-          : type === 'unpaid' ? 'border-red-600 bg-red-50 ring-1 ring-red-600'
-          : 'border-[#00A950] bg-emerald-50/70 ring-1 ring-[#00A950]';
+        const activeStyle = type === 'holiday_ex' ? 'border-amber-500 bg-amber-50 ring-1 ring-amber-500' : type === 'sick' ? 'border-rose-500 bg-rose-50 ring-1 ring-rose-500' : type === 'personal' ? 'border-indigo-500 bg-indigo-50 ring-1 ring-indigo-500' : type === 'unpaid' ? 'border-red-600 bg-red-50 ring-1 ring-red-600' : 'border-[#00A950] bg-emerald-50/70 ring-1 ring-[#00A950]';
         btn.className = `shift-btn py-2.5 px-3 rounded-2xl border text-left transition ` + (isSelected ? activeStyle : 'border-slate-200 bg-white hover:bg-slate-50');
       });
       const select = document.getElementById('timeSlotSelect'); select.innerHTML = '';
@@ -1832,68 +1481,35 @@
       document.getElementById('otSection').style.display = isNoAllowance ? 'none' : 'grid';
       updateModalLiveImpact();
     }
-
     function saveShift(btn) {
       runGuardedAction(btn, { key: 'saveShift', loadingText: 'กำลังเซฟ...', lockMs: 500 }, () => {
-        const snapshot = cloneShifts(shifts);
-        const isNoAllowance = NON_WORK_TYPES.has(currentShiftType);
-        const defaultTime = (TIME_PRESETS[currentShiftType] && TIME_PRESETS[currentShiftType][0]) || 'ไก่หยุด';
-        shifts[selectedDateKey] = {
-          type: currentShiftType,
-          time: isNoAllowance ? defaultTime : document.getElementById('timeSlotSelect').value,
-          meal: isNoAllowance ? false : document.getElementById('mealToggle').checked,
-          closeBonus: isNoAllowance ? false : document.getElementById('closeBonusToggle').checked,
-          otHours: isNoAllowance ? 0 : Math.max(0, parseFloat(document.getElementById('otHoursInput').value) || 0),
-          otRate: parseFloat(document.getElementById('otRateSelect').value) || 1.5,
-          note: document.getElementById('noteInput').value.trim()
-        };
-        pushUndoSnapshot('การแก้กะ', snapshot); safeWriteJSON('shiftflow_data', shifts); closeShiftModal(); render();
-        showUndoToast('เซฟกะฉ่ำๆ แล้วแม่', 'การแก้กะ');
+        const snapshot = cloneShifts(shifts), isNoAllowance = NON_WORK_TYPES.has(currentShiftType), defaultTime = (TIME_PRESETS[currentShiftType] && TIME_PRESETS[currentShiftType][0]) || 'ไก่หยุด';
+        shifts[selectedDateKey] = { type: currentShiftType, time: isNoAllowance ? defaultTime : document.getElementById('timeSlotSelect').value, meal: isNoAllowance ? false : document.getElementById('mealToggle').checked, closeBonus: isNoAllowance ? false : document.getElementById('closeBonusToggle').checked, otHours: isNoAllowance ? 0 : Math.max(0, parseFloat(document.getElementById('otHoursInput').value) || 0), otRate: parseFloat(document.getElementById('otRateSelect').value) || 1.5, note: document.getElementById('noteInput').value.trim() };
+        pushUndoSnapshot('การแก้กะ', snapshot); safeWriteJSON('shiftflow_data', shifts); closeShiftModal(); render(); showUndoToast('เซฟกะฉ่ำๆ แล้วแม่', 'การแก้กะ');
       });
     }
-
     function deleteShift(btn) {
       runGuardedAction(btn, { key: 'deleteShift', loadingText: 'กำลังลบ...', lockMs: 500 }, () => {
         const snapshot = cloneShifts(shifts); delete shifts[selectedDateKey];
-        pushUndoSnapshot('การลบก๊ะ', snapshot); safeWriteJSON('shiftflow_data', shifts); closeShiftModal(); render();
-        showUndoToast('ลบก๊ะเรียบร้อยแม่', 'การลบก๊ะ');
+        pushUndoSnapshot('การลบก๊ะ', snapshot); safeWriteJSON('shiftflow_data', shifts); closeShiftModal(); render(); showUndoToast('ลบก๊ะเรียบร้อยแม่', 'การลบก๊ะ');
       });
     }
     function closeShiftModal() { closeModalEl('shiftModal'); }
 
     function openSettings() {
-      document.getElementById('setBaseSalary').value = config.baseSalary;
-      document.getElementById('setMealRate').value = config.mealRate;
-      document.getElementById('setCloseRate').value = config.closeRate;
-      document.getElementById('setSSO').value = config.sso;
-      document.getElementById('setOtherDeduction').value = config.otherDeduction ?? 0;
-      document.getElementById('setPVDRate').value = String(config.pvdRate ?? 0);
-      document.getElementById('setPVDBase').value = config.pvdBase || 'base';
-      document.getElementById('setDeductUnpaidFromBase').checked = config.deductUnpaidFromBase !== false;
+      document.getElementById('setBaseSalary').value = config.baseSalary; document.getElementById('setMealRate').value = config.mealRate; document.getElementById('setCloseRate').value = config.closeRate;
+      document.getElementById('setSSO').value = config.sso; document.getElementById('setOtherDeduction').value = config.otherDeduction ?? 0; document.getElementById('setPVDRate').value = String(config.pvdRate ?? 0);
+      document.getElementById('setPVDBase').value = config.pvdBase || 'base'; document.getElementById('setDeductUnpaidFromBase').checked = config.deductUnpaidFromBase !== false;
       const atText = getConsentTimestampText();
       document.getElementById('settingsConsentBadge').textContent = hasAcceptedConsent() ? 'ยอมรับแล้ว' : 'ยังไม่ยอมรับ';
       document.getElementById('settingsConsentDate').textContent = atText ? `ยอมรับ${atText}` : 'สถานะ: ยอมรับข้อตกลงแล้ว';
-      updateBugCooldownUI();
-      openModalEl('settingsModal');
+      updateBugCooldownUI(); openModalEl('settingsModal');
     }
-    function resetDefaultSettings(btn) {
-      runGuardedAction(btn, { key: 'resetSettings', loadingText: 'กำลังคืน...', lockMs: 500 }, () => {
-        config = { ...DEFAULT_CONFIG }; safeWriteJSON('shiftflow_config', config); openSettings(); render(); showToast('คืนค่าเรตเริ่มต้นให้แล้วแม่');
-      });
-    }
+    function resetDefaultSettings(btn) { runGuardedAction(btn, { key: 'resetSettings', loadingText: 'กำลังคืน...', lockMs: 500 }, () => { config = { ...DEFAULT_CONFIG }; safeWriteJSON('shiftflow_config', config); openSettings(); render(); showToast('คืนค่าเรตเริ่มต้นให้แล้วแม่'); }); }
     function saveSettings(btn) {
       runGuardedAction(btn, { key: 'saveSettings', loadingText: 'กำลังเซฟ...', lockMs: 500 }, () => {
         const rawPVD = Number(document.getElementById('setPVDRate').value);
-        config = {
-          baseSalary: Math.max(0, Number(document.getElementById('setBaseSalary').value) || 15000),
-          mealRate: Math.max(0, Number(document.getElementById('setMealRate').value) || 0),
-          closeRate: Math.max(0, Number(document.getElementById('setCloseRate').value) || 0),
-          sso: Math.max(0, Number(document.getElementById('setSSO').value) || 0),
-          otherDeduction: Math.max(0, Number(document.getElementById('setOtherDeduction').value) || 0),
-          pvdRate: rawPVD === 0 ? 0 : Math.min(15, Math.max(3, rawPVD)),
-          pvdBase: document.getElementById('setPVDBase').value === 'gross' ? 'gross' : 'base',
-          deductUnpaidFromBase: !!document.getElementById('setDeductUnpaidFromBase').checked
-        };
+        config = { baseSalary: Math.max(0, Number(document.getElementById('setBaseSalary').value) || 15000), mealRate: Math.max(0, Number(document.getElementById('setMealRate').value) || 0), closeRate: Math.max(0, Number(document.getElementById('setCloseRate').value) || 0), sso: Math.max(0, Number(document.getElementById('setSSO').value) || 0), otherDeduction: Math.max(0, Number(document.getElementById('setOtherDeduction').value) || 0), pvdRate: rawPVD === 0 ? 0 : Math.min(15, Math.max(3, rawPVD)), pvdBase: document.getElementById('setPVDBase').value === 'gross' ? 'gross' : 'base', deductUnpaidFromBase: !!document.getElementById('setDeductUnpaidFromBase').checked };
         safeWriteJSON('shiftflow_config', config); closeSettings(); render(); showToast('เซฟเรตใหม่ปังๆ แล้วแม่');
       });
     }
@@ -1902,17 +1518,9 @@
     function csvCell(val) { let s = String(val ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; }
     function exportCSV(btn) {
       runGuardedAction(btn, { key: 'csv', loadingText: 'กำลังส่งออก...', lockMs: 850 }, () => {
-        const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month);
-        const dailyRate = getDailyRate();
+        const dates = getCycleDates(currentCycleEnd.year, currentCycleEnd.month), dailyRate = getDailyRate();
         let csv = '\uFEFFวันที่,ประเภทกะ,เวลา,ค่าอาหาร,ค่าปิดร้าน,ชั่วโมง OT,ตัวคูณ OT,หักไม่รับเงินเดือน,หมายเหตุ\n', rows = 0;
-        dates.forEach(d => {
-          const key = formatKey(d), e = shifts[key];
-          if (e) {
-            const unpaidDeduct = (e.type === 'unpaid' && config.deductUnpaidFromBase !== false) ? dailyRate.toFixed(2) : 0;
-            csv += [key, e.type, e.time, e.meal ? config.mealRate : 0, e.closeBonus ? config.closeRate : 0, e.otHours || 0, e.otRate || 1.5, unpaidDeduct, csvCell(e.note || '')].join(',') + '\n';
-            rows++;
-          }
-        });
+        dates.forEach(d => { const key = formatKey(d), e = shifts[key]; if (e) { const unpaidDeduct = (e.type === 'unpaid' && config.deductUnpaidFromBase !== false) ? dailyRate.toFixed(2) : 0; csv += [key, e.type, e.time, e.meal ? config.mealRate : 0, e.closeBonus ? config.closeRate : 0, e.otHours || 0, e.otRate || 1.5, unpaidDeduct, csvCell(e.note || '')].join(',') + '\n'; rows++; } });
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a');
         a.href = url; a.download = `kaiyud-summary-${currentCycleEnd.year}-${currentCycleEnd.month + 1}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
         showToast(`ส่งออก CSV ปังๆ แล้วแม่ (${rows} วัน)`);
